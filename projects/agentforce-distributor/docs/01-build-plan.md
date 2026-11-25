@@ -69,7 +69,7 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
 
 - [x] Agree on scope: all parts, the two minimum ones first (D-49)
 - [x] Research: how to get the CSV in, permissions, how the agent reads a DMO ([research](investigation/03-data-cloud-erp-stock.md); D-50, D-51)
-- [ ] ERP stock CSV (invented data, keys matching the seed's external ids)
+- [x] ERP stock CSV (invented data, keys matching the seed's external ids): `data/data-cloud/erp-stock-export.csv`
 - [ ] Data stream from the CSV through File Upload
 - [ ] DLO to DMO mapping
 - [ ] Agent user access to the DMO

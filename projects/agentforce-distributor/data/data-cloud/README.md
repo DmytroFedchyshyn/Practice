@@ -1,0 +1,37 @@
+# Data Cloud source files
+
+Invented data for phase 3 (D-49, D-50).
+
+## `erp-stock-export.csv`
+
+An ERP stock export as of 2026-11-25 06:00 UTC, the morning after the CRM snapshot `Stock_Level__c` was seeded. It
+is loaded into Data Cloud through the File Upload connector.
+
+| Column | Meaning |
+|---|---|
+| `stock_key` | Primary key: warehouse code and product code joined by a colon. Same value as `Stock_Level__c.Stock_Key__c` |
+| `warehouse_code` | `Warehouse__c.Code__c` (`CEN`, `WST`) |
+| `product_code` | `Product2.ProductCode` |
+| `quantity_on_hand` | Units in the warehouse |
+| `quantity_reserved` | Units allocated to orders not shipped yet |
+| `quantity_available` | On hand minus reserved |
+| `quantity_incoming` | Units on a purchase order not received yet; the CRM snapshot does not have this |
+| `next_delivery_date` | When the incoming units are due; empty when nothing is incoming |
+| `exported_at` | When the ERP wrote the file |
+
+It differs from the CRM snapshot on purpose, so the agent's answer shows which source it used:
+
+| Key | CRM snapshot (available) | ERP export (available) | Why |
+|---|---|---|---|
+| `CEN:DST-1001` Cordless Drill 18V | 210 | 198 | 12 shipped overnight |
+| `CEN:DST-1003` Rotary Hammer SDS-Plus | 2 | 0 | two more reserved |
+| `WST:DST-3001` Wood Screws 4x40 | 400 | 310 | 50 shipped, 40 reserved |
+
+Four rows have incoming stock: `CEN:DST-2002` (40 due 2026-12-02), `CEN:DST-2003` (25 due 2026-12-05),
+`WST:DST-1002` (20 due 2026-11-28) and `WST:DST-3002` (30 due 2026-11-30).
+
+The help's rules for File Upload, which this file follows:
+
+- CSV with a header row, under 100 MB.
+- No newlines inside values.
+- No empty values in the primary key column.
