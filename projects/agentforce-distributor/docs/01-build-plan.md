@@ -68,8 +68,14 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
 ## Phase 3: Data Cloud
 
 - [x] Agree on scope: all parts, the two minimum ones first (D-49)
-- [ ] Data stream from a CSV that imitates an ERP export
+- [x] Research: how to get the CSV in, permissions, how the agent reads a DMO ([research](investigation/03-data-cloud-erp-stock.md); D-50, D-51)
+- [ ] ERP stock CSV (invented data, keys matching the seed's external ids)
+- [ ] Data stream from the CSV through File Upload
 - [ ] DLO to DMO mapping
+- [ ] Agent user access to the DMO
+- [ ] Flow action: stock from Data Cloud (Get Records on the DMO)
+- [ ] Apex: stock from Data Cloud through `ConnectApi.CdpQuery`, compared with `Stock_Level__c`
+- [ ] Ingestion API stream for the same feed
 - [ ] Unstructured data: PDF reference documents, search index, retriever for the agent
 - [ ] Calculated insights
 - [ ] Identity resolution
