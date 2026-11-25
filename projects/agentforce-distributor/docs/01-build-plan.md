@@ -67,13 +67,13 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
 
 ## Phase 3: Data Cloud
 
-- [ ] Agree on scope (minimum versus optional parts)
+- [x] Agree on scope: all parts, the two minimum ones first (D-49)
 - [ ] Data stream from a CSV that imitates an ERP export
 - [ ] DLO to DMO mapping
 - [ ] Unstructured data: PDF reference documents, search index, retriever for the agent
-- [ ] Optional: identity resolution
-- [ ] Optional: calculated insights
-- [ ] Optional: segments
+- [ ] Calculated insights
+- [ ] Identity resolution
+- [ ] Segments
 
 ## Phase 4: Portal
 
