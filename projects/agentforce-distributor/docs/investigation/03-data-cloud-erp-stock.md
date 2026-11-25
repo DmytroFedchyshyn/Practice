@@ -7,11 +7,13 @@ object, and the agent answers stock questions from it beside the CRM snapshot `S
 
 Read-only checks on `agentforce-dev`:
 
-- Data Cloud is enabled. The objects `DataStream`, `DataLakeObjectInstance` and `MarketSegment` exist, and so do the
-  CDP and Data Cloud permission sets.
-- It is empty: no data streams, no data lake objects, no segments, and no `DataStreamDefinition` metadata.
-- The admin user has the **Data Cloud Architect** permission set.
-- Not checked yet: whether the **File Upload** tile is offered under Data Streams → New. The check needs the browser.
+- The objects `DataStream`, `DataLakeObjectInstance` and `MarketSegment` exist, and so do the CDP and Data Cloud
+  permission sets.
+- There were no data streams, data lake objects or segments, and no `DataStreamDefinition` metadata.
+- The admin user has the **Data Cloud Architect** permission set (`GenieAdmin`), which grants Create on
+  `DataStream`.
+- **Correction:** these checks do not prove that Data Cloud is set up. The instance was not provisioned until
+  Setup → Data Cloud Setup → Home → Get Started was run (see the pitfalls).
 
 ## Getting the CSV in
 

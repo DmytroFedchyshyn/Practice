@@ -217,3 +217,22 @@ confirms that…"), or the LLM judge scores less accurately.
 Two other findings: the agent's `partner_account_id` (an Agent Script variable with `visibility: "External"`) is
 offered as a context variable beside the messaging session's standard ones, and only committed agent versions can be
 tested.
+
+## Data Cloud tabs show before Data Cloud is set up (2026-11-25)
+
+The Developer Edition with Agentforce and Data 360 shows the Data Cloud app and its tabs from the start. The
+`DataStream` and `MarketSegment` objects can be queried, and the admin already has Data Cloud Architect (`GenieAdmin`,
+Create on `DataStream`). That looked like Data Cloud was ready, but the Data Streams tab had no **New** button.
+
+The Data Cloud instance had not been provisioned. Setup → Data Cloud → **Data Cloud Setup Home** → **Get Started**
+starts it. The process runs automatically, and you can navigate away while it runs:
+
+- Creating your Data Cloud instance
+- Setting up your metadata
+- Initializing the Customer 360 Data Model
+- Making sure everything is ready to go
+- SSOT package installation
+- Syncing metadata for standard and custom objects to Data Cloud
+
+Check Data Cloud Setup Home before any Data Cloud step. Objects, permission sets and tabs being present proves
+nothing.
