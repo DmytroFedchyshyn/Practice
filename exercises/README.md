@@ -1,6 +1,6 @@
 # Exercises
 
-Classic algorithms and Gang of Four design patterns in Apex, and Trailhead exercises. One Salesforce DX project; each topic is its own package directory, so you can deploy one topic without the others.
+Classic algorithms and Gang of Four design patterns in Apex, flows with flow tests, and Trailhead exercises. One Salesforce DX project; each topic is its own package directory, so you can deploy one topic without the others.
 
 ## Structure
 
@@ -27,6 +27,9 @@ design-patterns/                  # package directory
 └── structural/
     └── proxy/                    ImageProxy → HighResolutionImage
 
+flows/                            # package directory
+└── record-triggered-flow-test/   Contact_Default_Lead_Source (before-save) + its FlowTest
+
 trailhead/                        # package directory
 └── asynchronous-apex/
     ├── queueable-apex/           AddPrimaryContact
@@ -45,6 +48,12 @@ sf project deploy start --source-dir design-patterns --target-org practice
 sf apex run test --test-level RunLocalTests --target-org practice --wait 10
 ```
 
-Swap `design-patterns` for `algorithms` or `trailhead` to deploy another topic, or deploy everything with `sf project deploy start --target-org practice`.
+Swap `design-patterns` for `algorithms`, `flows` or `trailhead` to deploy another topic, or deploy everything with `sf project deploy start --target-org practice`.
+
+`sf apex run test` runs only Apex tests. To run flow tests too, use the beta `sf logic run test`:
+
+```bash
+sf logic run test --test-category Apex --test-category Flow --synchronous --target-org practice
+```
 
 Formatting uses Prettier with the Apex plugin: `npm install`, then `npm run prettier`.
