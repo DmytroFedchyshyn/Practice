@@ -30,6 +30,9 @@ design-patterns/                  # package directory
 flows/                            # package directory
 └── record-triggered-flow-test/   Contact_Default_Lead_Source (before-save) + its FlowTest
 
+notes/                            # study notes, not deployed
+└── agentblazer-legend-2026.md    Trailhead Agentblazer trail log
+
 trailhead/                        # package directory
 └── asynchronous-apex/
     ├── queueable-apex/           AddPrimaryContact
