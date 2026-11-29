@@ -18,6 +18,8 @@ steps are left out on purpose.
 | Setup with Agentforce | Quick Look | Done |
 | AgentExchange | Quick Look | Done |
 | Assemble a Service Agent with Agentforce Builder | Quick Start, hands-on | Done (2026-11-29) |
+| Programmatic Instructions in Agentforce | Module, 3 units, optional hands-on | Done (2026-11-29) |
+| Use Employee Agents to Get Work Done | Module, 4 units, hands-on | Done (2026-11-29) |
 
 ## AI Fluency Fundamentals
 
@@ -140,3 +142,48 @@ What the exercise shows:
 Lessons from doing it with a browser agent: the Canvas editor accepts pasted text and turns
 `{!@actions.Name}` into resource chips; the `@` key opens the resource picker; the Script view is a code
 editor with auto-closing brackets, so typing references there works as long as nothing is selected.
+
+## Programmatic Instructions in Agentforce
+
+The module's theme is **determinism**: business rules and data decide the agent's path, the LLM handles
+conversation and reasoning inside that path. It extends the service agent from the quick start so that
+it rewards loyal customers with resort credit.
+
+- **Give the agent the data**: return one more field from the flow behind an action (save it as a new
+  flow version), grant the agent user field-level read access (custom fields are not visible by
+  default), and store the value in an agent **variable**. Variables are global to the agent, not to a
+  subagent. An action's output is captured in Script with
+  `set @variables.LifetimeValue = @outputs.contact.data.Lifetime_Value__c`.
+- **Conditional instructions**: `if` blocks inside `instructions: ->` are resolved before the LLM is
+  called, so the model only receives the text of the branch that applies (Platinum, Gold or nothing).
+  Other agents send the whole prompt every turn and rely on prompt engineering.
+- **Action filters**: `available when @variables.isCreditIssued == False and @variables.LifetimeValue >= 25000`
+  hides the action from the LLM until the conditions hold. No prompt can talk the model into an action
+  it cannot see. A follow-up `set @variables.isCreditIssued = True` closes the action after one use.
+- **Defaults and scope**: set default values explicitly so conditions are predictable and readable.
+  Variables reset every session, so a production rule ("one credit per stay") belongs in data, for
+  example a flow that checks existing credit records.
+- **Debugging**: Preview shows the trace of subagents and actions and a Variables tab with each value
+  before and after a step.
+- The agent user also needs object and field permissions for any record the agent creates (here Read
+  and Create on the credit object, Edit on its amount and contact fields).
+
+Tried in the playground: the Platinum test customer received one credit; asking for a second one did
+not call the action again.
+
+## Use Employee Agents to Get Work Done
+
+Employee agents work inside the Salesforce UI, in the Agentforce panel, next to the record the user has
+open. The org ships several agents with different scopes, and the user picks one in the panel:
+
+- a **guest agent** for reservations: look up a reservation, check room availability, move a guest to
+  another room, draft a confirmation email (the user still decides whether to send it);
+- a **customer service agent** for cases: create a case from a plain-language description, reassign
+  it to a team queue, change its status;
+- a **general agent** for experience bookings: list a guest's bookings, cancel one, find the next
+  session with enough capacity and book it.
+
+Takeaways: the agent acts on the record in context ("cancel the booking tied to this session"), every
+change lands in normal Salesforce records that the user can open and check, and the panel shows a
+record card after each action. If a record page does not refresh after an agent update, reopen the
+record.
