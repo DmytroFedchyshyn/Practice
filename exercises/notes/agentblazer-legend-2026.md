@@ -1,7 +1,7 @@
 # Path to Agentblazer Legend 2026
 
-A running log of the Trailhead trail *Become an Agentblazer Champion 2026*: what each module teaches, in a
-few lines. It is study notes and raw material for a future article, not a walkthrough: hands-on challenge
+A running log of the Trailhead trails *Become an Agentblazer Champion 2026* and *Become an Agentblazer
+Innovator 2026*: what each module teaches, in a few lines. It is study notes and raw material for a future article, not a walkthrough: hands-on challenge
 steps are left out on purpose.
 
 ## Progress
@@ -20,6 +20,12 @@ steps are left out on purpose.
 | Assemble a Service Agent with Agentforce Builder | Quick Start, hands-on | Done (2026-11-29) |
 | Programmatic Instructions in Agentforce | Module, 3 units, optional hands-on | Done (2026-11-29) |
 | Use Employee Agents to Get Work Done | Module, 4 units, hands-on | Done (2026-11-29) |
+| *Innovator trail* | | |
+| Agent Behavior Basics | Module, 2 units | Done |
+| Agent Behavior Evaluation | Module, 2 units | Done |
+| Threat Modeling for AI Agents | Module, 2 units | Done |
+| Agentforce Deployment | Quick Look, 5 units | Done |
+| Casey, Your Help Agent | Module, 2 units, hands-on | Done (2026-12-04) |
 
 ## AI Fluency Fundamentals
 
@@ -187,3 +193,102 @@ Takeaways: the agent acts on the record in context ("cancel the booking tied to 
 change lands in normal Salesforce records that the user can open and check, and the panel shows a
 record card after each action. If a record page does not refresh after an agent update, reopen the
 record.
+
+# Agentblazer Innovator 2026
+
+## Agent Behavior Basics
+
+Automation went from **scripted** flows (phone trees that dead-end when the user leaves the script) to
+**assistive** copilots (the human still drives) to **autonomous, goal-driven** agents that pick their own
+tools and steps. The designer no longer scripts outputs but shapes the conditions they come from: role,
+goals and guardrails, instructions, data and user input.
+
+- **The four-way contract**: user intent (what outcome the user wants), the spec (system prompt, persona,
+  policy), the data (grounding, so the agent does not invent) and the model (enough reasoning to solve the
+  problem without escalating too early). When one drifts, the experience breaks.
+- **Principles**: design from intent, not from phrasing; make decisions explainable and always offer the
+  next best option; reason over real-time data ("where is my order?" depends on the order status). Data
+  must be AI-ready: unified, consistent, deduplicated, governed and reviewed by humans.
+- **System failure** (code or UI breaks) versus **intent failure** (the agent follows its instructions and
+  still does not solve the problem; asking to cancel and getting the cancellation policy).
+- **Three pillars of trusted behavior**: *Clarity* (cite the source, say what the agent cannot do, narrate
+  the steps; this lowers user anxiety), *Context awareness* (remember earlier turns, adapt to role and
+  channel, answer at the right depth), *Respect* (escalate on strongly negative sentiment or when the task
+  needs human permissions, use only authorized data, say "I don't know").
+
+## Agent Behavior Evaluation
+
+A technically correct answer can still be a failed experience ("I have no access to inventory, see the
+dashboard"). Agent quality heuristics measure perceived success, not only whether the code ran.
+
+| Tier | Meaning | Heuristics |
+|---|---|---|
+| P0 System Failure | Crash, timeout, dangerous hallucination | Factual and Reliable |
+| P1 User Intent Not Met | Works, but misses the goal | Effective, Responsive, Memory and UI Context, Trusted, Teachable, Decisive |
+| P2 Limited Value | Accurate, but wordy or leaves work to the user | Conversational, Consistent, Approachable, Helpful |
+
+Technical QA usually catches P0; P1 and P2 are where users give up. Triage of a conversation log: start
+from the user's goal, quote turns as evidence, mark each heuristic Pass, Fail or N/A, and score the whole
+conversation by the **most severe** failure, never by an average. Then record the root failure, the
+cascading failures, the value lost and the corrective actions. Politeness is not a pass, and an early
+success does not excuse a later failure.
+
+## Threat Modeling for AI Agents
+
+Classic AI risks change what a model says; agent risks change what happens, because output drives actions.
+Ten risks adapted from OWASP's agentic AI guidance, among them memory poisoning, tool misuse (abusing
+allowed tools), privilege compromise (broader access than intended), cascading hallucinations,
+repudiation (logs broken or flooded) and overwhelming the human in the loop with approvals. Threat actors
+differ by motive: hacktivists (exposure), cybercriminals (money, data), nation states (long-term, quiet).
+
+STRIDE finds technical threats, but missing approvals, silent failures and unclear hand-offs only show up
+in the business workflow. The workflow method: map the process, mark where the agent touches **people**,
+**data** and **systems** (apps, APIs, databases), ask what could go wrong at each touchpoint, then decide
+to *fix*, *monitor* or *accept* each risk. The example: an agent reports "all steps completed" while the
+compliance report never reached the regulator, so every consequential action needs delivery confirmation
+and an alert on failure.
+
+## Agentforce Deployment
+
+The agent development lifecycle is plan, build, test, **deploy** (connect the agent to the channels where
+users meet it) and observe. A deployment strategy has a rollout plan (start with a pilot group) plus change
+management and governance.
+
+- A **connection** ties one agent to one channel: channel-specific response formats, Omni-Channel flows and
+  channel instructions. One agent can have many connections. Service agents connect to telephony, Enhanced
+  Chat, Messaging and email; employee agents to Lightning, mobile, Slack and web chat.
+- **Messaging**: a service channel on Messaging Session, a routing configuration and a queue; an
+  **inbound** flow routes new conversations to the agent, an **outbound** flow escalates to the queue. The
+  Escalation subagent triggers it when the customer asks for a person, sentiment turns negative or the
+  request is out of scope; escalation is tried once per session. The agent must be committed and active
+  before it appears as a routing target.
+- **Website**: an Enhanced Web Chat channel, a pre-chat form whose fields map to inbound flow variables,
+  the Embedded Messaging component on an Experience Cloud site, and the site domain in the **CORS
+  allowlist** (without it the chat window silently fails to load).
+- **Voice**: a telephony connection, a voice persona (speed, similarity, stability, pronunciation
+  dictionary, key terms), voice flows, and a PSTN channel whose number must be *Live*; one number serves one
+  channel.
+- **Production**: a dedicated agent user (an integration user whose permissions limit the agent), retrieve
+  and deploy the metadata with the Salesforce CLI together with its Apex, flows, prompt templates and
+  permission sets, then activate the agent, assign the permission sets, check flow versions and publish
+  the web deployment in the target org.
+
+## Casey, Your Help Agent
+
+Help Agent is a guided setup in Salesforce Go that stands up a customer-facing agent in a few steps. It
+enables Data 360 and Agentforce, assigns licenses, creates a dedicated agent user, an Agentforce Data
+Library, Omni-Channel routing for hand-off and Enhanced Chat.
+
+- **Grounding**: one source per Help Agent: Salesforce Knowledge, uploaded files (PDF, HTML, TXT),
+  website content (synced daily) or connected apps. Only public-facing content, since the agent quotes it
+  to customers. Wait until the source shows *Ready* before moving on.
+- **Channels**: web chat (a script snippet locked to the domain you enter), a starter help portal, WhatsApp,
+  SMS and voice, in any combination. Adding a channel republishes the active agent version.
+- The agent cites its sources by default and, asked something outside its grounding, says it does not know
+  instead of inventing.
+- It is a regular Agentforce agent: it opens in Agentforce Builder for custom actions, flows, Apex and an
+  escalation path to service reps.
+
+Tried in a playground: grounded on the sample resort FAQ, deployed to a help portal and to the existing
+Experience Cloud site; check-out and pet questions came back with a cited source, an off-topic question was
+declined.
