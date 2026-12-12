@@ -468,7 +468,7 @@
             <targetReference>Has_Product</targetReference>
         </connector>
     </start>
-    <status>Draft</status>
+    <status>Active</status>
     <variables>
         <description>Set when Success is false: PRODUCT_REQUIRED, PRODUCT_NOT_FOUND, AMBIGUOUS_PRODUCT, NO_ERP_STOCK or ERP_STOCK_UNAVAILABLE.</description>
         <name>errorCode</name>
