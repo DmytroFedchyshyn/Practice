@@ -35,6 +35,8 @@ never go here: the repository is public.
   `data/data-cloud/erp-stock-export.csv` into the data lake object `ERP_Stock_Export__dll`: 16 records.
 - The DLO `ERP_Stock_Export__dll` is mapped to the custom data model object `ERP_Stock_Level__dlm` (ERP Stock
   Level, category Other, primary key `stock_key__c`): the nine CSV fields plus four system fields, 16 records.
+- Process Automation Settings: **Let admins debug flows as other users** was turned on (phase 3) for the Data
+  Cloud access experiment.
 - Partner Service Agent has a committed version 3 that creates return requests without asking for confirmation. It
   exists only for the Testing Center experiment and must never be activated; version 2 is the active one (D-48).
 

@@ -76,6 +76,31 @@ Two ways to give the access:
 Still unknown: whether a set made from scratch is enough for Flow Get Records and `CdpQuery`. Only a run as the
 agent user answers that, so the first Flow action is also the access test.
 
+### Experiment: access tested in the org (2026-12-12)
+
+The flow `Get_ERP_Stock` (autolaunched, User Context, Get Records on `ERP_Stock_Level__dlm` filtered by
+`product_code__c`) is run in Flow Builder Debug with `productCode` = `DST-2002`, as the admin and, through **Run
+automation as another user**, as the agent user. One access change at a time, undone before the next.
+
+Building the flow showed two things the docs do not say:
+
+- A **Record variable** cannot use a DMO in Flow Builder: the New Resource object list offers only CRM objects. The
+  DMO appears in **Get Records** after **Data Source** is switched from Salesforce Object to **Data Cloud Object**,
+  which also asks for a **Data Space**. The saved metadata keeps `<object>ERP_Stock_Level__dlm</object>` and no
+  data space. A metadata-only flow with a DMO record variable passes `deploy validate`, so the limit is in the
+  builder, not the metadata.
+- Flow Builder shows the DMO's category as **Related**; the Data Cloud API calls it `OTHER`.
+
+| Step | Run as | Access change | Result |
+|---|---|---|---|
+| 0 | Admin | none | Records found |
+| 1 | Agent user | none | **Error**, not an empty result: `sObject type 'ERP_Stock_Level__dlm' is not supported` |
+
+Step 1 disproves the community reports for this path: without access, Get Records on a DMO fails with an
+"object not supported" error instead of returning nothing. (Whether an agent turns that fault into an empty
+answer is a separate question, to check when the flow becomes an action.)
+
+
 ## How the agent reads the DMO
 
 | Option | What it is | Fits this project because | Against it |
