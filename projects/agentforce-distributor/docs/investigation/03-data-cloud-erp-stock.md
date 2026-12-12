@@ -77,12 +77,25 @@ for Data 360. Check the org's Data Cloud usage page before running anything larg
 - **Candidate standard DMO:** `ssot__LocationProductInventory__dlm` (Location Product Inventory). It has location,
   product and on-hand quantity, but no reserved, available or incoming quantity and no delivery date.
 
+## What the mapping showed (2026-12-12)
+
+- **Fields offered:** the wizard for a new custom DMO lists 13 fields, all selected: the nine CSV columns and four
+  fields Data Cloud adds to the DLO (`DataSource__c`, `DataSourceObject__c`, `InternalOrganization__c`,
+  `cdp_sys_SourceVersion__c`). All 13 were kept, so a later Ingestion API stream into the same DMO can be told
+  apart by its data source.
+- **Category:** the DMO took `OTHER` from the DLO.
+- **Key qualifier:** the DMO also got `KQ_stock_key__c`, empty in every record. It is the key qualifier field for
+  the primary key (not yet checked in the docs).
+- **Data:** right after saving the mapping, SQL on `ERP_Stock_Level__dlm` returned all 16 records, with
+  `DataSource__c` = `UploadedFiles` and `DataSourceObject__c` = the file name.
+- **Enable Value Suggestion:** offered for text fields only; left off.
+
 ## Open items
 
 - Re-uploading the file to refresh the stream: not tried yet.
 - Which permission set gives the agent user read access to a DMO?
 - Exact `ConnectApi.CdpQuery` signatures and test behaviour: check the Apex reference.
-- Standard DMO with custom fields, or a custom DMO: to be chosen.
+- Standard DMO with custom fields, or a custom DMO: a custom DMO (D-52).
 
 ## Sources
 
