@@ -191,6 +191,31 @@ for Data 360. Check the org's Data Cloud usage page before running anything larg
   `DataSource__c` = `UploadedFiles` and `DataSourceObject__c` = the file name.
 - **Enable Value Suggestion:** offered for text fields only; left off.
 
+## The flow as an agent action (2026-12-12)
+
+`Get_ERP_Stock` takes `product` (a code or one keyword of the name), finds one active Product2, reads its rows from
+`ERP_Stock_Level__dlm` and returns `success`, `errorCode`, `message` and `stockRows` (the DMO records). The DMO
+output variable exists only in the XML: Flow Builder cannot create it. Flow Debug as the agent user:
+
+| Input | Result |
+|---|---|
+| `DST-2002` | success: "ERP stock found for Torque Wrench 40-200 Nm (DST-2002) in 2 warehouse(s)." |
+| `hammer` | success, Rotary Hammer SDS-Plus (DST-1003), 2 warehouses |
+| `box` | `AMBIGUOUS_PRODUCT`, lists DST-3001 and DST-3002 |
+| `ladder` | `PRODUCT_NOT_FOUND` |
+| empty | `PRODUCT_REQUIRED` |
+
+Traps found while building it:
+
+- **`Id` in the DMO's queried fields** deploys, and `deploy validate` passes, but the version is saved as
+  **InvalidDraft**: Flow Builder reports `The field "null__NotFound" ... doesn't exist` for `ERP_Stock_Level__dlm`.
+  The sObject describe lists `Id`, the Data Cloud model of the DMO does not. Query `stock_key__c` instead.
+- **An empty input is null, not ""**: a decision `productTerm Equals ""` did not match, Get Records ran with a null
+  filter and every active product matched. A Boolean formula `NOT(ISBLANK(TRIM({!product})))` works.
+- **A text collection in a text template** renders as `[a,b]`; build the list as one string instead.
+- Each deploy of a draft replaces the inactive version and gives it a new Id, so an open Flow Builder tab on the old
+  Id fails with "We can't open this flow right now".
+
 ## Open items
 
 - Re-uploading the file to refresh the stream: not tried yet.
