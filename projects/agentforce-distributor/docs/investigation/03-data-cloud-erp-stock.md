@@ -38,8 +38,43 @@ The help's File Upload rules:
 - Data streams belong to a data space. A Trailhead module says the default data space must be enabled for the
   architect user.
 - **The agent user will need access to the DMO** before an action can read it. Community threads report empty
-  results, with no error, when the running user lacks access to the DMO or its fields. Which permission set gives
-  that access is still to be confirmed in the docs.
+  results, with no error, when the running user lacks access to the DMO or its fields. See the next section.
+
+## Agent user access to the DMO (2026-12-12)
+
+What the Salesforce Help says:
+
+- **Two layers.** A user reads Data 360 objects through a permission set that is associated with a data space,
+  and through a data governance policy. The org starts with an **Allow All** policy, which "grants users access
+  to all objects in their assigned data spaces using permission sets" (Assign Data Access).
+- **Default data space.** When Data Cloud is enabled, `default` is associated with the standard Data Cloud
+  permission sets, except Data Cloud Architect. Other permission sets, custom ones included, are associated by
+  hand: Setup → Permission Sets → the set → Apps → **Data Cloud Data Space Management** → Data Spaces → Edit
+  (Associate a Permission Set with a Data Space).
+- **Custom permission sets.** The docs recommend cloning a standard Data Cloud set, because "some Data Cloud
+  features can't be accessed with permission sets created from scratch". A set made from scratch must be
+  associated with a data space by hand (Custom Permission Sets in Data Cloud).
+- **Agents.** The Knowledge troubleshooting article for Agentforce data libraries asks for the same thing: give the
+  agent's permission set the data space under Data Cloud Data Space Management.
+
+What the org has:
+
+- The agent user has the Einstein Agent User profile and seven permission sets, none of them a Data Cloud set.
+  Our own set `Distributor_Agent_Access` uses the Einstein Agent user license.
+- The standard **Data Cloud User** set (`GenieUserEnhancedSecurity`) needs the **Data Cloud** permission set
+  license; the org has 200,000 of them, 2 used.
+- No permission set is associated with a data space through `SetupEntityAccess`, and `ObjectPermissions` has no
+  rows for `ERP_Stock_Level__dlm`: the association is not stored as ordinary object permissions.
+
+Two ways to give the access:
+
+| Option | What changes | For it | Against it |
+|---|---|---|---|
+| A. Assign **Data Cloud User** to the agent user | One assignment; the Data Cloud license is added with it | `default` is already associated; the documented path | More than read access to one DMO; not known whether the Einstein Agent user license accepts the Data Cloud license |
+| B. Associate `default` with **`Distributor_Agent_Access`** | One setting on our own set | Least privilege, our own set | The docs warn some features need a cloned set; not known whether the section shows for an Einstein Agent licence set, or whether it is kept in the set's metadata |
+
+Still unknown: whether a set made from scratch is enough for Flow Get Records and `CdpQuery`. Only a run as the
+agent user answers that, so the first Flow action is also the access test.
 
 ## How the agent reads the DMO
 
@@ -93,12 +128,16 @@ for Data 360. Check the org's Data Cloud usage page before running anything larg
 ## Open items
 
 - Re-uploading the file to refresh the stream: not tried yet.
-- Which permission set gives the agent user read access to a DMO?
+- Agent user access to the DMO: option A or B, to be chosen and tested with the first Flow action.
 - Exact `ConnectApi.CdpQuery` signatures and test behaviour: check the Apex reference.
 - Standard DMO with custom fields, or a custom DMO: a custom DMO (D-52).
 
 ## Sources
 
+- [Associate a Permission Set with a Data Space (Salesforce Help)](https://help.salesforce.com/s/articleView?id=data.c360_a_data_spaces_associate_perm_sets.htm&type=5)
+- [Assign Data Access (Salesforce Help)](https://help.salesforce.com/s/articleView?id=data.c360_a_dc_access.htm&type=5)
+- [Custom Permission Sets in Data Cloud (Salesforce Help)](https://help.salesforce.com/s/articleView?id=data.c360_a_userpermissions_custom.htm&type=5)
+- [Agentforce: Setup & Troubleshoot Agentforce Data Libraries (Salesforce Help)](https://help.salesforce.com/s/articleView?id=004333412&language=en_US&type=1)
 - [Ingest Data by Uploading a File (Salesforce Help)](https://help.salesforce.com/s/articleView?language=en_US&id=data.c360_a_upload_a_csv_file.htm&type=5)
 - [Troubleshooting record counts with the File Upload connector](https://help.salesforce.com/s/articleView?id=005036328&language=en_US&type=1)
 - [Introducing Local File Upload Connector in Data Cloud (Beta)](https://developer.salesforce.com/blogs/2025/02/introducing-local-file-upload-connector-in-data-cloud)
