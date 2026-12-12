@@ -37,6 +37,8 @@ never go here: the repository is public.
   Level, category Other, primary key `stock_key__c`): the nine CSV fields plus four system fields, 16 records.
 - Process Automation Settings: **Let admins debug flows as other users** was turned on (phase 3) for the Data
   Cloud access experiment.
+- `Distributor_Agent_Access` was deployed with the `default` data space (D-53); before that the data space had been
+  ticked and unticked by hand for the access experiment. Flow `Get_ERP_Stock` (draft, inactive) is in the org.
 - Partner Service Agent has a committed version 3 that creates return requests without asking for confirmation. It
   exists only for the Testing Center experiment and must never be activated; version 2 is the active one (D-48).
 
