@@ -236,3 +236,10 @@ starts it. The process runs automatically, and you can navigate away while it ru
 
 Check Data Cloud Setup Home before any Data Cloud step. Objects, permission sets and tabs being present proves
 nothing.
+
+## The File Upload wizard greys out Record Modified Field (2026-12-12)
+
+In the File Upload wizard, Record Modified Field stays disabled even when the file has a DateTime column
+(`exported_at`, detected as DateTime). The stream's refresh mode is `TOTAL_REPLACE`: every upload replaces the whole
+object, so there are no record-by-record updates for the field to order. The field's help text speaks of exactly
+those updates. Leave the field empty; it is optional.

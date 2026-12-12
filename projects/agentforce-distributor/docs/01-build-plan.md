@@ -71,7 +71,7 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
 - [x] Set up the Data Cloud instance (Setup → Data Cloud Setup Home → Get Started; started by the owner)
 - [x] Research: how to get the CSV in, permissions, how the agent reads a DMO ([research](investigation/03-data-cloud-erp-stock.md); D-50, D-51)
 - [x] ERP stock CSV (invented data, keys matching the seed's external ids): `data/data-cloud/erp-stock-export.csv`
-- [ ] Data stream from the CSV through File Upload
+- [x] Data stream from the CSV through File Upload (`ERP_Stock_Export`, DLO `ERP_Stock_Export__dll`, 16 records)
 - [ ] DLO to DMO mapping
 - [ ] Agent user access to the DMO
 - [ ] Flow action: stock from Data Cloud (Get Records on the DMO)

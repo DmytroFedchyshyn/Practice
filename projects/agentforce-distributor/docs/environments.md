@@ -31,6 +31,8 @@ never go here: the repository is public.
 - Data Cloud was set up from Setup → Data Cloud Setup Home → Get Started (phase 3). The setup created the `default`
   data space, the standard data model objects and 17 inactive Salesforce CRM data streams named `<Object>_Home`
   (Account, Contact, Pricebook2 and others), with nothing ingested yet.
+- Data stream `ERP_Stock_Export` (File Upload, category Other, primary key `stock_key`) loaded
+  `data/data-cloud/erp-stock-export.csv` into the data lake object `ERP_Stock_Export__dll`: 16 records.
 - Partner Service Agent has a committed version 3 that creates return requests without asking for confirmation. It
   exists only for the Testing Center experiment and must never be activated; version 2 is the active one (D-48).
 

@@ -61,13 +61,28 @@ query fits better.
 These come from the limits page cited in `environments.md`. The search found no Developer Edition credit allocation
 for Data 360. Check the org's Data Cloud usage page before running anything large.
 
+## What the first stream showed (2026-12-12)
+
+- **File Upload:** the tile is offered under Other Sources with no Beta badge. The wizard accepts a CSV up to 2 GB
+  and 1050 columns.
+- **Field types:** detected correctly, including the date and datetime formats.
+- **Refresh mode:** `TOTAL_REPLACE` (Data Cloud REST API, `/ssot/data-streams`), so a new upload replaces the whole
+  object.
+- **Record Modified Field:** disabled in the wizard. It is meant for record-by-record updates, which a total replace
+  does not do (an inference, not stated in the docs).
+- **Names in the data lake object:** the DLO is `ERP_Stock_Export__dll` and its fields are the CSV headers with
+  `__c` (`stock_key__c`).
+- **Querying it:** Data Cloud SQL through `POST /services/data/v68.0/ssot/query-sql` reads it: `CEN:DST-1001`
+  returned 198 available.
+- **Candidate standard DMO:** `ssot__LocationProductInventory__dlm` (Location Product Inventory). It has location,
+  product and on-hand quantity, but no reserved, available or incoming quantity and no delivery date.
+
 ## Open items
 
-- Is the File Upload tile in the org (Data Streams → New)?
-- Is it still Beta, and can such a stream be refreshed by re-uploading?
+- Re-uploading the file to refresh the stream: not tried yet.
 - Which permission set gives the agent user read access to a DMO?
 - Exact `ConnectApi.CdpQuery` signatures and test behaviour: check the Apex reference.
-- Can the ERP data map to a standard DMO, or does it need a custom DMO?
+- Standard DMO with custom fields, or a custom DMO: to be chosen.
 
 ## Sources
 
