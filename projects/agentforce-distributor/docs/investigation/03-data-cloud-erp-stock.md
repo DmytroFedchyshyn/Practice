@@ -104,6 +104,27 @@ retrieve after step 2 showed a `dataspaceScopes` block with `dataspaceScope` = `
 `ALL`, `objectAccessLevel` = `BY_POLICY` and every view and customize flag `false`: data access through the Allow
 All policy, no Data Cloud setup features. So the access can live in the repository and be deployed.
 
+**Scope of option B.** It is not least privilege. With the org's Allow All policy, a data space on a permission
+set opens every object in that space, so B gives the agent read access to all of `default`, not only
+`ERP_Stock_Level__dlm`.
+
+**What Salesforce intends (Configure Service Agent Access).** An agent user that Salesforce creates gets the
+permission set group `AgentforceServiceAgentUserPsg` (Agentforce Service Agent User, **Data Cloud User**, Prompt
+Template User) and the Data Cloud permission set license. So the Einstein Agent license does take the Data Cloud
+license, and the standard setup gives every service agent the whole `default` space. Our agent user was set up
+by hand (phase 2) and has no such group, which is why it could not read the DMO.
+
+**Narrowing to one object.** Data governance policies decide object access (`objectAccessLevel` = `BY_POLICY`).
+While Allow All is active, granular allow policies have no effect and only deny policies are enforced (Trailhead,
+data governance strategies). So the choices are deny policies for what the agent must not read, or replacing
+Allow All with granular allow policies for everyone. Whether this Developer Edition has the policies is not
+checked yet.
+
+**Not the cause:** the flow reads the right object. `__dlm` is a data model object; a lake object would be
+`__dll`. The Summer '23 release note on Get Records asks for "Read object permissions for the data model
+object", but no permission set in the org has `ObjectPermissions` rows for a DMO: access now goes through data
+spaces and policies.
+
 Step 1 disproves the community reports for this path: without access, Get Records on a DMO fails with an
 "object not supported" error instead of returning nothing. (Whether an agent turns that fault into an empty
 answer is a separate question, to check when the flow becomes an action.)
@@ -167,6 +188,9 @@ for Data 360. Check the org's Data Cloud usage page before running anything larg
 
 ## Sources
 
+- [Configure Service Agent Access (Salesforce Help)](https://help.salesforce.com/s/articleView?language=en_US&id=ai.agent_user.htm&type=5)
+- [Get Records from Data Cloud Objects in Flow Builder (release note)](https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_builder_access_data_cloud_objects_from_get_records_element.htm&language=en_US&release=244&type=5)
+- [Manage the day zero policy (Trailhead)](https://trailhead.salesforce.com/content/learn/modules/data-cloud-data-governance-strategies/manage-the-day-zero-policy)
 - [Associate a Permission Set with a Data Space (Salesforce Help)](https://help.salesforce.com/s/articleView?id=data.c360_a_data_spaces_associate_perm_sets.htm&type=5)
 - [Assign Data Access (Salesforce Help)](https://help.salesforce.com/s/articleView?id=data.c360_a_dc_access.htm&type=5)
 - [Custom Permission Sets in Data Cloud (Salesforce Help)](https://help.salesforce.com/s/articleView?id=data.c360_a_userpermissions_custom.htm&type=5)
