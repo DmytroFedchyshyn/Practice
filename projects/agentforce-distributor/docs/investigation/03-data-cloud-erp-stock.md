@@ -95,6 +95,14 @@ Building the flow showed two things the docs do not say:
 |---|---|---|---|
 | 0 | Admin | none | Records found |
 | 1 | Agent user | none | **Error**, not an empty result: `sObject type 'ERP_Stock_Level__dlm' is not supported` |
+| 2 | Agent user | B: `default` ticked on `Distributor_Agent_Access` (Data Cloud Data Space Management) | Records found |
+| 3 | Agent user | B undone | Error again, same message |
+
+Option B works, and its open questions are answered: the **Data Cloud Data Space Management** section is there
+for a permission set on the Einstein Agent user license, and the association is kept in the set's metadata. A
+retrieve after step 2 showed a `dataspaceScopes` block with `dataspaceScope` = `default`, `dataAccessLevel` =
+`ALL`, `objectAccessLevel` = `BY_POLICY` and every view and customize flag `false`: data access through the Allow
+All policy, no Data Cloud setup features. So the access can live in the repository and be deployed.
 
 Step 1 disproves the community reports for this path: without access, Get Records on a DMO fails with an
 "object not supported" error instead of returning nothing. (Whether an agent turns that fault into an empty
