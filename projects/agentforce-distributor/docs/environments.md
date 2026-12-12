@@ -28,6 +28,9 @@ never go here: the repository is public.
 - Testing Center suites: five in the legacy Testing Center (`AiEvaluationDefinition`, Setup) and three in the new one
   (Agentforce Studio → Tests: a Live and a Simulate conversation suite, a Simulate turn-level suite on version 3), all
   from the experiments recorded in the pitfalls.
+- Data Cloud was set up from Setup → Data Cloud Setup Home → Get Started (phase 3). The setup created the `default`
+  data space, the standard data model objects and 17 inactive Salesforce CRM data streams named `<Object>_Home`
+  (Account, Contact, Pricebook2 and others), with nothing ingested yet.
 - Partner Service Agent has a committed version 3 that creates return requests without asking for confirmation. It
   exists only for the Testing Center experiment and must never be activated; version 2 is the active one (D-48).
 
