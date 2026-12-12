@@ -243,3 +243,23 @@ In the File Upload wizard, Record Modified Field stays disabled even when the fi
 (`exported_at`, detected as DateTime). The stream's refresh mode is `TOTAL_REPLACE`: every upload replaces the whole
 object, so there are no record-by-record updates for the field to order. The field's help text speaks of exactly
 those updates. Leave the field empty; it is optional.
+
+## The agent user cannot see a Data Cloud DMO (2026-12-12)
+
+The flow `Get_ERP_Stock` (Get Records on `ERP_Stock_Level__dlm`, User Context) found the records when the admin ran
+it, but failed when Flow Debug ran it as the agent user: `sObject type 'ERP_Stock_Level__dlm' is not supported`.
+It is an error, not an empty result, and it reads as if the object did not exist. Object permissions do not help:
+no permission set in the org has object permissions on a DMO. A Data Cloud object is reached through a **data
+space** associated with the user's permission set, and then through the data governance policies.
+
+Our agent user was created by hand, so it had no data space. An agent user that Salesforce creates gets
+`AgentforceServiceAgentUserPsg`, which includes the Data Cloud User set and with it `default`.
+
+Way out: Setup → Permission Sets → `Distributor_Agent_Access` → Data Cloud Data Space Management → Edit → tick
+`default` (in metadata, the set's `dataspaceScopes` block). Checked both ways: with the data space the flow reads the
+DMO, without it the error comes back. Mind the scope: with the org's Allow All policy this opens every object in
+`default` (D-53). Details in the [research](investigation/03-data-cloud-erp-stock.md).
+
+Two smaller traps on the way: a DMO is not offered for a Record variable in Flow Builder (only CRM objects), and Get
+Records shows it only after **Data Source** is switched to **Data Cloud Object**.
+

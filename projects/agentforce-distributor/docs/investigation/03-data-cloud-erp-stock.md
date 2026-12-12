@@ -125,6 +125,18 @@ checked yet.
 object", but no permission set in the org has `ObjectPermissions` rows for a DMO: access now goes through data
 spaces and policies.
 
+**Data governance in this org (checked 2026-12-12).** Data Cloud → Data Governance → Policies lists one active
+policy, **All Data Access Ruleset** (Data Access, Internal User, created by Automated Process). In metadata it is
+`PolicyRuleDefinition` `AllDataAccessRule` in the set `AllDataAccessRuleset`: effect `Permit`, action `TupleRead`,
+any principal, any resource of type OBJECT or FIELD. The page shows "To access all features, contact your
+Salesforce account executive to upgrade your license", yet **New** works: a Data Access policy can protect an
+Object, Field or Record, allow or deny, scoped to data spaces, with resource conditions on **Tag** or
+**Classification** and principal conditions on **Assigned Permission**. So narrowing is possible here, by tagging
+objects and writing deny (or, without Allow All, allow) rules for a custom permission. Not built yet (D-53); the
+builder was opened and closed without saving.
+
+Also seen in Setup: the DMO field `KQ_stock_key__c` is labelled **Key Qualifier stock_key**.
+
 Step 1 disproves the community reports for this path: without access, Get Records on a DMO fails with an
 "object not supported" error instead of returning nothing. (Whether an agent turns that fault into an empty
 answer is a separate question, to check when the flow becomes an action.)
@@ -182,7 +194,7 @@ for Data 360. Check the org's Data Cloud usage page before running anything larg
 ## Open items
 
 - Re-uploading the file to refresh the stream: not tried yet.
-- Agent user access to the DMO: option A or B, to be chosen and tested with the first Flow action.
+- Agent user access to the DMO: option B chosen (D-53); option A not run, it gives more than B.
 - Exact `ConnectApi.CdpQuery` signatures and test behaviour: check the Apex reference.
 - Standard DMO with custom fields, or a custom DMO: a custom DMO (D-52).
 
