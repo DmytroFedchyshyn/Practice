@@ -1,0 +1,20 @@
+{
+  "schemas": [
+    {
+      "name": "erp_stock_level",
+      "label": "ERP Stock Level",
+      "schemaType": "IngestApi",
+      "fields": [
+        { "name": "stock_key", "label": "stock_key", "dataType": "Text" },
+        { "name": "warehouse_code", "label": "warehouse_code", "dataType": "Text" },
+        { "name": "product_code", "label": "product_code", "dataType": "Text" },
+        { "name": "quantity_on_hand", "label": "quantity_on_hand", "dataType": "Number" },
+        { "name": "quantity_reserved", "label": "quantity_reserved", "dataType": "Number" },
+        { "name": "quantity_available", "label": "quantity_available", "dataType": "Number" },
+        { "name": "quantity_incoming", "label": "quantity_incoming", "dataType": "Number" },
+        { "name": "next_delivery_date", "label": "next_delivery_date", "dataType": "DateOnly" },
+        { "name": "exported_at", "label": "exported_at", "dataType": "DateTime" }
+      ]
+    }
+  ]
+}

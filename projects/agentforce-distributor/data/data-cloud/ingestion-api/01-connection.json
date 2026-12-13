@@ -1,0 +1,5 @@
+{
+  "connectorType": "IngestApi",
+  "name": "ERP_Stock_Feed",
+  "label": "ERP Stock Feed"
+}

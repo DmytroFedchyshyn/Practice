@@ -1,0 +1,22 @@
+{
+  "name": "ERP_Stock_Feed_erp_stock_level",
+  "label": "ERP Stock Feed - erp_stock_level",
+  "datastreamType": "INGEST_API",
+  "connectorInfo": {
+    "connectorType": "IngestApi",
+    "connectorDetails": { "name": "ERP_Stock_Feed", "events": ["erp_stock_level"] }
+  },
+  "dataLakeObjectInfo": {
+    "name": "ERP_Stock_Feed_erp_stock_level",
+    "label": "ERP Stock Feed - erp_stock_level",
+    "category": "Other",
+    "recordModifiedFieldName": "exported_at",
+    "dataspaceInfo": [{ "name": "default" }],
+    "dataLakeFieldInputRepresentations": [
+      { "name": "stock_key", "label": "stock_key", "dataType": "Text", "isPrimaryKey": true }
+    ]
+  },
+  "refreshConfig": { "refreshMode": "UPSERT" },
+  "sourceFields": [],
+  "mappings": []
+}

@@ -1,0 +1,15 @@
+{
+  "sourceEntityDeveloperName": "ERP_Stock_Feed_erp_stock_level__dll",
+  "targetEntityDeveloperName": "ERP_Stock_Level__dlm",
+  "fieldMapping": [
+    { "sourceFieldDeveloperName": "stock_key__c", "targetFieldDeveloperName": "stock_key__c" },
+    { "sourceFieldDeveloperName": "warehouse_code__c", "targetFieldDeveloperName": "warehouse_code__c" },
+    { "sourceFieldDeveloperName": "product_code__c", "targetFieldDeveloperName": "product_code__c" },
+    { "sourceFieldDeveloperName": "quantity_on_hand__c", "targetFieldDeveloperName": "quantity_on_hand__c" },
+    { "sourceFieldDeveloperName": "quantity_reserved__c", "targetFieldDeveloperName": "quantity_reserved__c" },
+    { "sourceFieldDeveloperName": "quantity_available__c", "targetFieldDeveloperName": "quantity_available__c" },
+    { "sourceFieldDeveloperName": "quantity_incoming__c", "targetFieldDeveloperName": "quantity_incoming__c" },
+    { "sourceFieldDeveloperName": "next_delivery_date__c", "targetFieldDeveloperName": "next_delivery_date__c" },
+    { "sourceFieldDeveloperName": "exported_at__c", "targetFieldDeveloperName": "exported_at__c" }
+  ]
+}
