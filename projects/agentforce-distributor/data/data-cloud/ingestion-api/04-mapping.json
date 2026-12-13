@@ -1,5 +1,5 @@
 {
-  "sourceEntityDeveloperName": "ERP_Stock_Feed_erp_stock_level__dll",
+  "sourceEntityDeveloperName": "set by the script from the data stream",
   "targetEntityDeveloperName": "ERP_Stock_Level__dlm",
   "fieldMapping": [
     { "sourceFieldDeveloperName": "stock_key__c", "targetFieldDeveloperName": "stock_key__c" },

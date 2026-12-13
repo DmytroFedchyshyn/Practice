@@ -19,7 +19,6 @@ BASE="/services/data/v${API_VERSION:-68.0}/ssot"
 DIR=data/data-cloud/ingestion-api
 # Data Cloud appends a UUID to the name sent in 01-connection.json, so the connection is found by its label.
 CONNECTION_LABEL="ERP Stock Feed"
-STREAM=ERP_Stock_Feed_erp_stock_level
 
 # sf prints update warnings before the JSON body; keep only the body.
 call() { sf api request rest "$@" -o "$ORG" 2>/dev/null | sed -n '/^[{[]/,$p'; }
@@ -28,6 +27,18 @@ call() { sf api request rest "$@" -o "$ORG" 2>/dev/null | sed -n '/^[{[]/,$p'; }
 connection_field() {
     call "$BASE/connections?connectorType=IngestApi" |
         node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const c=(JSON.parse(s).connections||[]).find(x=>x.label===process.argv[1]);if(!c){console.error("No connection labelled "+process.argv[1]+"; run the connection step first.");process.exit(2)}console.log(c[process.argv[2]])})' "$CONNECTION_LABEL" "$1"
+}
+
+# Prints the generated name of the connection's data stream, or of its DLO: stream_field name | stream_field dlo
+stream_field() {
+    call "$BASE/data-streams?connectionName=$(connection_field name)" |
+        node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const d=(JSON.parse(s).dataStreams||[])[0];if(!d){console.error("No data stream yet; run the stream step first.");process.exit(2)}console.log(process.argv[1]==="dlo"?d.dataLakeObjectInfo.name:d.name)})' "$1"
+}
+
+# 04-mapping.json with the DLO's generated name as the source.
+mapping_body() {
+    local dlo; dlo=$(stream_field dlo)
+    node -e 'const b=JSON.parse(require("fs").readFileSync(process.argv[1]));b.sourceEntityDeveloperName=process.argv[2];console.log(JSON.stringify(b))' "$DIR/04-mapping.json" "$dlo"
 }
 
 # 03-data-stream.json with the connection's generated name in connectorDetails.name.
@@ -41,14 +52,22 @@ case "${1:-}" in
         echo "== Ingestion API connections"; call "$BASE/connections?connectorType=IngestApi"
         if id=$(connection_field id 2>/dev/null); then
             echo "== Schema"; call "$BASE/connections/$id/schema"
-            echo "== Endpoints"; call "$BASE/connections/$id/endpoints"
+            echo "== Endpoints (OpenAPI YAML)"; sf api request rest "$BASE/connections/$id/endpoints" -o "$ORG" 2>/dev/null | grep -v "Warning:"
         fi
-        echo "== Data stream"; call "$BASE/data-streams/$STREAM?includeMappings=true" || true
+        if stream=$(stream_field name 2>/dev/null); then echo "== Data stream"; call "$BASE/data-streams/$stream?includeMappings=true"; fi
         ;;
     connection) call "$BASE/connections" -X POST -b "@$DIR/01-connection.json" ;;
     schema-test) call "$BASE/connections/$(connection_field id)/schema/actions/test" -X POST -b "@$DIR/02-schema.json" ;;
     schema) call "$BASE/connections/$(connection_field id)/schema" -X PUT -b "@$DIR/02-schema.json" ;;
-    stream) stream_body | call "$BASE/data-streams" -X POST -b - ;;
-    mapping) call "$BASE/data-model-object-mappings?dataspace=default" -X POST -b "@$DIR/04-mapping.json" ;;
+    stream)
+        body=$(mktemp); trap 'rm -f "$body"' EXIT
+        stream_body > "$body"
+        call "$BASE/data-streams" -X POST -b "@$body"
+        ;;
+    mapping)
+        body=$(mktemp); trap 'rm -f "$body"' EXIT
+        mapping_body > "$body"
+        call "$BASE/data-model-object-mappings?dataspace=default" -X POST -b "@$body"
+        ;;
     *) sed -n '2,15p' "$0"; exit 2 ;;
 esac

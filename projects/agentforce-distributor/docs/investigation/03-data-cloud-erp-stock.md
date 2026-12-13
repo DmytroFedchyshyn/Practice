@@ -316,8 +316,16 @@ API spec (`cdp-connect-api-Swagger.yaml`) and from a `GET /ssot/data-streams/ERP
 | Schema test | `POST /ssot/connections/{id}/schema/actions/test` | `success: true`, also for a made-up data type and for an object label with a space: it does not check types or names |
 | Schema | `PUT /ssot/connections/{id}/schema` (JSON, not the OpenAPI YAML the UI takes) | first refused: `InvalidCharacterObjectName:ERP Stock Level` (the object **label** follows the name rules); then stored, 9 fields |
 
+| Data stream | `POST /ssot/data-streams` (`datastreamType: INGEST_API`, DLO category Other, only the primary key `stock_key` in the DLO fields, `recordModifiedFieldName: exported_at`, `UPSERT`) | created and `ACTIVE`; Data Cloud named it `ERP_Stock_Feed_erp_stock_level_<suffix>` and its DLO `..._<suffix>__dll`, ignored the label sent, and built the other DLO fields from the schema (with a `KQ_stock_key` key-qualifier field, as in the file stream) |
+| Mapping | `POST /ssot/data-model-object-mappings?dataspace=default` | created: a second source on `ERP_Stock_Level__dlm` is accepted; system fields such as `DataSource__c` were added to the mapping without being asked for. The DMO still has 16 records |
+| Endpoints | `GET /ssot/connections/{id}/endpoints` | an OpenAPI YAML (not JSON): `POST` and `DELETE` on `https://<tenant>/api/v1/ingest/sources/ERP_Stock_Feed/erp_stock_level`; the source path uses the name sent, without the UUID |
+
 Traps:
 
+- Names sent for the connection and the data stream come back with a generated suffix, so every later step looks
+  them up (`connectionName` filter on `GET /ssot/data-streams`).
+- `sf api request rest -b -` (body from standard input) sent an empty body (`JSON_PARSER_ERROR`); a temporary file
+  with `-b @file` works.
 - `sf api request rest -b` takes a file only with an `@` prefix (`-b @file.json`); without it the path is sent as the
   body and the API answers `JSON_PARSER_ERROR`.
 - Data Cloud appends a UUID to the connection's name, so the script finds the connection by its label and puts the

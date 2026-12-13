@@ -48,7 +48,8 @@ never go here: the repository is public.
 - The agent user's old trace flag (from the callout experiment) was reused on 2026-12-13 with the new debug level
   `Dst_Agent_Debug` for one hour, then expired again.
 - Data Cloud has an Ingestion API connection labelled `ERP Stock Feed` (2026-12-13, through the Connect API) with
-  the schema object `erp_stock_level`; no data stream yet.
+  the schema object `erp_stock_level`, an active data stream `ERP_Stock_Feed_erp_stock_level_<suffix>` (category
+  Other, key `stock_key`, upsert) and a mapping of its DLO to `ERP_Stock_Level__dlm`; no records sent yet.
 - Version 4 of Partner Service Agent (2026-11-25) adds a Carrier Status subagent on `CalloutProbeAction`: an
   earlier callout experiment, never activated, not in the repository.
 - Version 5 (2026-12-13) adds `check_erp_stock`: made in Builder from version 2, then overwritten and committed by
