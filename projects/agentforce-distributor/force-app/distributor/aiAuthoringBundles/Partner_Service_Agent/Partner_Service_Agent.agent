@@ -102,14 +102,18 @@ subagent orders:
 
 subagent stock:
     label: "Stock"
-    description: "Questions about how many units of a product are available to order, in total and per warehouse."
+    description: "Questions about how many units of a product are available to order, in total and per warehouse, and about incoming stock, next delivery dates and ERP stock figures."
     reasoning:
         instructions: ->
             | Use {!@actions.check_product_stock} with the product code, or with one keyword of the product name in the singular: "cordless drills" becomes "drill", "angle grinders" becomes "grinder".
             | If the action returns AMBIGUOUS_PRODUCT, show the partner the matching products from its message and ask which one they mean.
             | Available means on hand minus what is reserved for open orders; never promise a delivery date from stock alone.
+            | For incoming quantity, the next delivery date or the latest ERP figures, use {!@actions.check_erp_stock} with the same product code or keyword; it reads the ERP export per warehouse.
+            | If {!@actions.check_erp_stock} returns AMBIGUOUS_PRODUCT, show the matches from its message and ask which one; on any other error, tell the partner its message in your own words.
         actions:
             check_product_stock: @actions.check_product_stock
+                with product = ...
+            check_erp_stock: @actions.check_erp_stock
                 with product = ...
     actions:
         check_product_stock:
@@ -143,6 +147,40 @@ subagent stock:
                 "stock": string
                     description: "One line per product: total units available to order and the split per warehouse."
                     label: "Stock"
+                    is_displayable: False
+                    filter_from_agent: False
+        check_erp_stock:
+            description: "Reads the ERP stock export for one product: on hand, reserved, available, incoming quantity and next delivery date per warehouse. Use it for incoming stock, delivery dates or fresh ERP figures."
+            label: "Check ERP Stock"
+            require_user_confirmation: False
+            include_in_progress_indicator: True
+            target: "flow://Get_ERP_Stock"
+            inputs:
+                "product": string
+                    description: "Product code, for example DST-2002, or one keyword of the product name in the singular, for example drill."
+                    label: "Product"
+                    is_required: True
+                    is_user_input: True
+            outputs:
+                "success": boolean
+                    description: "True when the product was found and the ERP export has stock rows for it, including when the stock is zero."
+                    label: "Success"
+                    is_displayable: False
+                    filter_from_agent: False
+                "errorCode": string
+                    description: "Set when Success is false: PRODUCT_REQUIRED, PRODUCT_NOT_FOUND, AMBIGUOUS_PRODUCT, NO_ERP_STOCK or ERP_STOCK_UNAVAILABLE."
+                    label: "Error Code"
+                    is_displayable: False
+                    filter_from_agent: False
+                "message": string
+                    description: "One sentence that explains the outcome. On AMBIGUOUS_PRODUCT it lists the matching products."
+                    label: "Message"
+                    is_displayable: False
+                    filter_from_agent: False
+                "stockRows": list[object]
+                    description: "The ERP stock of the product, one row per warehouse: warehouse code, on hand, reserved, available (on hand minus reserved), incoming quantity, next delivery date (empty when nothing is incoming) and when the ERP export was taken. Empty unless Success is true."
+                    label: "Stock Rows"
+                    complex_data_type_name: "lightning__recordInfoType"
                     is_displayable: False
                     filter_from_agent: False
 
