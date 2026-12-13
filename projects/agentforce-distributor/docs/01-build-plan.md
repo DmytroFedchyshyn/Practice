@@ -74,7 +74,7 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
 - [x] Data stream from the CSV through File Upload (`ERP_Stock_Export`, DLO `ERP_Stock_Export__dll`, 16 records)
 - [x] DLO to DMO mapping (custom DMO `ERP_Stock_Level__dlm`, category Other, 16 records; D-52)
 - [x] Agent user access to the DMO (`default` data space on `Distributor_Agent_Access`, deployed; D-53)
-- [ ] Flow action: stock from Data Cloud (Get Records on the DMO)
+- [x] Flow action: stock from Data Cloud (`Get_ERP_Stock`, active; `check_erp_stock` in agent version 5, built in Builder and in code, tested live; not activated yet)
 - [ ] Apex: stock from Data Cloud through `ConnectApi.CdpQuery`, compared with `Stock_Level__c`
 - [ ] Ingestion API stream for the same feed
 - [ ] Unstructured data: PDF reference documents, search index, retriever for the agent

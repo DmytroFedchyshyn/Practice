@@ -263,3 +263,21 @@ DMO, without it the error comes back. Mind the scope: with the org's Allow All p
 Two smaller traps on the way: a DMO is not offered for a Record variable in Flow Builder (only CRM objects), and Get
 Records shows it only after **Data Source** is switched to **Data Cloud Object**.
 
+## `sf agent publish` overwrites the open Builder draft (2026-12-13)
+
+Version 5 of Partner Service Agent was made in Agentforce Builder (New Version from version 2), changed and saved but
+not committed. `sf agent publish authoring-bundle` was then run to make the same change from code, expecting a
+version 6. There was none: the CLI wrote the local `.agent` file into the uncommitted version 5 and committed it,
+so the Builder edits were replaced without a warning. Only a retrieve taken before (`AiAuthoringBundle:
+Partner_Service_Agent_5`) kept them.
+
+Way out: retrieve an open draft before publishing from code, or commit or discard it first; check
+`sf org list metadata -m AiAuthoringBundle` for a version newer than the last committed one.
+
+## Builder's New Action dialog forgets the action type (2026-12-13)
+
+In Agentforce Builder, Stock → **+** → New Action with Reference Action Type = Flow and **Create and Open** made a
+placeholder action (`target: "placeholder://"`). The type and the flow had to be picked again in the action's own
+form; only then did Builder fill in the inputs and outputs from the flow. Add from Asset Library does not list custom
+flows at all.
+

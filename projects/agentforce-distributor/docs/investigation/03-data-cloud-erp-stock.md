@@ -216,6 +216,42 @@ Traps found while building it:
 - Each deploy of a draft replaces the inactive version and gives it a new Id, so an open Flow Builder tab on the old
   Id fails with "We can't open this flow right now".
 
+## The action in the agent, built twice (2026-12-13)
+
+The same action, `check_erp_stock` → `flow://Get_ERP_Stock` in the Stock subagent, was added once in Agentforce
+Builder and once in the Agent Script file, and each was tested with live actions.
+
+**In Builder** (a new draft, version 5, made from the active version 2): Stock → **+** → New Action. Add from Asset
+Library does not list the flow: it holds standard actions only. Builder pulled every input and output description
+from the flow and typed `stockRows` as `list[object]` with `complex_data_type_name: "lightning__recordInfoType"`: a
+collection of DMO records is accepted as an action output, the same as a CRM record collection (OQ-2).
+
+**In code**: the same block in `Partner_Service_Agent.agent`, `sf agent validate authoring-bundle`, then a live
+preview of the local file (`sf agent preview start --authoring-bundle ... --use-live-actions`), then
+`sf agent publish authoring-bundle`.
+
+| Utterance | Builder version | Code version |
+|---|---|---|
+| "When is the next delivery of DST-2002 and how many are incoming?" | `check_erp_stock`: 40 incoming to CEN, delivery 2026-12-02, none to WST | same |
+| "And what is incoming for box products in the ERP?" | `AMBIGUOUS_PRODUCT`, lists DST-3001 and DST-3002, asks which | same |
+| "How many units of DST-1003 can I order right now?" | `check_product_stock`: 17 (2 + 15) | same |
+| "Is anything incoming for ladders?" | — | "No active product matches ladder", asks for a code |
+
+The answers match the CSV. Both previews ran as the admin, so they prove the agent wiring, not the agent user's
+data space; that was proved by Flow Debug as the agent user (above).
+
+Where the two differ:
+
+- The New Action dialog's **Reference Action Type = Flow is lost**: the action is created as a placeholder
+  (`target: "placeholder://"`) and the type and flow are chosen again in the action's form.
+- Builder leaves the input `is_required: False` and omits `is_user_input`, `require_user_confirmation` and
+  `include_in_progress_indicator`; the code version sets them as `check_product_stock` does.
+- Builder's rich-text instructions are saved as one multi-line `|` block instead of one `|` line each, and an action
+  named in plain text stays plain text, not `{!@actions.check_erp_stock}`.
+- **Publishing from the CLI does not make a new version when the agent has an uncommitted draft**: it writes the
+  local script into that draft and commits it. Version 5, built in Builder, became the code version; the Builder
+  text survives only in a retrieve taken before. Version 5 is committed and inactive; version 2 stays active.
+
 ## Open items
 
 - Re-uploading the file to refresh the stream: not tried yet.
