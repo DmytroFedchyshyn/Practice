@@ -30,3 +30,8 @@ coverage/
 
 # Local values: the agent user's username for tools/agent-user.sh
 .env
+
+# Ingestion API client (D-58): the JWT key pair and the external client app's global OAuth settings,
+# which hold the certificate and consumer key and must stay out of source control
+.secrets/
+force-app/distributor/extlClntAppGlobalOauthSets/

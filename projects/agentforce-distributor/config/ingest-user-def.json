@@ -1,0 +1,13 @@
+{
+  "Username": "INGEST_USER",
+  "LastName": "ERP Feed",
+  "FirstName": "Distributor",
+  "Alias": "erpfeed",
+  "Email": "erp-feed@example.com",
+  "profileName": "Minimum Access - API Only Integrations",
+  "permsets": ["Distributor_ERP_Ingest"],
+  "TimeZoneSidKey": "Europe/Kiev",
+  "LocaleSidKey": "en_US",
+  "LanguageLocaleKey": "en_US",
+  "EmailEncodingKey": "UTF-8"
+}

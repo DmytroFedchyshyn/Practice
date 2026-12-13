@@ -1,0 +1,25 @@
+{
+  "data": [
+    {
+      "stock_key": "CEN:DST-2002",
+      "warehouse_code": "CEN",
+      "product_code": "DST-2002",
+      "quantity_on_hand": 0,
+      "quantity_reserved": 0,
+      "quantity_available": 0,
+      "quantity_incoming": 40,
+      "next_delivery_date": "2026-12-18",
+      "exported_at": "2026-12-13T21:00:00.000Z"
+    },
+    {
+      "stock_key": "CEN:DST-1003",
+      "warehouse_code": "CEN",
+      "product_code": "DST-1003",
+      "quantity_on_hand": 8,
+      "quantity_reserved": 6,
+      "quantity_available": 2,
+      "quantity_incoming": 0,
+      "exported_at": "2026-12-13T21:00:00.000Z"
+    }
+  ]
+}

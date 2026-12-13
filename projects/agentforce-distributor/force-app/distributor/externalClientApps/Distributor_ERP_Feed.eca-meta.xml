@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExternalClientApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <contactEmail>erp-feed@example.com</contactEmail>
+    <description>The invented ERP's stock feed: sends stock rows to the Data Cloud Ingestion API connection ERP Stock Feed with the OAuth 2.0 JWT bearer flow (D-58).</description>
+    <distributionState>Local</distributionState>
+    <isProtected>false</isProtected>
+    <label>Distributor ERP Feed</label>
+</ExternalClientApplication>
