@@ -35,3 +35,9 @@ The help's rules for File Upload, which this file follows:
 - CSV with a header row, under 100 MB.
 - No newlines inside values.
 - No empty values in the primary key column.
+
+## `erp-stock-ingestion-schema.yaml`
+
+The OpenAPI 3.0 schema uploaded to the Ingestion API connector (D-58): one object, `erp_stock_level`, with the same
+nine fields as the CSV. Dates are `yyyy-MM-dd`, datetimes `yyyy-MM-dd'T'HH:mm:ss.SSS'Z'`. A field or object, once
+uploaded, can never be removed, and field names must not contain `__`.

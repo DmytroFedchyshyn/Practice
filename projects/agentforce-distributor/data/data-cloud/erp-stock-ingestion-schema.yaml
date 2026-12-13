@@ -1,0 +1,33 @@
+openapi: 3.0.3
+info:
+  title: ERP stock feed
+  version: 1.0.0
+  description: >
+    Ingestion API schema for the invented ERP's stock feed: one row per warehouse and product, the same fields as
+    erp-stock-export.csv. Field names must not contain "__" and can never be removed once uploaded.
+components:
+  schemas:
+    erp_stock_level:
+      type: object
+      properties:
+        stock_key:
+          type: string
+          description: Warehouse code and product code joined by a colon, for example CEN:DST-1001. Primary key.
+        warehouse_code:
+          type: string
+        product_code:
+          type: string
+        quantity_on_hand:
+          type: number
+        quantity_reserved:
+          type: number
+        quantity_available:
+          type: number
+        quantity_incoming:
+          type: number
+        next_delivery_date:
+          type: string
+          format: date
+        exported_at:
+          type: string
+          format: date-time
