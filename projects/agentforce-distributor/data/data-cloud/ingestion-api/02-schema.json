@@ -2,7 +2,7 @@
   "schemas": [
     {
       "name": "erp_stock_level",
-      "label": "ERP Stock Level",
+      "label": "erp_stock_level",
       "schemaType": "IngestApi",
       "fields": [
         { "name": "stock_key", "label": "stock_key", "dataType": "Text" },
@@ -12,7 +12,7 @@
         { "name": "quantity_reserved", "label": "quantity_reserved", "dataType": "Number" },
         { "name": "quantity_available", "label": "quantity_available", "dataType": "Number" },
         { "name": "quantity_incoming", "label": "quantity_incoming", "dataType": "Number" },
-        { "name": "next_delivery_date", "label": "next_delivery_date", "dataType": "DateOnly" },
+        { "name": "next_delivery_date", "label": "next_delivery_date", "dataType": "Date" },
         { "name": "exported_at", "label": "exported_at", "dataType": "DateTime" }
       ]
     }

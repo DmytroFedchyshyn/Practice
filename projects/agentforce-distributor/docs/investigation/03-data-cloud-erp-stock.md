@@ -302,6 +302,30 @@ all the same.
 After the fix, as the agent user: DST-1003 "differ" (CEN: CRM 2 available of 8, ERP 0 with 8 reserved; WST 15 in
 both), DST-2002 "agree" (and 40 incoming at CEN), "box" asks which product.
 
+## Ingestion API through the CLI (2026-12-13)
+
+The setup runs through the Data 360 Connect REST API with the CLI's own org login (`sf api request rest`), scripted
+in `tools/ingestion-api-setup.sh` with the request bodies in `data/data-cloud/ingestion-api/` (D-58). Metadata alone
+was not used: `DataConnectorIngestApi` holds only a name and a label, and the retrieved file stream's
+`DataStreamDefinition` holds org-specific S3 paths and upload Ids. The request shapes come from the public Connect
+API spec (`cdp-connect-api-Swagger.yaml`) and from a `GET /ssot/data-streams/ERP_Stock_Export` of the file stream.
+
+| Step | Call | Result |
+|---|---|---|
+| Connection | `POST /ssot/connections` `{"connectorType": "IngestApi", "name": "ERP_Stock_Feed", ...}` | created; the name came back as `ERP_Stock_Feed_<uuid>`, status `CONNECTED`, with a tenant-specific endpoint |
+| Schema test | `POST /ssot/connections/{id}/schema/actions/test` | `success: true`, also for a made-up data type and for an object label with a space: it does not check types or names |
+| Schema | `PUT /ssot/connections/{id}/schema` (JSON, not the OpenAPI YAML the UI takes) | first refused: `InvalidCharacterObjectName:ERP Stock Level` (the object **label** follows the name rules); then stored, 9 fields |
+
+Traps:
+
+- `sf api request rest -b` takes a file only with an `@` prefix (`-b @file.json`); without it the path is sent as the
+  body and the API answers `JSON_PARSER_ERROR`.
+- Data Cloud appends a UUID to the connection's name, so the script finds the connection by its label and puts the
+  generated name into the data stream request.
+- The schema's field types include `Date`, `DateOnly` and `DateTime`. The file stream's DLO types
+  `next_delivery_date` as `Date` and maps it to the DMO's date field, so the schema uses `Date` too.
+- The Connect API spec does not parse as strict YAML: a sample on line 68479 uses typographic quotes.
+
 ## Open items
 
 - Re-uploading the file to refresh the stream: not tried yet.
