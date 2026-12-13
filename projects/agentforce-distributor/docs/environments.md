@@ -41,6 +41,8 @@ never go here: the repository is public.
   ticked and unticked by hand for the access experiment. Flow `Get_ERP_Stock` is deployed and active (version 1, activated 2026-12-12).
 - Partner Service Agent has a committed version 3 that creates return requests without asking for confirmation. It
   exists only for the Testing Center experiment and must never be activated (D-48).
+- Apex `ErpStockSelector`, `StockComparisonService` and `CompareStockSourcesAction` are deployed (2026-12-13), and
+  `Distributor_Agent_Access` grants the action class; the action is not in the agent yet.
 - Version 4 of Partner Service Agent (2026-11-25) adds a Carrier Status subagent on `CalloutProbeAction`: an
   earlier callout experiment, never activated, not in the repository.
 - Version 5 (2026-12-13) adds `check_erp_stock`: made in Builder from version 2, then overwritten and committed by
