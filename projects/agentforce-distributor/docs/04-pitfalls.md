@@ -281,3 +281,11 @@ placeholder action (`target: "placeholder://"`). The type and the flow had to be
 form; only then did Builder fill in the inputs and outputs from the flow. Add from Asset Library does not list custom
 flows at all.
 
+## CdpQuery returns datetimes that JSON cannot read (2026-12-13)
+
+`ConnectApi.CdpQuery.queryAnsiSqlV2` returned `exported_at__c` as the text `2026-11-25 06:00:00.000 UTC`.
+`JSON.deserialize` into a `Datetime`, which reads ISO 8601, failed with `System.JSONException: Invalid format`.
+Unit tests had passed, because the hand-built mock used ISO text. Way out: `Datetime.valueOfGmt` on the first 19
+characters. The same call returns numbers with 18 decimal places (`40.000000000000000000`). `sfsqlquery`'s typed
+`Row` accessors avoid both.
+

@@ -144,8 +144,11 @@ public inherited sharing class ErpStockSelector {
         return value == null ? null : Date.valueOf(String.valueOf(value).left(10));
     }
 
-    /** Data Cloud writes datetimes as ISO 8601 text, for example 2026-11-25T06:00:00.000Z. */
+    /**
+     * queryAnsiSqlV2 returns datetimes as text in UTC, for example 2026-11-25 06:00:00.000 UTC; ISO 8601 text
+     * (2026-11-25T06:00:00.000Z) is read the same way.
+     */
     private static Datetime toDatetime(Object value) {
-        return value == null ? null : (Datetime) JSON.deserialize('"' + String.valueOf(value) + '"', Datetime.class);
+        return value == null ? null : Datetime.valueOfGmt(String.valueOf(value).replace('T', ' ').left(19));
     }
 }

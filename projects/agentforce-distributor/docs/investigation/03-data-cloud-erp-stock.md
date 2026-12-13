@@ -252,11 +252,41 @@ Where the two differ:
   local script into that draft and commits it. Version 5, built in Builder, became the code version; the Builder
   text survives only in a retrieve taken before. Version 5 is committed and inactive; version 2 stays active.
 
+## Apex: sfsqlquery and CdpQuery compared (2026-12-13)
+
+The Data 360 query guide now recommends the **`sfsqlquery` namespace** for all new development and keeps
+`ConnectApi.CdpQuery` "for backward compatibility" as a low-level mirror of the Connect REST API. Both run as the
+current user and take a data space name.
+
+| | `sfsqlquery` | `ConnectApi.CdpQuery.queryAnsiSqlV2` |
+|---|---|---|
+| Call | `sfsqlquery.SqlStatement.create(input, 'default').execute()`, a `SqlRowIterator` of `Row` | `queryAnsiSqlV2(input, 'default')`, a `CdpQueryOutputV2` |
+| User input | `ConnectApi.QuerySqlInput.sqlParameters`, named `:code0` in the SQL | `CdpQueryInput.sql` only: text, so codes are format-checked before they go in |
+| Reading a row | typed by column name: `getString`, `getDecimal`, `getDate`, `getDateTime` | `rowData` as `List<Object>`, positions from `metadata.placeInOrder` |
+| Numbers | `Decimal` 40 | `Decimal` 40.000000000000000000 (18 decimal places) |
+| Datetimes | read by `getDateTime` | text `2026-11-25 06:00:00.000 UTC`, not ISO 8601: `JSON.deserialize` fails on it |
+| Tests | `sfsqlquery.SqlTester.setMockMetadata` / `setMockRows` | no mock; the output classes can be built by hand and the mapping tested apart |
+| Run in the org (DST-1003, DST-2002) | same 4 rows | same 4 rows, same values |
+
+The first call took 309 ms and the second 91 ms in one run of `scripts/apex/compare-dc-query-apis.apex`: the order of
+the calls likely matters more than the API, so no speed claim is made.
+
+Traps:
+
+- The `SqlTester` example in the Apex reference sets `mockRow.rowData`; the field of `ConnectApi.QuerySqlRow` is
+  `row` ("Variable does not exist: rowData").
+- A test that sets no `SqlTester` mock does not fail on the query, so the `ERP_STOCK_UNAVAILABLE` branch cannot be
+  reached from a unit test.
+- `merge` is a reserved word in Apex and cannot name a method.
+
+`StockComparisonService` found the expected difference: DST-1003 at CEN, CRM 2 available, ERP 0 (8 on hand, 8
+reserved), difference −2; DST-2002 agrees in both warehouses. The script ran as the admin; the agent user's access
+goes through the same data space (D-53).
+
 ## Open items
 
 - Re-uploading the file to refresh the stream: not tried yet.
 - Agent user access to the DMO: option B chosen (D-53); option A not run, it gives more than B.
-- Exact `ConnectApi.CdpQuery` signatures and test behaviour: check the Apex reference.
 - Standard DMO with custom fields, or a custom DMO: a custom DMO (D-52).
 
 ## Sources

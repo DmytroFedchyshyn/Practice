@@ -46,6 +46,19 @@ private class ErpStockSelectorTest {
     }
 
     @IsTest
+    static void readsTheDatetimeTextThatCdpQueryReturns() {
+        List<Object> values = ErpStockMocks.row('DST-1003', 'CEN', 8, 8, 0, null);
+        values[7] = '2026-11-25 06:00:00.000 UTC';
+
+        ErpStockSelector.ErpStockRow row = ErpStockSelector.fromCdpQuery(
+                ErpStockMocks.cdpQueryOutput(new List<List<Object>>{ values })
+            )
+            .get('DST-1003')[0];
+
+        Assert.areEqual(Datetime.newInstanceGmt(2026, 11, 25, 6, 0, 0), row.exportedAt);
+    }
+
+    @IsTest
     static void returnsNoRowsForAnEmptyCdpQueryOutput() {
         Assert.isTrue(ErpStockSelector.fromCdpQuery(new ConnectApi.CdpQueryOutputV2()).isEmpty());
     }
