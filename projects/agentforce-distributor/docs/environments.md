@@ -42,7 +42,11 @@ never go here: the repository is public.
 - Partner Service Agent has a committed version 3 that creates return requests without asking for confirmation. It
   exists only for the Testing Center experiment and must never be activated (D-48).
 - Apex `ErpStockSelector`, `StockComparisonService` and `CompareStockSourcesAction` are deployed (2026-12-13), and
-  `Distributor_Agent_Access` grants the action class; the action is not in the agent yet.
+  `Distributor_Agent_Access` grants the action class and `AccessGeniePlatform` (D-56).
+- Version 6 of Partner Service Agent (2026-12-13) adds `compare_stock_sources`; published from the repository's
+  script, tested live as the agent user, inactive until approved. Version 5 stays active.
+- The agent user's old trace flag (from the callout experiment) was reused on 2026-12-13 with the new debug level
+  `Dst_Agent_Debug` for one hour, then expired again.
 - Version 4 of Partner Service Agent (2026-11-25) adds a Carrier Status subagent on `CalloutProbeAction`: an
   earlier callout experiment, never activated, not in the repository.
 - Version 5 (2026-12-13) adds `check_erp_stock`: made in Builder from version 2, then overwritten and committed by

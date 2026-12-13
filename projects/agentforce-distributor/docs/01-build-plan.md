@@ -75,7 +75,7 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
 - [x] DLO to DMO mapping (custom DMO `ERP_Stock_Level__dlm`, category Other, 16 records; D-52)
 - [x] Agent user access to the DMO (`default` data space on `Distributor_Agent_Access`, deployed; D-53)
 - [x] Flow action: stock from Data Cloud (`Get_ERP_Stock`, active; `check_erp_stock` in agent version 5, built in Builder and in code, tested live; version 5 active since 2026-12-13, D-54)
-- [x] Apex: stock from Data Cloud, compared with `Stock_Level__c` (`sfsqlquery` with parameters, `CdpQuery` for comparison; `CompareStockSourcesAction` deployed, not yet in the agent; D-55)
+- [x] Apex: stock from Data Cloud, compared with `Stock_Level__c` (`sfsqlquery` with parameters, `CdpQuery` for comparison; `compare_stock_sources` in agent version 6, tested live, inactive; D-55, D-56)
 - [ ] Ingestion API stream for the same feed
 - [ ] Unstructured data: PDF reference documents, search index, retriever for the agent
 - [ ] Calculated insights

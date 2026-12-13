@@ -289,3 +289,12 @@ Unit tests had passed, because the hand-built mock used ISO text. Way out: `Date
 characters. The same call returns numbers with 18 decimal places (`40.000000000000000000`). `sfsqlquery`'s typed
 `Row` accessors avoid both.
 
+## The data space is not enough for Data Cloud SQL from Apex (2026-12-13)
+
+With the `default` data space on its permission set the agent user's flow read the DMO, but an Apex action using
+`sfsqlquery` failed for the same user: "Insufficient Privileges: This feature is not currently enabled for this user".
+The action caught it and answered `ERP_STOCK_UNAVAILABLE`, so only a debug log of the agent user showed the cause
+(a trace flag on that user; the log's operation is `/services/data/v68.0/support/functions/compare_stock_sources`).
+Unit tests cannot catch it: `SqlTester` mocks the query. Way out: the user permission `AccessGeniePlatform` on the
+agent's own permission set (D-56).
+

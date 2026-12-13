@@ -102,7 +102,7 @@ subagent orders:
 
 subagent stock:
     label: "Stock"
-    description: "Questions about how many units of a product are available to order, in total and per warehouse, and about incoming stock, next delivery dates and ERP stock figures."
+    description: "Questions about how many units of a product are available to order, in total and per warehouse, about incoming stock, next delivery dates and ERP stock figures, and whether the CRM and the ERP agree."
     reasoning:
         instructions: ->
             | Use {!@actions.check_product_stock} with the product code, or with one keyword of the product name in the singular: "cordless drills" becomes "drill", "angle grinders" becomes "grinder".
@@ -110,10 +110,13 @@ subagent stock:
             | Available means on hand minus what is reserved for open orders; never promise a delivery date from stock alone.
             | For incoming quantity, the next delivery date or the latest ERP figures, use {!@actions.check_erp_stock} with the same product code or keyword; it reads the ERP export per warehouse.
             | If {!@actions.check_erp_stock} returns AMBIGUOUS_PRODUCT, show the matches from its message and ask which one; on any other error, tell the partner its message in your own words.
+            | When the partner asks whether the figures are up to date, or why two answers about stock differ, use {!@actions.compare_stock_sources} with the product code; read out the warehouses that differ and say which source shows what.
         actions:
             check_product_stock: @actions.check_product_stock
                 with product = ...
             check_erp_stock: @actions.check_erp_stock
+                with product = ...
+            compare_stock_sources: @actions.compare_stock_sources
                 with product = ...
     actions:
         check_product_stock:
@@ -181,6 +184,39 @@ subagent stock:
                     description: "The ERP stock of the product, one row per warehouse: warehouse code, on hand, reserved, available (on hand minus reserved), incoming quantity, next delivery date (empty when nothing is incoming) and when the ERP export was taken. Empty unless Success is true."
                     label: "Stock Rows"
                     complex_data_type_name: "lightning__recordInfoType"
+                    is_displayable: False
+                    filter_from_agent: False
+        compare_stock_sources:
+            description: "Compares the stock of one product in the CRM with the ERP export in Data Cloud, warehouse by warehouse, and shows where they differ."
+            label: "Compare Stock Sources"
+            require_user_confirmation: False
+            include_in_progress_indicator: True
+            target: "apex://CompareStockSourcesAction"
+            inputs:
+                "product": string
+                    description: "Product code, for example DST-1003, or one keyword of the product name in the singular, for example hammer. It must name exactly one product."
+                    label: "Product"
+                    is_required: True
+                    is_user_input: True
+            outputs:
+                "success": boolean
+                    description: "True when the product was found and both sources were read, even when they disagree."
+                    label: "Success"
+                    is_displayable: False
+                    filter_from_agent: False
+                "errorCode": string
+                    description: "Set when Success is false: PRODUCT_REQUIRED, PRODUCT_NOT_FOUND, AMBIGUOUS_PRODUCT or ERP_STOCK_UNAVAILABLE."
+                    label: "Error Code"
+                    is_displayable: False
+                    filter_from_agent: False
+                "message": string
+                    description: "One sentence: whether the CRM and the ERP export agree. On AMBIGUOUS_PRODUCT it lists the matching products."
+                    label: "Message"
+                    is_displayable: False
+                    filter_from_agent: False
+                "comparison": string
+                    description: "One line per warehouse: CRM available and on hand, ERP available, reserved, on hand and incoming with the next delivery date, the difference in available units (ERP minus CRM), and when the ERP export was taken."
+                    label: "Comparison"
                     is_displayable: False
                     filter_from_agent: False
 

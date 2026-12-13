@@ -208,4 +208,8 @@
         <object>Warehouse__c</object>
         <viewAllRecords>false</viewAllRecords>
     </objectPermissions>
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>AccessGeniePlatform</name>
+    </userPermissions>
 </PermissionSet>

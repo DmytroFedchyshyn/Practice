@@ -283,6 +283,25 @@ Traps:
 reserved), difference −2; DST-2002 agrees in both warehouses. The script ran as the admin; the agent user's access
 goes through the same data space (D-53).
 
+### The agent user and Apex SQL (2026-12-13)
+
+`compare_stock_sources` in a live preview of the agent answered `ERP_STOCK_UNAVAILABLE`, while the same Apex worked
+from anonymous Apex as the admin and `check_erp_stock` (the flow) worked in the same agent session. A trace flag on
+the agent user showed the cause in `sfsqlquery.SqlRowIterator.hasNext()`:
+
+> Insufficient Privileges: This feature is not currently enabled for this user.
+
+The data space on the permission set (D-53) is enough for Flow Get Records on a DMO, not for Data Cloud SQL from
+Apex. Of the user permissions Data Cloud User has and our set lacks (`AccessGeniePlatform`, `AccessCdpDataExplorer`,
+`AccessCdpProfileExplorer`, `AccessSegment`, `AccessActivation`, `CdcReportingViewReports`, `ConfigureCCTarget`,
+`ConfigureCommunicationCapping`, `ViewAllDataGovTags`, `ViewDataGovTab`, `ViewDeveloperName`,
+`LightningExperienceUser`), adding only **`AccessGeniePlatform`** to `Distributor_Agent_Access` fixed it (D-56). The
+set's licence is Einstein Agent and the agent user has no Data Cloud permission set licence; the deploy was accepted
+all the same.
+
+After the fix, as the agent user: DST-1003 "differ" (CEN: CRM 2 available of 8, ERP 0 with 8 reserved; WST 15 in
+both), DST-2002 "agree" (and 40 incoming at CEN), "box" asks which product.
+
 ## Open items
 
 - Re-uploading the file to refresh the stream: not tried yet.
