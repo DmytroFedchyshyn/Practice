@@ -43,7 +43,7 @@ data_cloud_token() {
     sf_response=$(curl -sS -X POST "$LOGIN_URL/services/oauth2/token" \
         --data-urlencode "grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer" \
         --data-urlencode "assertion=$unsigned.$signature")
-    sf_token=$(json_field access_token <<<"$sf_response")
+    sf_token=$(json_field access_token <<<"$sf_response") || { echo "(step 1: Salesforce token)" >&2; exit 1; }
     sf_instance=$(json_field instance_url <<<"$sf_response")
 
     # Step 2: exchange it for a Data Cloud token at the org's /services/a360/token.
@@ -51,7 +51,7 @@ data_cloud_token() {
         --data-urlencode "grant_type=urn:salesforce:grant-type:external:cdp" \
         --data-urlencode "subject_token=$sf_token" \
         --data-urlencode "subject_token_type=urn:ietf:params:oauth:token-type:access_token")
-    DC_TOKEN=$(json_field access_token <<<"$dc_response")
+    DC_TOKEN=$(json_field access_token <<<"$dc_response") || { echo "(step 2: Data Cloud token exchange)" >&2; exit 1; }
     DC_INSTANCE=$(json_field instance_url <<<"$dc_response")
     [[ "$DC_INSTANCE" == https://* ]] || DC_INSTANCE="https://$DC_INSTANCE"
 }

@@ -5,9 +5,15 @@
   "Alias": "erpfeed",
   "Email": "erp-feed@example.com",
   "profileName": "Minimum Access - API Only Integrations",
-  "permsets": ["Distributor_ERP_Ingest"],
-  "TimeZoneSidKey": "Europe/Kiev",
+  "permsets": [
+    "Distributor_ERP_Ingest"
+  ],
+  "TimeZoneSidKey": "Europe/Kyiv",
   "LocaleSidKey": "en_US",
   "LanguageLocaleKey": "en_US",
-  "EmailEncodingKey": "UTF-8"
+  "EmailEncodingKey": "UTF-8",
+  "permissionSetLicenses": [
+    "SalesforceAPIIntegrationPsl",
+    "GenieDataPlatformStarterPsl"
+  ]
 }

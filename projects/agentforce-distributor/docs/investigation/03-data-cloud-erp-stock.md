@@ -334,6 +334,38 @@ Traps:
   `next_delivery_date` as `Date` and maps it to the DMO's date field, so the schema uses `Date` too.
 - The Connect API spec does not parse as strict YAML: a sample on line 68479 uses typographic quotes.
 
+### Sending rows: the integration user and the token exchange (2026-12-14)
+
+The external client app `Distributor_ERP_Feed` (JWT bearer: a certificate in its global OAuth settings, scopes
+`Api, RefreshToken, CDPIngest`, pre-authorised through the permission set `Distributor_ERP_Ingest`) was deployed and
+an API-only user on the Salesforce Integration licence created from the CLI. `sf org create user` refused ("works
+with only scratch orgs"), so `tools/ingest-user.sh` creates the user and its assignments as records.
+
+| Attempt | Step 1: Salesforce token (JWT) | Step 2: `/services/a360/token` |
+|---|---|---|
+| Permission set with the app only | success (Login History: Remote Access 2.0) | `access_denied`, "end-user denied authorization" |
+| + Salesforce API Integration licence | success | same |
+| + `AccessGeniePlatform` | success | same |
+| + Data Cloud permission set licence | success | same |
+| + standard Data Cloud User set | success | **success** |
+| Data Cloud User removed, `default` data space added to `Distributor_ERP_Ingest` | success | **success** |
+
+So the exchange needs the user to reach a data space, as the agent user's flow did (D-53); the error text says
+nothing of the kind, and the two token steps fail with the same words until the script labels its steps. The user
+now has the Salesforce API Integration and Data Cloud permission set licences and `Distributor_ERP_Ingest` with
+`AccessGeniePlatform` and the `default` data space; whether `AccessGeniePlatform` is needed too is not tested.
+
+Then:
+
+- `POST .../erp_stock_level/actions/test` refused a row without `next_delivery_date` ("required key not found"),
+  also with `"next_delivery_date": null`, though the schema marks no field required. The real `POST` accepted the
+  same payload: `{"accepted": true}`, HTTP 202.
+- About four minutes later the DMO had **two rows for each key**: the file's (`DataSource__c = UploadedFiles`,
+  exported 2026-11-25) and the API's (`ERP_Stock_Feed_<uuid>`, exported 2026-12-13; DST-2002 due 2026-12-18,
+  DST-1003 reserved 6, available 2). A second source mapped to the same DMO does not upsert the first source's
+  records: they stay apart per data source (the `KQ_stock_key` key qualifier), so every reader sees duplicates.
+  The API becomes the only source (D-59).
+
 ## Open items
 
 - Re-uploading the file to refresh the stream: not tried yet.

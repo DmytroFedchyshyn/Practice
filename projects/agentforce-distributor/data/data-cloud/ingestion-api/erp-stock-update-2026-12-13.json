@@ -19,6 +19,7 @@
       "quantity_reserved": 6,
       "quantity_available": 2,
       "quantity_incoming": 0,
+      "next_delivery_date": null,
       "exported_at": "2026-12-13T21:00:00.000Z"
     }
   ]
