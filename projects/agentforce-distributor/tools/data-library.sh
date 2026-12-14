@@ -16,6 +16,7 @@ ORG="${TARGET_ORG:-agentforce-dev}"
 BASE="/services/data/v${API_VERSION:-68.0}/einstein/data-libraries"
 DEV_NAME=Distributor_Reference_Documents
 LABEL="Distributor Reference Documents"
+DESCRIPTION="Return and warranty terms and product spec sheets of the invented distributor."
 DOCS=data/documents
 
 # sf prints update warnings before the JSON body; keep only the body.
@@ -29,7 +30,8 @@ case "${1:-}" in
     show) call "$BASE" ;;
     create)
         body=$(mktemp); trap 'rm -f "$body"' EXIT
-        printf '{"masterLabel":"%s","developerName":"%s","groundingSource":{"sourceType":"SFDRIVE"}}' "$LABEL" "$DEV_NAME" > "$body"
+        printf '{"masterLabel":"%s","developerName":"%s","description":"%s","groundingSource":{"sourceType":"SFDRIVE"}}' \
+            "$LABEL" "$DEV_NAME" "$DESCRIPTION" > "$body"
         call "$BASE" -X POST -b "@$body"
         ;;
     upload)
@@ -48,10 +50,10 @@ case "${1:-}" in
                 const u=(r.uploadUrls||[]).find(x=>x.fileName===process.argv[2]||(x.filePath||"").endsWith(process.argv[2]));
                 if(!u){console.error("No upload URL for "+process.argv[2]+": "+JSON.stringify(r).slice(0,300));process.exit(2)}
                 require("fs").writeFileSync(process.argv[3], u.uploadUrl);
-                require("fs").writeFileSync(process.argv[4], Object.entries(u.headers||{}).map(([k,v])=>k+": "+v).join("\n"));
+                require("fs").writeFileSync(process.argv[4], Object.entries(u.headers||{}).map(([k,v])=>k+": "+v).join("\n")+"\n");
                 console.log(u.filePath);' "$tmp/urls.json" "$name" "$tmp/url" "$tmp/headers" > "$tmp/path"
             headers=(); while IFS= read -r h; do [[ -n "$h" ]] && headers+=(-H "$h"); done < "$tmp/headers"
-            code=$(curl -sS -o /dev/null -w '%{http_code}' -X PUT "$(cat "$tmp/url")" "${headers[@]}" --data-binary "@$DOCS/$name")
+            code=$(curl -sS -o /dev/null -w '%{http_code}' -X PUT "$(cat "$tmp/url")" ${headers[@]+"${headers[@]}"} --data-binary "@$DOCS/$name")
             echo "$name: HTTP $code"
             [[ "$code" == 200 ]] || exit 1
             size=$(stat -f%z "$DOCS/$name" 2>/dev/null || stat -c%s "$DOCS/$name")
