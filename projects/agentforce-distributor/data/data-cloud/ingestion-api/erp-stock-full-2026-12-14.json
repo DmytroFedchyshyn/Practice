@@ -1,0 +1,180 @@
+{
+  "data": [
+    {
+      "stock_key": "CEN:DST-1001",
+      "warehouse_code": "CEN",
+      "product_code": "DST-1001",
+      "quantity_on_hand": 228,
+      "quantity_reserved": 30,
+      "quantity_available": 198,
+      "quantity_incoming": 0,
+      "next_delivery_date": null,
+      "exported_at": "2026-12-14T09:00:00.000Z"
+    },
+    {
+      "stock_key": "CEN:DST-1002",
+      "warehouse_code": "CEN",
+      "product_code": "DST-1002",
+      "quantity_on_hand": 120,
+      "quantity_reserved": 0,
+      "quantity_available": 120,
+      "quantity_incoming": 0,
+      "next_delivery_date": null,
+      "exported_at": "2026-12-14T09:00:00.000Z"
+    },
+    {
+      "stock_key": "CEN:DST-1003",
+      "warehouse_code": "CEN",
+      "product_code": "DST-1003",
+      "quantity_on_hand": 8,
+      "quantity_reserved": 6,
+      "quantity_available": 2,
+      "quantity_incoming": 0,
+      "next_delivery_date": null,
+      "exported_at": "2026-12-14T09:00:00.000Z"
+    },
+    {
+      "stock_key": "CEN:DST-2001",
+      "warehouse_code": "CEN",
+      "product_code": "DST-2001",
+      "quantity_on_hand": 310,
+      "quantity_reserved": 45,
+      "quantity_available": 265,
+      "quantity_incoming": 0,
+      "next_delivery_date": null,
+      "exported_at": "2026-12-14T09:00:00.000Z"
+    },
+    {
+      "stock_key": "CEN:DST-2002",
+      "warehouse_code": "CEN",
+      "product_code": "DST-2002",
+      "quantity_on_hand": 0,
+      "quantity_reserved": 0,
+      "quantity_available": 0,
+      "quantity_incoming": 40,
+      "next_delivery_date": "2026-12-18",
+      "exported_at": "2026-12-14T09:00:00.000Z"
+    },
+    {
+      "stock_key": "CEN:DST-2003",
+      "warehouse_code": "CEN",
+      "product_code": "DST-2003",
+      "quantity_on_hand": 60,
+      "quantity_reserved": 60,
+      "quantity_available": 0,
+      "quantity_incoming": 25,
+      "next_delivery_date": "2026-12-21",
+      "exported_at": "2026-12-14T09:00:00.000Z"
+    },
+    {
+      "stock_key": "CEN:DST-3001",
+      "warehouse_code": "CEN",
+      "product_code": "DST-3001",
+      "quantity_on_hand": 900,
+      "quantity_reserved": 120,
+      "quantity_available": 780,
+      "quantity_incoming": 0,
+      "next_delivery_date": null,
+      "exported_at": "2026-12-14T09:00:00.000Z"
+    },
+    {
+      "stock_key": "CEN:DST-3002",
+      "warehouse_code": "CEN",
+      "product_code": "DST-3002",
+      "quantity_on_hand": 45,
+      "quantity_reserved": 10,
+      "quantity_available": 35,
+      "quantity_incoming": 0,
+      "next_delivery_date": null,
+      "exported_at": "2026-12-14T09:00:00.000Z"
+    },
+    {
+      "stock_key": "WST:DST-1001",
+      "warehouse_code": "WST",
+      "product_code": "DST-1001",
+      "quantity_on_hand": 85,
+      "quantity_reserved": 10,
+      "quantity_available": 75,
+      "quantity_incoming": 0,
+      "next_delivery_date": null,
+      "exported_at": "2026-12-14T09:00:00.000Z"
+    },
+    {
+      "stock_key": "WST:DST-1002",
+      "warehouse_code": "WST",
+      "product_code": "DST-1002",
+      "quantity_on_hand": 0,
+      "quantity_reserved": 0,
+      "quantity_available": 0,
+      "quantity_incoming": 20,
+      "next_delivery_date": "2026-12-14",
+      "exported_at": "2026-12-14T09:00:00.000Z"
+    },
+    {
+      "stock_key": "WST:DST-1003",
+      "warehouse_code": "WST",
+      "product_code": "DST-1003",
+      "quantity_on_hand": 15,
+      "quantity_reserved": 0,
+      "quantity_available": 15,
+      "quantity_incoming": 0,
+      "next_delivery_date": null,
+      "exported_at": "2026-12-14T09:00:00.000Z"
+    },
+    {
+      "stock_key": "WST:DST-2001",
+      "warehouse_code": "WST",
+      "product_code": "DST-2001",
+      "quantity_on_hand": 140,
+      "quantity_reserved": 20,
+      "quantity_available": 120,
+      "quantity_incoming": 0,
+      "next_delivery_date": null,
+      "exported_at": "2026-12-14T09:00:00.000Z"
+    },
+    {
+      "stock_key": "WST:DST-2002",
+      "warehouse_code": "WST",
+      "product_code": "DST-2002",
+      "quantity_on_hand": 0,
+      "quantity_reserved": 0,
+      "quantity_available": 0,
+      "quantity_incoming": 0,
+      "next_delivery_date": null,
+      "exported_at": "2026-12-14T09:00:00.000Z"
+    },
+    {
+      "stock_key": "WST:DST-2003",
+      "warehouse_code": "WST",
+      "product_code": "DST-2003",
+      "quantity_on_hand": 25,
+      "quantity_reserved": 5,
+      "quantity_available": 20,
+      "quantity_incoming": 0,
+      "next_delivery_date": null,
+      "exported_at": "2026-12-14T09:00:00.000Z"
+    },
+    {
+      "stock_key": "WST:DST-3001",
+      "warehouse_code": "WST",
+      "product_code": "DST-3001",
+      "quantity_on_hand": 350,
+      "quantity_reserved": 40,
+      "quantity_available": 310,
+      "quantity_incoming": 0,
+      "next_delivery_date": null,
+      "exported_at": "2026-12-14T09:00:00.000Z"
+    },
+    {
+      "stock_key": "WST:DST-3002",
+      "warehouse_code": "WST",
+      "product_code": "DST-3002",
+      "quantity_on_hand": 5,
+      "quantity_reserved": 5,
+      "quantity_available": 0,
+      "quantity_incoming": 30,
+      "next_delivery_date": "2026-12-16",
+      "exported_at": "2026-12-14T09:00:00.000Z"
+    }
+  ]
+}

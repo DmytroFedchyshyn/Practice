@@ -41,3 +41,13 @@ The help's rules for File Upload, which this file follows:
 The OpenAPI 3.0 schema uploaded to the Ingestion API connector (D-58): one object, `erp_stock_level`, with the same
 nine fields as the CSV. Dates are `yyyy-MM-dd`, datetimes `yyyy-MM-dd'T'HH:mm:ss.SSS'Z'`. A field or object, once
 uploaded, can never be removed, and field names must not contain `__`.
+
+## `ingestion-api/`
+
+Request bodies for `tools/ingestion-api-setup.sh` (`01`–`04`) and the payloads sent with `tools/ingest-erp-stock.sh`:
+
+- `erp-stock-update-2026-12-13.json`: the first two rows sent, to see what a second source does to the DMO.
+- `erp-stock-full-2026-12-14.json`: all 16 rows, the ERP's export of 2026-12-14 09:00 UTC, which makes the API the
+  only source of `ERP_Stock_Level__dlm` (D-59). It is the CSV with two changes: `CEN:DST-1003` has 6 reserved and 2
+  available (it agrees with the CRM again), and every delivery date is 16 days later (`CEN:DST-2002` due 2026-12-18).
+

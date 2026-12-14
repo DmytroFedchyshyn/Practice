@@ -364,7 +364,13 @@ Then:
   exported 2026-11-25) and the API's (`ERP_Stock_Feed_<uuid>`, exported 2026-12-13; DST-2002 due 2026-12-18,
   DST-1003 reserved 6, available 2). A second source mapped to the same DMO does not upsert the first source's
   records: they stay apart per data source (the `KQ_stock_key` key qualifier), so every reader sees duplicates.
-  The API becomes the only source (D-59).
+  The API becomes the only source (D-59): `erp-stock-full-2026-12-14.json` (16 rows) was sent, and the file
+  stream's mapping deleted with `DELETE /ssot/data-model-object-mappings/{name}?dataspace=default` (HTTP 204).
+  `sf api request rest -X DELETE` failed in the CLI itself ("No 'mode' found in 'body' entry"), with or without
+  `-b ""`; a request file for `-f` with `"body": {"mode": "raw", "raw": ""}` works.
+- The file source's records left the DMO at once with the mapping; the 16 API rows were there about three minutes
+  after the send. `StockComparisonService` now finds DST-1003 in agreement (CEN: 2 available in both) and DST-2002
+  due 2026-12-18.
 
 ## Open items
 
