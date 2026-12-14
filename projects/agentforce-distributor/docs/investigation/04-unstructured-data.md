@@ -31,6 +31,40 @@ Research for D-60, 2026-12-14. The documents are in `data/documents/`.
   is to be found out.
 - The help page also lists an "Express Library (Beta)" that grounds an agent without consuming Data 360 credits.
 
+## Variant 1 built: Data Library through the ADL API
+
+Built 2026-12-14 with `tools/data-library.sh` (create → upload → status), as the admin user.
+
+- The create call refuses a library without `description` (`INVALID_REQUEST_STATE`, "'description' is required"),
+  although the guide's example has none. The answer: `status IN_PROGRESS`, `indexMode BASIC`, type `ENTERPRISE`,
+  in the default data space.
+- `upload-readiness` answered `ready: true` at once. `file-upload-urls` gives each file a `filePath`
+  (`$agentforce_data_library$/<libraryId>/<file>`) and one header to send, `Content-Type: application/pdf`; the four
+  S3 `PUT`s answered 200; `indexing` answered `filesAccepted: 4`, "Provisioning started".
+- `READY` about 3½ minutes later. `status` lists the stages it ran, each `SUCCESS`: `DATA_LAKE_OBJECT`,
+  `DATA_MODEL_OBJECT`, `SEARCH_INDEX`, `RETRIEVER`, `RETRIEVER_ACTION`, `INDEXING` (the last one took 2½ minutes).
+
+What Salesforce built by itself:
+
+| Piece | Name |
+|---|---|
+| Unstructured DLO | `ADL_Distributor_Ref__dll` |
+| Unstructured DMO (one row per file) | `ADL_Distributor_Ref__dlm` |
+| Search index | `ADL_Distributor_Ref`, `sourceApp ADL`, hybrid search, real-time processing |
+| Chunk and vector DMOs | `ADL_Distributor_Ref_chunk__dlm`, `ADL_Distributor_Ref_index__dlm` |
+| Retriever | `File_Distributor_Reference_Documents_<suffix>` (label `File_Distributor_Reference_Documents`) |
+| Retriever action | `File_Distributor_Reference_Documents`, "Get Information from Distributor_Reference_Documents" |
+
+- Index settings chosen by Salesforce: Section Aware Chunking for PDF, 512 tokens, no overlap; embedding model
+  `multilingual-e5-large` (1,024 dimensions); HNSW, cosine similarity. The ADL API takes no chunking settings.
+- **The chunk and vector DMOs answer `COUNT(*) = 0` in SQL** although the index is ready: a real-time index keeps
+  its chunks outside the queried tables. `vector_search(TABLE("ADL_Distributor_Ref_index__dlm"), '<question>', '',
+  <k>)` does return them, with the columns `Chunk__c`, `SourceRecordId__c` (the file), `RecordId__c`, `score__c`
+  and the embedding; a join back to the chunk DMO returns nothing.
+- Five chunks in all: two for the terms, one per spec sheet. Each unique test fact was in the top three for a
+  plain question (restocking fee 15 %, transit damage 48 hours, DST-3002 45 Nm, DST-1003 batteries), with scores
+  0.82–0.84.
+
 ## The same documents as pieces
 
 - An unstructured DLO from uploaded files: `POST /ssot/data-streams` with DLO category `Directory_Table`,

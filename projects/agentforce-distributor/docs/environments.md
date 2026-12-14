@@ -52,6 +52,10 @@ never go here: the repository is public.
   Other, key `stock_key`, upsert) and a mapping of its DLO to `ERP_Stock_Level__dlm`. It is the DMO's only source
   since 2026-12-14 (D-59): 16 rows exported 2026-12-14 09:00 UTC. The file stream `ERP_Stock_Export` and its DLO
   remain, unmapped.
+- Agentforce Data Library `Distributor_Reference_Documents` (2026-12-14, through the ADL API with
+  `tools/data-library.sh`) holds the four PDFs of `data/documents/`. It built the DLO and DMO
+  `ADL_Distributor_Ref`, the search index `ADL_Distributor_Ref` and the retriever and retriever action
+  `File_Distributor_Reference_Documents`. Not attached to the agent yet.
 - The ERP feed's integration user (username only in `.env`) has the Salesforce API Integration and Data Cloud
   permission set licences and `Distributor_ERP_Ingest`; the external client app `Distributor_ERP_Feed` is deployed,
   its consumer key and the key pair are only local.
