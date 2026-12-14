@@ -371,6 +371,9 @@ Then:
 - The file source's records left the DMO at once with the mapping; the 16 API rows were there about three minutes
   after the send. `StockComparisonService` now finds DST-1003 in agreement (CEN: 2 available in both) and DST-2002
   due 2026-12-18.
+- The active agent (version 6) answered from the API rows the same day: DST-2002 due 18 December 2026 with 40
+  incoming at CEN; DST-1003 "agree" (CEN 2 of 8, WST 15 of 15, export of 14 December 09:00 UTC); DST-3002 30
+  incoming at WST, due 16 December.
 
 ## Open items
 
