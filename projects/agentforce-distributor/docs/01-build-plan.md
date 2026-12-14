@@ -82,7 +82,11 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
 - [ ] Owner, separately: build an Ingestion API connector, data stream and mapping in the UI (Data Cloud Setup →
   Ingestion API, upload `data/data-cloud/erp-stock-ingestion-schema.yaml`) and compare with the CLI version. Use a
   test connector without a DMO mapping, so the DMO keeps one source (D-59)
-- [ ] Unstructured data: PDF reference documents, search index, retriever for the agent
+- [ ] Unstructured data (D-60):
+  - [ ] Invented documents: return and warranty terms, spec sheets for Power Tools, Hand Tools, Fasteners (PDF)
+  - [ ] Agentforce Data Library from the PDFs, through the Connect API
+  - [ ] The same PDFs as pieces: unstructured DLO, search index, custom retriever, through the Connect API
+  - [ ] Flex prompt template grounded by the retriever, as an agent action in a new version; compare both retrievers
 - [ ] Calculated insights
 - [ ] Identity resolution
 - [ ] Segments
