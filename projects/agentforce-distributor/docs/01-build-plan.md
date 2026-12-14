@@ -76,9 +76,12 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
 - [x] Agent user access to the DMO (`default` data space on `Distributor_Agent_Access`, deployed; D-53)
 - [x] Flow action: stock from Data Cloud (`Get_ERP_Stock`, active; `check_erp_stock` in agent version 5, built in Builder and in code, tested live; version 5 active since 2026-12-13, D-54)
 - [x] Apex: stock from Data Cloud, compared with `Stock_Level__c` (`sfsqlquery` with parameters, `CdpQuery` for comparison; `compare_stock_sources` in agent version 6, active; D-55, D-56, D-57)
-- [x] Ingestion API stream for the same feed, through the CLI and the Connect API; the only source of the DMO (D-58, D-59)
-- [ ] Owner, later: build the same Ingestion API connector, data stream and mapping in the UI and compare with the
-  metadata version
+- [x] Ingestion API stream for the same feed, through the CLI and the Connect API; the only source of the DMO (D-58, D-59):
+  connection `ERP Stock Feed`, schema, data stream, mapping, external client app `Distributor_ERP_Feed` (JWT), the
+  integration user, 16 rows sent with `tools/ingest-erp-stock.sh`, agent answers checked
+- [ ] Owner, separately: build an Ingestion API connector, data stream and mapping in the UI (Data Cloud Setup →
+  Ingestion API, upload `data/data-cloud/erp-stock-ingestion-schema.yaml`) and compare with the CLI version. Use a
+  test connector without a DMO mapping, so the DMO keeps one source (D-59)
 - [ ] Unstructured data: PDF reference documents, search index, retriever for the agent
 - [ ] Calculated insights
 - [ ] Identity resolution
