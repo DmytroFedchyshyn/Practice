@@ -65,6 +65,28 @@ What Salesforce built by itself:
   plain question (restocking fee 15 %, transit damage 48 hours, DST-3002 45 Nm, DST-1003 batteries), with scores
   0.82–0.84.
 
+## Variant 2 tried: knowledge space through the Data 360 Connect API
+
+Tried 2026-12-14 by hand with `sf api request rest`, as the admin user. **Blocked: provisioning ends in `ERROR`.**
+
+- The public help has no page on knowledge spaces; the API spec is the only description found.
+- `POST /ssot/knowledge-space/provision` with `{"dataSpaces":["default"]}` answered `success: true` and created the
+  configuration `KnowledgeSpaceDefaultConfig` with `provisioningStatus IN_PROGRESS`. Its file DLO, DMOs, search
+  index and agent stayed empty; after about 35 minutes the status turned to `ERROR`, with no reason in the answer.
+  The configuration answer also carries the org's instance URL, so filter it from anything printed.
+- `POST /ssot/knowledge-space` worked even so. The space is personal: Salesforce appends the creator's user ID to
+  its `developerName`, and `createDefaultLibrary` made a library of category `PERSONAL` named `Personal Library`,
+  which the create answer did not list yet (`libraries: []`); `GET /ssot/knowledge-space/library` shows it.
+- `POST /ssot/knowledge-space/presigned-urls` returns bare URL strings, no headers and no file path. The URLs are
+  **HTML-escaped (`&amp;` between query parameters)** and must be unescaped before the `PUT`; only `host` is signed,
+  valid 900 seconds. The S3 key ends in `knsp-knowledge_space/collections/<libraryId>/<file>`; the `PUT` answered 200.
+- `POST /ssot/knowledge-space/index-files` (library ID as `knowledgeArtifactId`, source `FILE_UPLOAD`, path
+  `knowledge_space/collections/<libraryId>/<file>`) answers `ILLEGAL_QUERY_PARAMETER_VALUE` "id should not be
+  empty", with or without `id` in the body or the query. Most likely the empty ID is the space's search index,
+  which the failed provisioning never made.
+- What the feature is for, judging by the API: personal notebooks with sessions, conversations and "deep research"
+  reports, not a shared source for an agent. Nothing in the spec connects a space to a retriever.
+
 ## The same documents as pieces
 
 - An unstructured DLO from uploaded files: `POST /ssot/data-streams` with DLO category `Directory_Table`,
