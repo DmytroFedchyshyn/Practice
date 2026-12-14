@@ -86,6 +86,8 @@ Tried 2026-12-14 by hand with `sf api request rest`, as the admin user. **Blocke
   which the failed provisioning never made.
 - What the feature is for, judging by the API: personal notebooks with sessions, conversations and "deep research"
   reports, not a shared source for an agent. Nothing in the spec connects a space to a retriever.
+- Cleaned up the same day: `DELETE /ssot/knowledge-space/{id}` removed the space with its library, and `DELETE
+  /ssot/knowledge-space/config/{id}` the failed configuration; both lists are empty again.
 
 ## The same documents as pieces
 
@@ -93,8 +95,11 @@ Tried 2026-12-14 by hand with `sf api request rest`, as the admin user. **Blocke
   `advancedAttributes.objectType = UNSTRUCTURED_DATA`, `driveLibraryId = fileUploads$dc_file_upload`, an
   `importDirectory` and `fileName` pattern (`*.pdf`), refresh `TOTAL_REPLACE` with frequency `None`; with
   `dataModelObjectConfig` the call creates the unstructured DMO and its mapping too.
-- The files must already be in that Data Cloud drive. The Connect API spec has no endpoint that uploads them; the
-  upload is a UI step (Data Cloud file upload), after which the rest runs through the CLI.
+- The files must already be in that Data Cloud drive. The Connect API spec has no endpoint that uploads them.
+- **The current help names no such upload.** "Unstructured Data File Formats and Connectors" lists third-party
+  connectors (Amazon S3, Azure, Google Cloud Storage, Google Drive, SharePoint, Confluence, web crawler and others),
+  file attachments on Salesforce objects, and files uploaded straight into an Agentforce Data Library, nothing else.
+  "Unstructured Data Workflow" (permission: Data Cloud Architect) goes connector → search index → retriever.
 - Then `POST /ssot/search-index` (chunking and embedding settings) and `POST /ssot/machine-learning/retrievers`.
 
 ## Sources
