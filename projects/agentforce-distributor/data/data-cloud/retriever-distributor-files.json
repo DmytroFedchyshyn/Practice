@@ -1,0 +1,44 @@
+{
+  "label": "Distributor Files",
+  "description": "Return and warranty terms and product spec sheets, from the PDF files of the account Distributor Documents.",
+  "ownerType": "Api",
+  "dataSpaces": [
+    "default"
+  ],
+  "configuration": {
+    "queryType": "CustomSql",
+    "isActive": true,
+    "numberOfResults": 5,
+    "retrievalMode": "Basic",
+    "isCitationEnabled": true,
+    "isCitationSupported": true,
+    "retrieverQueryTemplateDefinition": {
+      "retrieverQueryTemplate": "SELECT\n  v.\"hybrid_score__c\" AS \"Score\",\n  c.\"Chunk__c\" AS \"Chunk\",\n  d.\"ssot__Title__c\" AS \"Title\",\n  c.\"Citations__c\" AS \"Citations\",\n  c.\"SourceRecordId__c\" AS \"SourceRecordId\",\n  c.\"RecordId__c\" AS \"RecordId\"\nFROM hybrid_search(TABLE(\"Distributor_Files_index__dlm\"), :\"UserQuery\", '', :\"NumOfResults\") AS v\nINNER JOIN \"Distributor_Files_chunk__dlm\" AS c ON c.\"RecordId__c\" = v.\"RecordId__c\"\nINNER JOIN \"ssot__Account__dlm\" AS a ON a.\"ssot__Id__c\" = c.\"SourceRecordId__c\"\nINNER JOIN \"ssot__ContentDocumentVersion__dlm\" AS d ON d.\"ssot__Id__c\" = c.\"SecondarySourceRecordId__c\"\nWHERE a.\"ssot__Name__c\" = 'Distributor Documents'\nORDER BY \"Score\" DESC\nLIMIT :\"NumOfResults\"",
+      "searchOverallScoreColumnName": "Score",
+      "mainUserQueryParameterName": ":\"UserQuery\"",
+      "queryTemplatePlaceholders": [
+        {
+          "placeholderName": ":\"UserQuery\"",
+          "placeholderLabel": "UserQuery",
+          "placeholderDataType": "Text",
+          "placeholderDescription": "The question to search for"
+        },
+        {
+          "placeholderName": ":\"NumOfResults\"",
+          "placeholderLabel": "NumOfResults",
+          "placeholderDataType": "Number",
+          "placeholderDescription": "Most results to return",
+          "placeholderValue": "5"
+        }
+      ],
+      "queryCitationDefinition": {
+        "citationType": "Default",
+        "sourceObjectApiName": "ssot__Account__dlm",
+        "sourceRecordIdColumnName": "SourceRecordId",
+        "chunkObjectApiName": "Distributor_Files_chunk__dlm",
+        "chunkRecordIdColumnName": "RecordId",
+        "customLabelColumnName": "Title"
+      }
+    }
+  }
+}

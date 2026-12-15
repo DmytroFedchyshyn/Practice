@@ -93,7 +93,7 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
     - [x] Data stream `Account_Home` active (it comes mapped), 4 accounts in the Account DMO
     - [x] Content_Bundle deployed (UI); relationship from Content Document Relationship to Account (Connect API)
     - [x] Search index `Distributor_Files` with file attachments, search check with SQL
-    - [ ] Custom retriever on `Distributor_Files`
+    - [x] Custom SQL retriever `Distributor Files` on the index, active; its own answers are tested with the template
   - [ ] Flex prompt template grounded by a retriever, as an agent action in a new version; compare the three
   - [ ] Owner, separately: build a Data Library in the UI (Setup → Agentforce Data Library) and compare
 - [ ] Calculated insights

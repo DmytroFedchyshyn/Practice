@@ -68,6 +68,9 @@ never go here: the repository is public.
 - Search index `Distributor_Files` (2026-12-15, Connect API, from `data/data-cloud/search-index-distributor-files.json`)
   on the Account DMO with file attachments, PDF only: 5 chunks of the four PDFs. A PDF attached to any account would be
   indexed too.
+- Retriever `Distributor Files` (2026-12-15, Connect API, from `data/data-cloud/retriever-distributor-files.json`),
+  type Custom SQL, version 1 active: hybrid search, 5 results, only files of the account `Distributor Documents`. Not
+  used by a prompt template or the agent yet.
 - The ERP feed's integration user (username only in `.env`) has the Salesforce API Integration and Data Cloud
   permission set licences and `Distributor_ERP_Ingest`; the external client app `Distributor_ERP_Feed` is deployed,
   its consumer key and the key pair are only local.

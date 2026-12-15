@@ -142,6 +142,15 @@ From "Salesforce Object File Attachment Ingestion" in the help, checked against 
 - **Same chunks, same scores as the Data Library**: 5 chunks of the same lengths, and the same vector scores on the
   four test questions (facts at ranks 1, 1, 2, 1 in both). What differs: `Citations__c` here holds the page number,
   and `SourceRecordId__c` is the account.
+- The retriever is `CustomSql` (`POST /ssot/machine-learning/retrievers`), so it can filter by account and return the
+  document title (join `SecondarySourceRecordId__c` to the Content Document Version DMO) and the page. Its SQL run as a
+  query puts the chunk with the fact at ranks 1 (restocking fee), 3 (48 hours), 1 (DST-3002) and 1 (DST-1003).
+- `POST /ssot/machine-learning/retrievers/actions/review` checks such a retriever without changing anything; the body
+  is `{"retrieverInput": <create body>}`. Result: no errors, two hints (the trailing `LIMIT` is not needed).
+- No REST action that runs a retriever by itself was found, so it is tested through a prompt template.
+- **Weak point: the account filter runs after the search.** `hybrid_search` picks its 5 best chunks from all indexed
+  files first, so PDFs on other accounts could push ours out. It does not matter while the index holds only these 5
+  chunks; with more files, search for more candidates than are returned.
 
 ## Sources
 

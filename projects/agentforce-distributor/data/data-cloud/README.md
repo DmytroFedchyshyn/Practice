@@ -41,6 +41,11 @@ The help's rules for File Upload, which this file follows:
 The request body of the search index `Distributor_Files` (D-61), for `POST /ssot/search-index` of the Data 360 Connect
 API: the PDF files attached to accounts, with the chunking and model the Agentforce Data Library chose for itself.
 
+## `retriever-distributor-files.json`
+
+The request body of the retriever `Distributor Files`, for `POST /ssot/machine-learning/retrievers`: a Custom SQL query
+over that index, limited to the files of the account `Distributor Documents`, with title and page number.
+
 ## `erp-stock-ingestion-schema.yaml`
 
 The OpenAPI 3.0 schema uploaded to the Ingestion API connector (D-58): one object, `erp_stock_level`, with the same
