@@ -90,7 +90,7 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
   - [ ] Hand-built pieces, from files attached to a CRM record (D-61):
     - [x] Account `Distributor Documents` with the four PDFs attached
     - [x] Permission Query Non Vetoed Files on the Data Cloud Salesforce Connector permission set (Setup)
-    - [ ] Data stream `Account_Home` active and mapped; Content_Bundle deployed (owner, UI); relationship from
+    - [ ] Data stream `Account_Home` active (it comes mapped); Content_Bundle deployed (owner, UI); relationship from
       Content Document Relationship to Account
     - [ ] Search index with file attachments, custom retriever, search check
   - [ ] Flex prompt template grounded by a retriever, as an agent action in a new version; compare the three

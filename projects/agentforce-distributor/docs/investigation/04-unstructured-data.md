@@ -111,7 +111,10 @@ From "Salesforce Object File Attachment Ingestion" in the help, checked against 
 - The permission set Data Cloud Salesforce Connector has Read and View All on Account, but **Query Non Vetoed Files
   was off**; it is needed, and it lets the connector query files across the org, not only these four. Turned on the
   same day (App Permissions → Content); Setup listed no dependent permissions.
-- `Account_Home` exists but is inactive and has no mappings.
+- `Account_Home` exists and is inactive, but comes already mapped: to the Account DMO (33 fields, `Id__c` to the key
+  `ssot__Id__c`), Contact Point Address (17) and Contact Point Phone (10). The `mappings` list of
+  `GET /ssot/data-streams/{name}` is empty all the same: it covers formula fields only. Read DMO mappings with
+  `GET /ssot/data-model-object-mappings?dataspace=default&dmoDeveloperName=<DMO>`.
 - The order is: stream of the object that holds the files → Content_Bundle (Content Document, Content Version,
   Content Document Link) → relationship Content Document Relationship.Related Item N:1 to the object's DMO → search
   index with file attachments. File content is ingested only when the search index is created.
