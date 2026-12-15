@@ -1,0 +1,48 @@
+{
+  "label": "Distributor_Files",
+  "developerName": "Distributor_Files",
+  "sourceDmoDeveloperName": "ssot__Account__dlm",
+  "attachmentDmoDeveloperName": "ssot__ContentDocumentVersion__dlm",
+  "chunkDmoName": "Distributor_Files chunk",
+  "chunkDmoDeveloperName": "Distributor_Files_chunk",
+  "vectorDmoName": "Distributor_Files index",
+  "vectorDmoDeveloperName": "Distributor_Files_index",
+  "searchType": "HYBRID",
+  "rankingConfigurations": [],
+  "vectorEmbedding": { "vectorEmbeddingRelatedFields": [] },
+  "chunkingConfiguration": {
+    "fieldLevelConfigurations": [],
+    "fileLevelConfiguration": {
+      "perFileExtensions": [
+        {
+          "fileExtension": "pdf",
+          "config": {
+            "id": "section_aware_chunking",
+            "userValues": [
+              { "id": "max_tokens", "value": "512" },
+              { "id": "overlap_tokens", "value": "0" }
+            ]
+          },
+          "citations": ["page_number", "type"]
+        }
+      ]
+    }
+  },
+  "vectorEmbeddingConfiguration": {
+    "embeddingModel": {
+      "id": "multilingual-e5-large",
+      "userValues": [
+        { "id": "dimension", "value": "1024" },
+        { "id": "max_token_limit", "value": "512" }
+      ]
+    },
+    "index": {
+      "id": "HNSW",
+      "userValues": [
+        { "id": "hnswEfConstruction", "value": "2000" },
+        { "id": "M", "value": "64" }
+      ]
+    },
+    "similarityMetric": "COSINE"
+  }
+}

@@ -132,6 +132,16 @@ From "Salesforce Object File Attachment Ingestion" in the help, checked against 
   Content Document Link) → relationship Content Document Relationship.Related Item N:1 to the object's DMO → search
   index with file attachments. File content is ingested only when the search index is created.
 - `sf data create file --file <pdf> --parent-id <recordId>` creates the content version and its link in one call.
+- The index was created with `POST /ssot/search-index` from `data/data-cloud/search-index-distributor-files.json`:
+  source Account DMO, `attachmentDmoDeveloperName` `ssot__ContentDocumentVersion__dlm`, the Data Library's chunking,
+  model and search type, `pdf` only, no account fields. It ran through `FILE_COPY_INITIATED`, `SUBMITTED` and
+  `IN_PROGRESS` to `READY` in about 11 minutes (the Data Library: about 3½).
+- It is `NEAR_REALTIME`, the Data Library's index is `REALTIME`, and **they are queried differently**: here the chunk
+  and vector DMOs hold rows, `vector_search` returns no `Chunk__c` ("unknown column"), and the text comes from a join
+  to the chunk DMO on `RecordId__c`.
+- **Same chunks, same scores as the Data Library**: 5 chunks of the same lengths, and the same vector scores on the
+  four test questions (facts at ranks 1, 1, 2, 1 in both). What differs: `Citations__c` here holds the page number,
+  and `SourceRecordId__c` is the account.
 
 ## Sources
 

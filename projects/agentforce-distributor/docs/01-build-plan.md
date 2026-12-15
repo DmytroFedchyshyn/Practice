@@ -92,7 +92,8 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
     - [x] Permission Query Non Vetoed Files on the Data Cloud Salesforce Connector permission set (Setup)
     - [x] Data stream `Account_Home` active (it comes mapped), 4 accounts in the Account DMO
     - [x] Content_Bundle deployed (UI); relationship from Content Document Relationship to Account (Connect API)
-    - [ ] Search index with file attachments, custom retriever, search check
+    - [x] Search index `Distributor_Files` with file attachments, search check with SQL
+    - [ ] Custom retriever on `Distributor_Files`
   - [ ] Flex prompt template grounded by a retriever, as an agent action in a new version; compare the three
   - [ ] Owner, separately: build a Data Library in the UI (Setup → Agentforce Data Library) and compare
 - [ ] Calculated insights

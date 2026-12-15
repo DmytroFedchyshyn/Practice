@@ -36,6 +36,11 @@ The help's rules for File Upload, which this file follows:
 - No newlines inside values.
 - No empty values in the primary key column.
 
+## `search-index-distributor-files.json`
+
+The request body of the search index `Distributor_Files` (D-61), for `POST /ssot/search-index` of the Data 360 Connect
+API: the PDF files attached to accounts, with the chunking and model the Agentforce Data Library chose for itself.
+
 ## `erp-stock-ingestion-schema.yaml`
 
 The OpenAPI 3.0 schema uploaded to the Ingestion API connector (D-58): one object, `erp_stock_level`, with the same
