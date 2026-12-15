@@ -118,6 +118,16 @@ From "Salesforce Object File Attachment Ingestion" in the help, checked against 
 - Activated with the Activate button on the stream's page. The dialog says that ingestion starts "when downstream
   processes need it"; here the first run ended in `SUCCESS` with 4 records about 7 minutes later, with nothing else
   done. Until then the stream is `ACTIVE` with last run `NONE`, and the DMO is empty.
+- Content_Bundle was deployed with all fields, no filters, data space `default`. It mapped its three streams by itself
+  (18, 18 and 8 fields), and the three standard relationships between the content DMOs are `ACTIVE`. The first runs
+  ended within about 10 minutes: 4 documents, 4 versions, 8 links. The org also holds 2 CSV files that did not arrive;
+  the reason was not looked into.
+- Related Item comes with standard relationships to Case and Knowledge Article Version only (inactive). The one to
+  Account was created with `POST /ssot/data-model-objects/ssot__ContentDocumentRelationship__dlm/relationships`
+  (`ManyToOne`, `ssot__RelatedItemId__c` to `ssot__Account__dlm.ssot__Id__c`); it went from `CREATING` to `ACTIVE` in
+  under a minute.
+- Checked with SQL: the join Account → link → document → latest version returns the four PDFs for
+  `Distributor Documents`.
 - The order is: stream of the object that holds the files → Content_Bundle (Content Document, Content Version,
   Content Document Link) → relationship Content Document Relationship.Related Item N:1 to the object's DMO → search
   index with file attachments. File content is ingested only when the search index is created.
