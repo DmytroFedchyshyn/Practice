@@ -102,6 +102,20 @@ Tried 2026-12-14 by hand with `sf api request rest`, as the admin user. **Blocke
   "Unstructured Data Workflow" (permission: Data Cloud Architect) goes connector → search index → retriever.
 - Then `POST /ssot/search-index` (chunking and embedding settings) and `POST /ssot/machine-learning/retrievers`.
 
+## Variant 3: files attached to a CRM record
+
+From "Salesforce Object File Attachment Ingestion" in the help, checked against the org on 2026-12-15:
+
+- Setup → Salesforce Files → General Settings → "Enable Files to be ingested into Data 360" is already on, and the
+  Data Cloud package is newer than the required 1.68.
+- The permission set Data Cloud Salesforce Connector has Read and View All on Account, but **Query Non Vetoed Files
+  is off** by default; it is needed, and it lets the connector query files across the org, not only these four.
+- `Account_Home` exists but is inactive and has no mappings.
+- The order is: stream of the object that holds the files → Content_Bundle (Content Document, Content Version,
+  Content Document Link) → relationship Content Document Relationship.Related Item N:1 to the object's DMO → search
+  index with file attachments. File content is ingested only when the search index is created.
+- `sf data create file --file <pdf> --parent-id <recordId>` creates the content version and its link in one call.
+
 ## Sources
 
 - Data 360 Connect API spec, `cdp-connect-api-Swagger.yaml` (paths `/ssot/data-streams`, `/ssot/search-index`,

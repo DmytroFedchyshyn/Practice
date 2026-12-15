@@ -86,9 +86,13 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
   - [x] Invented documents: return and warranty terms, spec sheets for Power Tools, Hand Tools, Fasteners (PDF)
   - [x] Agentforce Data Library from the PDFs, through the CLI (ADL API, Beta): `tools/data-library.sh`, library
     `Distributor_Reference_Documents` ready with search index and retriever `File_Distributor_Reference_Documents`
-  - [ ] Knowledge space from the same PDFs, through the CLI (Data 360 Connect API)
-  - [ ] Hand-built pieces: upload the PDFs to Data Cloud (UI), then unstructured DLO, search index, custom retriever
-    through the CLI
+  - [x] Knowledge space through the CLI (Data 360 Connect API): tried, blocked by failed provisioning, removed (D-61)
+  - [ ] Hand-built pieces, from files attached to a CRM record (D-61):
+    - [x] Account `Distributor Documents` with the four PDFs attached
+    - [ ] Permission Query Non Vetoed Files on the Data Cloud Salesforce Connector permission set (owner, Setup)
+    - [ ] Data stream `Account_Home` active and mapped; Content_Bundle deployed (owner, UI); relationship from
+      Content Document Relationship to Account
+    - [ ] Search index with file attachments, custom retriever, search check
   - [ ] Flex prompt template grounded by a retriever, as an agent action in a new version; compare the three
   - [ ] Owner, separately: build a Data Library in the UI (Setup → Agentforce Data Library) and compare
 - [ ] Calculated insights

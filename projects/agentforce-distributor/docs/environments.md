@@ -56,6 +56,8 @@ never go here: the repository is public.
   `tools/data-library.sh`) holds the four PDFs of `data/documents/`. It built the DLO and DMO
   `ADL_Distributor_Ref`, the search index `ADL_Distributor_Ref` and the retriever and retriever action
   `File_Distributor_Reference_Documents`. Not attached to the agent yet.
+- Account `Distributor Documents` (2026-12-15, by CLI) is a technical record, not a partner: it only holds the four
+  PDFs of `data/documents/` as Files, the source for the hand-built search index (D-61).
 - The ERP feed's integration user (username only in `.env`) has the Salesforce API Integration and Data Cloud
   permission set licences and `Distributor_ERP_Ingest`; the external client app `Distributor_ERP_Feed` is deployed,
   its consumer key and the key pair are only local.
