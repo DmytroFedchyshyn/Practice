@@ -60,6 +60,7 @@ never go here: the repository is public.
   PDFs of `data/documents/` as Files, the source for the hand-built search index (D-61).
 - The permission set Data Cloud Salesforce Connector has Query Non Vetoed Files on (2026-12-15, by hand in Setup), so
   the CRM connector can read files.
+- Data stream `Account_Home` is active since 2026-12-15 (UI); its first run brought all 4 accounts into the Account DMO.
 - The ERP feed's integration user (username only in `.env`) has the Salesforce API Integration and Data Cloud
   permission set licences and `Distributor_ERP_Ingest`; the external client app `Distributor_ERP_Feed` is deployed,
   its consumer key and the key pair are only local.

@@ -115,6 +115,9 @@ From "Salesforce Object File Attachment Ingestion" in the help, checked against 
   `ssot__Id__c`), Contact Point Address (17) and Contact Point Phone (10). The `mappings` list of
   `GET /ssot/data-streams/{name}` is empty all the same: it covers formula fields only. Read DMO mappings with
   `GET /ssot/data-model-object-mappings?dataspace=default&dmoDeveloperName=<DMO>`.
+- Activated with the Activate button on the stream's page. The dialog says that ingestion starts "when downstream
+  processes need it"; here the first run ended in `SUCCESS` with 4 records about 7 minutes later, with nothing else
+  done. Until then the stream is `ACTIVE` with last run `NONE`, and the DMO is empty.
 - The order is: stream of the object that holds the files → Content_Bundle (Content Document, Content Version,
   Content Document Link) → relationship Content Document Relationship.Related Item N:1 to the object's DMO → search
   index with file attachments. File content is ingested only when the search index is created.
