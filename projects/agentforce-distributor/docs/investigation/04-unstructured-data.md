@@ -109,7 +109,8 @@ From "Salesforce Object File Attachment Ingestion" in the help, checked against 
 - Setup → Salesforce Files → General Settings → "Enable Files to be ingested into Data 360" is already on, and the
   Data Cloud package is newer than the required 1.68.
 - The permission set Data Cloud Salesforce Connector has Read and View All on Account, but **Query Non Vetoed Files
-  is off** by default; it is needed, and it lets the connector query files across the org, not only these four.
+  was off**; it is needed, and it lets the connector query files across the org, not only these four. Turned on the
+  same day (App Permissions → Content); Setup listed no dependent permissions.
 - `Account_Home` exists but is inactive and has no mappings.
 - The order is: stream of the object that holds the files → Content_Bundle (Content Document, Content Version,
   Content Document Link) → relationship Content Document Relationship.Related Item N:1 to the object's DMO → search

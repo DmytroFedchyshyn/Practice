@@ -58,6 +58,8 @@ never go here: the repository is public.
   `File_Distributor_Reference_Documents`. Not attached to the agent yet.
 - Account `Distributor Documents` (2026-12-15, by CLI) is a technical record, not a partner: it only holds the four
   PDFs of `data/documents/` as Files, the source for the hand-built search index (D-61).
+- The permission set Data Cloud Salesforce Connector has Query Non Vetoed Files on (2026-12-15, by hand in Setup), so
+  the CRM connector can read files.
 - The ERP feed's integration user (username only in `.env`) has the Salesforce API Integration and Data Cloud
   permission set licences and `Distributor_ERP_Ingest`; the external client app `Distributor_ERP_Feed` is deployed,
   its consumer key and the key pair are only local.
