@@ -26,6 +26,7 @@ Exam planned: end of March 2027 (add the date after you register).
 ## Weak spots
 
 - 1.1: the four stages Connect → Harmonize → Unify → Act; use the word "grounding" for why agents need Data 360; identity resolution is non-destructive (no merge, no delete).
+- 1.2: choosing the ingestion method per scenario (Web/Mobile SDK for site events; storage connector when files already sit in S3/GCS/Azure; Ingestion API streaming vs bulk); zero-copy federation (read in) vs sharing (give out); FQK = key + key qualifier, not a composite key.
 
 ## Practice tests
 
