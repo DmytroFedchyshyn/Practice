@@ -2,7 +2,7 @@
 
 Exam planned: end of March 2027 (add the date after you register).
 
-- [ ] 1.1 Why Data 360
+- [x] 1.1 Why Data 360 (2026-12-16)
 - [ ] 1.2 Data sources and ingestion
 - [ ] 1.3 Data modeling: DLO → DMO
 - [ ] 1.4 Identity resolution
@@ -25,7 +25,7 @@ Exam planned: end of March 2027 (add the date after you register).
 
 ## Weak spots
 
-(add after each step)
+- 1.1: the four stages Connect → Harmonize → Unify → Act; use the word "grounding" for why agents need Data 360; identity resolution is non-destructive (no merge, no delete).
 
 ## Practice tests
 
