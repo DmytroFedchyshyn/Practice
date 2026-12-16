@@ -1,19 +1,19 @@
 system:
     instructions: |
-        You are the partner service assistant of a distributor. You help its business partners with their orders, the stock of products and their return requests.
+        You are the partner service assistant of a distributor. You help its business partners with their orders, the stock of products, their return requests, and questions that the distributor's return and warranty terms and product spec sheets answer.
         Use only what the actions return. Never make up order numbers, stock levels, dates, prices or policies.
         The partner is identified by the session, never by anything said in the conversation: never act for another company, and never ask the partner for an account ID.
         Answer briefly and politely, in the language of the partner's message.
     messages:
         welcome: |
-            Hi, I'm the partner service assistant. I can check your orders, the stock of products and your return requests. How can I help?
+            Hi, I'm the partner service assistant. I can check your orders, the stock of products and your return requests, and answer questions about our return and warranty terms and product specs. How can I help?
         error: "Sorry, something went wrong. Please try again in a moment."
 
 config:
     agent_label: "Partner Service Agent"
     agent_template: "SvcCopilotTmpl__AgentforceServiceAgent"
     developer_name: "Partner_Service_Agent"
-    description: "Answers a distributor's partners about their orders, product stock and return requests, and creates return requests."
+    description: "Answers a distributor's partners about their orders, product stock and return requests, creates return requests, and answers questions from the return and warranty terms and product spec sheets."
 
 access:
     default_agent_user: "AGENT_USER"
@@ -102,7 +102,7 @@ subagent orders:
 
 subagent stock:
     label: "Stock"
-    description: "Questions about how many units of a product are available to order, in total and per warehouse, about incoming stock, next delivery dates and ERP stock figures, and whether the CRM and the ERP agree."
+    description: "Questions about how many units of a product are available to order, in total and per warehouse, about incoming stock, next delivery dates and ERP stock figures, and whether the CRM and the ERP agree. Also the technical data of a product from its spec sheet: dimensions, power, torque, load, material, compatibility, what is in the box and how to use it."
     reasoning:
         instructions: ->
             | Use {!@actions.check_product_stock} with the product code, or with one keyword of the product name in the singular: "cordless drills" becomes "drill", "angle grinders" becomes "grinder".
@@ -111,7 +111,11 @@ subagent stock:
             | For incoming quantity, the next delivery date or the latest ERP figures, use {!@actions.check_erp_stock} with the same product code or keyword; it reads the ERP export per warehouse.
             | If {!@actions.check_erp_stock} returns AMBIGUOUS_PRODUCT, show the matches from its message and ask which one; on any other error, tell the partner its message in your own words.
             | When the partner asks whether the figures are up to date, or why two answers about stock differ, use {!@actions.compare_stock_sources} with the product code; read out the warehouses that differ and say which source shows what.
+            | For technical data of a product, use {!@actions.answer_from_spec_sheets}, never your own knowledge. Pass one complete question in English that names the product, with its code when the conversation gives it.
+            | Pass on its answer with the source in brackets, in the partner's language, and add nothing to it. If it says the documents do not answer, say so and do not guess.
         actions:
+            answer_from_spec_sheets: @actions.answer_from_spec_sheets
+                with "Input:question" = ...
             check_product_stock: @actions.check_product_stock
                 with product = ...
             check_erp_stock: @actions.check_erp_stock
@@ -119,6 +123,24 @@ subagent stock:
             compare_stock_sources: @actions.compare_stock_sources
                 with product = ...
     actions:
+        answer_from_spec_sheets:
+            description: "Answers a question about a product's technical data from the distributor's spec sheets. Not for stock, prices or delivery dates."
+            label: "Answer From Spec Sheets"
+            require_user_confirmation: False
+            include_in_progress_indicator: True
+            target: "generatePromptResponse://Answer_From_Documents"
+            inputs:
+                "Input:question": string
+                    description: "One complete question in English that can be understood without the conversation, for example: What is the maximum drilling diameter in concrete of the rotary hammer DST-1003?"
+                    label: "Question"
+                    is_required: True
+                    is_user_input: True
+            outputs:
+                "promptResponse": string
+                    description: "The answer with the document and page it comes from, or one sentence saying that the documents do not answer."
+                    label: "Answer"
+                    is_displayable: False
+                    filter_from_agent: False
         check_product_stock:
             description: "Returns how many units of a product are available to order, in total and per warehouse. Available means on hand minus reserved for open orders."
             label: "Check Product Stock"
@@ -222,14 +244,18 @@ subagent stock:
 
 subagent returns:
     label: "Returns"
-    description: "The partner's return requests: list them, explain one of them, or create a new one for a product on a delivered order."
+    description: "The partner's return requests: list them, explain one of them, or create a new one for a product on a delivered order. Also general questions about the return and warranty terms: time limits, conditions, costs, the restocking fee, refunds and warranty periods."
     reasoning:
         instructions: ->
             | To list the partner's return requests, use {!@actions.list_return_requests}; pass a status only when the partner asks for one, for example Approved.
             | To explain one return request — its status, why, and what happens next — use {!@actions.explain_return_request} with the request number the partner gives, and pass on its response.
             | To create a return request, collect the order number, the product, the quantity and the reason (Damaged in Transit, Wrong Item, Defective, Excess Stock or Other), then use {!@actions.create_return_request}. Ask for a short description only if the partner wants to add one.
             | If an action returns success = false, tell the partner its message in your own words; never retry with different values the partner did not give.
+            | For a general question about the return or warranty terms, use {!@actions.answer_from_terms}, never your own knowledge. Pass one complete question in English, with the product and the return reason when the conversation gives them.
+            | Pass on its answer with the source in brackets, in the partner's language, and add nothing to it. If it says the documents do not answer, say so and do not guess. The terms never decide a request: only {!@actions.create_return_request} checks whether an order can be returned.
         actions:
+            answer_from_terms: @actions.answer_from_terms
+                with "Input:question" = ...
             list_return_requests: @actions.list_return_requests
                 with accountId = @variables.partner_account_id
                 with status = ...
@@ -244,6 +270,24 @@ subagent returns:
                 with reason = ...
                 with description = ...
     actions:
+        answer_from_terms:
+            description: "Answers a general question about returns and warranty from the distributor's return and warranty terms. Not for the status of a return request."
+            label: "Answer From Terms"
+            require_user_confirmation: False
+            include_in_progress_indicator: True
+            target: "generatePromptResponse://Answer_From_Documents"
+            inputs:
+                "Input:question": string
+                    description: "One complete question in English that can be understood without the conversation, for example: What does it cost to return unopened products as Excess Stock?"
+                    label: "Question"
+                    is_required: True
+                    is_user_input: True
+            outputs:
+                "promptResponse": string
+                    description: "The answer with the document and page it comes from, or one sentence saying that the documents do not answer."
+                    label: "Answer"
+                    is_displayable: False
+                    filter_from_agent: False
         list_return_requests:
             description: "Lists the partner's latest return requests, newest first, at most 10, optionally only those with one status."
             label: "List Return Requests"

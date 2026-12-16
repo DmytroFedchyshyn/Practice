@@ -186,6 +186,26 @@ From "Salesforce Object File Attachment Ingestion" in the help, checked against 
 - The help asks for the Data Cloud User permission set to run prompts with Einstein Search. The agent user does not
   have it on purpose (D-56), so its access is to be tested before the action goes into the agent.
 
+### The template as an agent action (2026-12-16, not published yet)
+
+The script in the repository is ahead of the active version 6. It adds one action per subagent, both on
+`generatePromptResponse://Answer_From_Documents`:
+
+| Subagent | Action | Answers |
+|---|---|---|
+| Returns | `answer_from_terms` | general questions about the return and warranty terms |
+| Stock | `answer_from_spec_sheets` | technical data of a product |
+
+- Two names for one template, so that each has a description and an example question of its own for the model.
+- The router chooses by the subagents' descriptions, so these now name terms and technical data too.
+- The template sees only its `question`, not the conversation, and the documents are in English: the action asks for
+  one complete question in English that names the product.
+- The terms inform, they do not decide: `create_return_request` still checks whether an order can be returned.
+- Checked: `sf agent validate authoring-bundle` passes; the action in the org has the input `Input:question` and the
+  output `promptResponse`, which validate does not compare; version 6 in the org equals the script before the change.
+- Not checked: the answers through the agent, and the agent user's access. That user can run prompt templates and has
+  `AccessGeniePlatform` and the `default` data space (D-53, D-56), but not the Data Cloud User set the help asks for.
+
 ## Sources
 
 - Data 360 Connect API spec, `cdp-connect-api-Swagger.yaml` (paths `/ssot/data-streams`, `/ssot/search-index`,
