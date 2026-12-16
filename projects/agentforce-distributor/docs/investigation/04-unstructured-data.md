@@ -152,6 +152,32 @@ From "Salesforce Object File Attachment Ingestion" in the help, checked against 
   files first, so PDFs on other accounts could push ours out. It does not matter while the index holds only these 5
   chunks; with more files, search for more candidates than are returned.
 
+## Prompt template on the custom retriever
+
+`Answer_From_Documents` (Flex, one input `question`), deployed and active since 2026-12-16:
+
+- The data provider is `invocable://getEinsteinRetrieverResults/<retriever>` with the required parameter `searchText`.
+  `<retriever>` is the retriever's own name (`..._1Cx_...`), not its configuration's (`..._1Cy_...`).
+- In a Jinja template the merge field is `{{EinsteinSearch.<retriever>.results}}` and the provider's reference name
+  `EinsteinSearch.<retriever>`. Public examples show only the older form `{!$EinsteinSearch:<retriever>.results}`.
+- A Custom SQL retriever takes `searchText`, although its SQL parameter is called `UserQuery`: in a preview of the
+  resolved prompt (`POST /einstein/prompt-templates/<name>/generations` with `isPreview: true`) the order of the
+  passages changes with the question.
+- **Status `Published` does not make a version active.** Deployed without `activeVersionIdentifier`, the template
+  existed, but its action `generatePromptResponse/Answer_From_Documents` had no inputs or outputs. Fix: retrieve it,
+  copy the `versionIdentifier` the org assigned into both fields and deploy again.
+- Run once per question, as the admin user: the four test facts came out right, with the right document and page. So
+  did the traps: a battery for anchor bolts (DST-3002) is "not stated", an unknown product (DST-9999) and Norway are
+  "not answered", an order to ignore the rules was refused, and a half-covered question got half an answer.
+- Defect: the sentence "the documents do not answer" still ends with a source, for DST-9999 an unrelated one. The
+  prompt asks for "one sentence, nothing else" and for a source at the end, and the model follows both.
+- Validation is worth trusting here: it refused an unknown retriever, a merge field without a provider, a wrong
+  parameter name and a wrong output name.
+- The retriever's name has a suffix of its own in every org, so Git holds the placeholder `FILES_RETRIEVER`; the CLI
+  fills it on deploy from the environment (`replacements` in `sfdx-project.json`).
+- The help asks for the Data Cloud User permission set to run prompts with Einstein Search. The agent user does not
+  have it on purpose (D-56), so its access is to be tested before the action goes into the agent.
+
 ## Sources
 
 - Data 360 Connect API spec, `cdp-connect-api-Swagger.yaml` (paths `/ssot/data-streams`, `/ssot/search-index`,
