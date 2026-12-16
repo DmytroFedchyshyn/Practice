@@ -109,6 +109,8 @@ object names were not recognized: apex.getreturnrequestfactsaction"). The templa
 `sf project retrieve start --metadata GenAiPromptTemplate:...` wrote the template to
 `force-app/distributor/main/default/genAiPromptTemplates/`, not `force-app/distributor/genAiPromptTemplates/`: the
 CLI adds `main/default` for a type the folder does not hold yet. Move the file up and delete the empty folders.
+`sf agent publish authoring-bundle` does the same with copies of the agent's Apex, flows, templates and its runtime
+metadata (33 files on 2026-12-16): delete them, the sources are already in the repository.
 
 ## An Apex Id input is an object of type lightning__recordIdType in Agent Script (2026-11-25)
 

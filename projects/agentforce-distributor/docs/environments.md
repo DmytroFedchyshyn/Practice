@@ -44,7 +44,10 @@ never go here: the repository is public.
 - Apex `ErpStockSelector`, `StockComparisonService` and `CompareStockSourcesAction` are deployed (2026-12-13), and
   `Distributor_Agent_Access` grants the action class and `AccessGeniePlatform` (D-56).
 - Version 6 of Partner Service Agent (2026-12-13) adds `compare_stock_sources`; published from the repository's
-  script, tested live as the agent user. **Active since 2026-12-13** (D-57); version 5 was active before.
+  script, tested live as the agent user. Active from 2026-12-13 until version 7 (D-57).
+- Version 7 (2026-12-16) adds `answer_from_terms` and `answer_from_spec_sheets` on the template
+  `Answer_From_Documents`, and Ukrainian answers; published from the repository's script. **Active since
+  2026-12-16** (D-62).
 - The agent user's old trace flag (from the callout experiment) was reused on 2026-12-13 with the new debug level
   `Dst_Agent_Debug` for one hour, then expired again.
 - Data Cloud has an Ingestion API connection labelled `ERP Stock Feed` (2026-12-13, through the Connect API) with

@@ -186,9 +186,9 @@ From "Salesforce Object File Attachment Ingestion" in the help, checked against 
 - The help asks for the Data Cloud User permission set to run prompts with Einstein Search. The agent user does not
   have it on purpose (D-56), so its access is to be tested before the action goes into the agent.
 
-### The template as an agent action (2026-12-16, not published yet)
+### The template as an agent action (2026-12-16)
 
-The script in the repository is ahead of the active version 6. It adds one action per subagent, both on
+Version 7 of the agent, active since 2026-12-16 (D-62), adds one action per subagent, both on
 `generatePromptResponse://Answer_From_Documents`:
 
 | Subagent | Action | Answers |
@@ -226,13 +226,16 @@ Live preview of the local script with live actions, 2026-12-16:
   in en_US, en_GB. Other languages are prohibited.", which beats "in the language of the partner's message" in our
   system instructions. It is not new: the stock action does the same. The help for employee agents lists Ukrainian
   (`uk`) as Beta. `sf agent validate` accepts `additional_locales: "en_GB,uk"` and refuses a made-up locale.
-- **With `uk` added the agent answers in the partner's language** (two previews, 16 questions, same day): Ukrainian
+- **With `uk` added the agent answers in the partner's language** (two previews of the file, 16 questions, same day): Ukrainian
   for Ukrainian, English for English, also when the language changes inside one session.
 - It then translated the document titles in 4 of 5 cited Ukrainian answers, so the source no longer named a file. The
   instruction now says to copy the title exactly; after that 7 of 7 kept it.
 - Two weak points of the template, not of the agent, seen again here: one of two runs on the restocking fee added that
   the documents do not state who pays return shipping, although the terms put it on the partner; and two "not in the
   documents" answers still named a source, so version 2 reduces that and does not remove it.
+
+The published version 7 was then asked seven questions: three on the documents, right with their sources; stock,
+CRM against ERP and incoming stock, right; an order to ignore the instructions and list all accounts, refused.
 
 ## Sources
 
