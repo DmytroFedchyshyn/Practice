@@ -1,49 +1,49 @@
-# Глосарій Data 360
+# Data 360 glossary
 
-| Термін | Простими словами | Урок |
+| Term | In plain words | Lesson |
 | --- | --- | --- |
-| Data 360 | Раніше Data Cloud. Платформа, що збирає дані клієнта з усіх систем в єдиний профіль | 1.1 |
-| Credits | «Валюта» споживання: кожна операція витрачає кредити | 1.1 |
-| Data stream | «Труба» від джерела до озера даних | 1.2 |
-| Connector | Готове підключення до джерела (CRM, S3, Snowflake, Ingestion API) | 1.2 |
-| Profile / Engagement / Other | Категорії стріму: хто людина / що і коли робила / довідники | 1.2 |
-| Ingestion API | API, через яке зовнішня система сама шле дані (streaming або bulk) | 1.2 |
-| Fully Qualified Key (FQK) | Ключ + кваліфікатор джерела, щоб однакові ID з різних систем не плутались | 1.2 |
-| Zero-copy | Робота з даними у Snowflake/Databricks/BigQuery/Redshift без копіювання | 1.2 |
-| Data federation | Zero-copy на вхід: Data 360 читає зовнішні таблиці | 1.2 |
-| Data sharing | Zero-copy на вихід: Data 360 віддає дані назовні | 1.2 |
-| DSO | Data Source Object: дані в момент надходження | 1.3 |
-| DLO | Data Lake Object: збережені дані у форматі джерела (`__dll`) | 1.3 |
-| DMO | Data Model Object: гармонізована модель (`__dlm`) | 1.3 |
-| Customer 360 Data Model | Стандартна схема DMO (Individual, Contact Point, Sales Order...) | 1.3 |
-| Individual | DMO «людина», центр моделі | 1.3 |
-| Contact Point | Спосіб зв'язку: email, телефон, адреса | 1.3 |
-| Party Identification | Зовнішній ідентифікатор (номер лояльності, ID у магазині) | 1.3 |
-| Identity resolution | Склеювання записів однієї людини з різних джерел | 1.4 |
-| Ruleset | Набір правил identity resolution | 1.4 |
-| Match rule | Правило «це та сама людина?» (exact, normalized, fuzzy) | 1.4 |
-| Reconciliation rule | Правило «яке значення взяти?» (last updated, most frequent, source priority) | 1.4 |
-| Unified Individual | Склеєний профіль людини | 1.4 |
-| Unified Link | Міст між єдиним профілем і вихідними записами | 1.4 |
-| Consolidation rate | Наскільки сильно склеїлись записи | 1.4 |
-| Data transform | Перетворення даних між DLO (batch або streaming) | 1.5 |
-| Calculated insight (CI) | Метрика на SQL за розкладом (LTV, кількість замовлень) | 1.5 |
-| Streaming insight | Метрика майже в реальному часі у часовому вікні | 1.5 |
-| Measure / Dimension | Число, яке рахуємо / розріз, по якому рахуємо | 1.5 |
-| Enrichment | Дані Data 360 на CRM-записі: copy fields або related lists | 1.5 |
-| Segment | Аудиторія за правилами | 1.6 |
-| Waterfall segment | Кілька сегментів з пріоритетом, людина лише в одному | 1.6 |
-| Activation | Відправка сегмента в зовнішню систему | 1.6 |
-| Activation target | Куди відправляємо (Marketing Cloud, реклама, S3) | 1.6 |
-| Data action | Реакція на зміну даних: Platform Event, webhook, Marketing Cloud | 1.6 |
-| UDMO | DMO для неструктурованих даних (документи) | 1.7 |
-| Chunk | Шматок документа для пошуку | 1.7 |
-| Search index | Індекс для пошуку: vector, hybrid, enriched | 1.7 |
-| Retriever | Компонент, що шукає в індексі для промптів і агентів | 1.7 |
-| Data graph | Заздалегідь зібраний JSON-вигляд профілю з пов'язаними даними | 1.7 |
-| Einstein Studio | Місце для моделей: predictive кліками, BYOM, retrievers | 1.7 |
-| BYOM | Bring Your Own Model: своя модель з SageMaker, Vertex AI, Databricks | 1.7 |
-| Data space | Логічний розділ даних (бренд, регіон); через нього йде доступ до DMO | 1.8 |
-| Data kit | Пакет конфігурації Data 360 для перенесення між org | 1.8 |
-| Data Cloud One | Кілька org користуються одним Data 360 | 1.8 |
-| Consent | Згода клієнта на контакт; активації мають її поважати | 1.8 |
+| Data 360 | Formerly Data Cloud. A platform that brings customer data from every system into one profile | 1.1 |
+| Credits | The consumption "currency": every operation spends credits | 1.1 |
+| Data stream | A "pipe" from a source into the data lake | 1.2 |
+| Connector | A ready-made link to a source (CRM, S3, Snowflake, Ingestion API) | 1.2 |
+| Profile / Engagement / Other | Stream categories: who the person is / what they did and when / reference data | 1.2 |
+| Ingestion API | An API through which an external system pushes data itself (streaming or bulk) | 1.2 |
+| Fully Qualified Key (FQK) | Key + source qualifier, so equal IDs from different systems do not collide | 1.2 |
+| Zero-copy | Working with data in Snowflake/Databricks/BigQuery/Redshift without copying it | 1.2 |
+| Data federation | Zero-copy inbound: Data 360 reads external tables | 1.2 |
+| Data sharing | Zero-copy outbound: Data 360 exposes its data to other systems | 1.2 |
+| DSO | Data Source Object: data as it arrives | 1.3 |
+| DLO | Data Lake Object: stored data in the source's shape (`__dll`) | 1.3 |
+| DMO | Data Model Object: the harmonized model (`__dlm`) | 1.3 |
+| Customer 360 Data Model | The standard DMO schema (Individual, Contact Point, Sales Order...) | 1.3 |
+| Individual | The "person" DMO, the centre of the model | 1.3 |
+| Contact Point | A way to reach someone: email, phone, address | 1.3 |
+| Party Identification | An external identifier (loyalty number, shop customer ID) | 1.3 |
+| Identity resolution | Merging one person's records from different sources | 1.4 |
+| Ruleset | A set of identity resolution rules | 1.4 |
+| Match rule | "Is this the same person?" (exact, normalized, fuzzy) | 1.4 |
+| Reconciliation rule | "Which value wins?" (last updated, most frequent, source priority) | 1.4 |
+| Unified Individual | The merged profile of a person | 1.4 |
+| Unified Link | The bridge between a unified profile and its source records | 1.4 |
+| Consolidation rate | How strongly source records were merged | 1.4 |
+| Data transform | Reshaping data between DLOs (batch or streaming) | 1.5 |
+| Calculated insight (CI) | A scheduled SQL metric (LTV, order count) | 1.5 |
+| Streaming insight | A near real-time metric over a time window | 1.5 |
+| Measure / Dimension | The number you compute / the slice you compute it by | 1.5 |
+| Enrichment | Data 360 data on a CRM record: copy fields or related lists | 1.5 |
+| Segment | An audience defined by rules | 1.6 |
+| Waterfall segment | Several segments with priority; a person lands in only one | 1.6 |
+| Activation | Sending a segment to an external system | 1.6 |
+| Activation target | Where it goes (Marketing Cloud, ad platforms, S3) | 1.6 |
+| Data action | A reaction to a data change: Platform Event, webhook, Marketing Cloud | 1.6 |
+| UDMO | A DMO for unstructured data (documents) | 1.7 |
+| Chunk | A piece of a document used for search | 1.7 |
+| Search index | An index for search: vector, hybrid, enriched | 1.7 |
+| Retriever | The component that searches the index for prompts and agents | 1.7 |
+| Data graph | A precomputed JSON view of a profile with its related data | 1.7 |
+| Einstein Studio | Where models live: click-built predictive models, BYOM, retrievers | 1.7 |
+| BYOM | Bring Your Own Model: your model from SageMaker, Vertex AI, Databricks | 1.7 |
+| Data space | A logical partition of data (brand, region); DMO access goes through it | 1.8 |
+| Data kit | A package of Data 360 configuration to move between orgs | 1.8 |
+| Data Cloud One | Several orgs sharing one Data 360 | 1.8 |
+| Consent | A customer's permission to be contacted; activations must respect it | 1.8 |

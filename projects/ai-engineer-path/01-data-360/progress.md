@@ -1,33 +1,33 @@
-# Прогрес: фаза 1 (Data 360)
+# Progress: phase 1 (Data 360)
 
-Іспит заплановано: кінець березня 2027 (дату внеси після реєстрації).
+Exam planned: end of March 2027 (add the date after you register).
 
-- [ ] 1.1 Навіщо Data 360
-- [ ] 1.2 Підключення джерел і ingestion
-- [ ] 1.3 Моделювання: DLO → DMO
+- [ ] 1.1 Why Data 360
+- [ ] 1.2 Data sources and ingestion
+- [ ] 1.3 Data modeling: DLO → DMO
 - [ ] 1.4 Identity resolution
-- [ ] 1.5 Трансформації, insights, enrichments, звіти
-- [ ] 1.6 Сегменти, активації, data actions, flows
-- [ ] 1.7 AI: неструктуровані дані, пошуковий індекс, Agentforce
-- [ ] 1.8 Setup, права, data spaces, governance
-- [ ] 1.9 Підготовка й іспит
+- [ ] 1.5 Transforms, insights, enrichments, reports
+- [ ] 1.6 Segments, activations, data actions, flows
+- [ ] 1.7 AI: unstructured data, search index, Agentforce
+- [ ] 1.8 Setup, permissions, data spaces, governance
+- [ ] 1.9 Exam preparation
 
-## Міні-проєкт «Kava & Co»
+## Mini-project "Kava & Co"
 
-- [ ] Data 360 провізіонований у Developer Edition (Setup Home → Get Started)
-- [ ] CRM-контакти імпортовані
+- [ ] Data 360 provisioned in Developer Edition (Setup Home → Get Started)
+- [ ] CRM contacts imported
 - [ ] Data streams: shop_customers, orders
-- [ ] Мапінг на DMO (Individual, Contact Point Email/Phone, Sales Order)
-- [ ] Identity resolution ruleset і єдині профілі
+- [ ] Mapping to DMOs (Individual, Contact Point Email/Phone, Sales Order)
+- [ ] Identity resolution ruleset and unified profiles
 - [ ] Calculated insight: LTV
-- [ ] Сегмент «клієнти з поверненнями»
-- [ ] Пошуковий індекс FAQ + retriever
+- [ ] Segment "customers with returns"
+- [ ] FAQ search index + retriever
 
-## Слабкі місця
+## Weak spots
 
-(записуємо після кожного кроку)
+(add after each step)
 
-## Пробні тести
+## Practice tests
 
-| Дата | Джерело | Результат | Слабкий домен |
+| Date | Source | Score | Weakest domain |
 | --- | --- | --- | --- |

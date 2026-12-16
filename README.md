@@ -7,7 +7,7 @@ Salesforce practice projects and exercises. Each project is self-contained in it
 | Project | What it is | Status |
 |---|---|---|
 | [agentforce-distributor](projects/agentforce-distributor) | Agentforce and Data Cloud reference build: a partner portal where partners ask an agent about orders, stock and returns | In progress: agent active, Data Cloud next |
-| [ai-engineer-path](projects/ai-engineer-path) | Learning path to AI engineer: Data 360 Consultant exam prep (lessons, glossary, invented practice data), later agents and evals. Lessons are in Ukrainian | Phase 1 (Data 360) started |
+| [ai-engineer-path](projects/ai-engineer-path) | Learning path to AI engineer: Data 360 Consultant exam prep (lessons, glossary, invented practice data), later agents and evals | Phase 1 (Data 360) started |
 
 ## Exercises
 

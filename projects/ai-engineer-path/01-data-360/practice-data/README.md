@@ -1,34 +1,34 @@
-# Practice data: магазин «Kava & Co»
+# Practice data: "Kava & Co" shop
 
-Вигадані дані для міні-проєкту фази 1. Ціни в EUR, дати 2026 року.
+Invented data for the phase 1 mini-project. Prices in EUR, dates in 2026.
 
-| Файл | Що це | Куди |
+| File | What it is | Where it goes |
 | --- | --- | --- |
-| `crm_contacts.csv` | 10 контактів «з CRM» | Імпорт у Contacts (Data Import Wizard), потім CRM connector |
-| `shop_customers.csv` | 10 клієнтів «інтернет-магазину» | Data stream, Profile, ключ `customer_id`, Record Modified `last_modified` |
-| `orders.csv` | 24 замовлення магазину | Data stream, Engagement, ключ `order_id`, дата події `order_date` |
-| `faq/*.md` | Політики магазину (повернення, доставка, гарантія) | Неструктуровані дані для search index (урок 1.7) |
+| `crm_contacts.csv` | 10 contacts "from the CRM" | Import into Contacts (Data Import Wizard), then the CRM connector |
+| `shop_customers.csv` | 10 "online shop" customers | Data stream, Profile, key `customer_id`, Record Modified `last_modified` |
+| `orders.csv` | 24 shop orders | Data stream, Engagement, key `order_id`, event date `order_date` |
+| `faq/*.md` | Shop policies (returns, shipping, warranty) | Unstructured data for the search index (lesson 1.7) |
 
-## Хто є в обох системах (для identity resolution, урок 1.4)
+## Who exists in both systems (identity resolution, lesson 1.4)
 
-| CRM | Магазин | Чим відрізняються | Яке правило має склеїти |
+| CRM | Shop | Difference | Rule that should merge them |
 | --- | --- | --- | --- |
-| Olena Kovalenko | S-1001 | інший email, телефон в іншому форматі | fuzzy ім'я + exact прізвище + normalized телефон (перевір, чи нормалізація розуміє номер без коду країни) |
-| Andrii Melnyk | S-1002 (Andriy) | email у верхньому регістрі, інший телефон | normalized email |
-| Iryna Shevchenko | S-1003 (Shevchenko-Bondar) | інше прізвище, той самий email | email; прізвище вирішує reconciliation |
-| Taras Bondarenko | S-1004 | телефон з пробілами | email або normalized телефон |
-| Maria Petrenko | S-1005 | інший email; телефон сімейний | fuzzy ім'я + прізвище + телефон |
-| Sofiia Tkachenko | S-1006 (Sofia) | інше написання імені | email |
+| Olena Kovalenko | S-1001 | different email, phone in another format | fuzzy first name + exact last name + normalized phone (check whether normalization understands a number without the country code) |
+| Andrii Melnyk | S-1002 (Andriy) | email in upper case, different phone | normalized email |
+| Iryna Shevchenko | S-1003 (Shevchenko-Bondar) | different last name, same email | email; reconciliation decides the last name |
+| Taras Bondarenko | S-1004 | phone with spaces | email or normalized phone |
+| Maria Petrenko | S-1005 | different email; family phone | fuzzy first name + last name + phone |
+| Sofiia Tkachenko | S-1006 (Sofia) | different spelling of the first name | email |
 
-**Пастка:** Maria і Oleh Petrenko в CRM мають спільний email і телефон. Правило «лише телефон» або «лише email» склеїть їх в одну людину. Це over-matching.
+**Trap:** Maria and Oleh Petrenko share an email and a phone in the CRM. A rule on "phone only" or "email only" merges them into one person. That is over-matching.
 
-**Очікуваний результат:** 20 вихідних профілів (10 + 10) → **14 Unified Individual** (6 склеєних + 4 лише з CRM + 4 лише з магазину). Якщо вийшло 13, швидше за все, склеїлись Maria й Oleh.
+**Expected result:** 20 source profiles (10 + 10) → **14 Unified Individuals** (6 merged + 4 CRM-only + 4 shop-only). If you get 13, Maria and Oleh were most likely merged.
 
-## Очікувані значення для перевірки (урок 1.5)
+## Expected values to check (lesson 1.5)
 
-LTV = сума замовлень без статусу `returned` (`processing` рахуємо).
+LTV = sum of orders whose status is not `returned` (`processing` counts).
 
-| Клієнт магазину | LTV, EUR | Повернення |
+| Shop customer | LTV, EUR | Returns |
 | --- | --- | --- |
 | S-1009 Halyna Oliinyk | 1208 | 0 |
 | S-1003 Iryna Shevchenko-Bondar | 1012 | 0 |
@@ -41,10 +41,10 @@ LTV = сума замовлень без статусу `returned` (`processing`
 | S-1005 Maria Petrenko | 24 | 1 |
 | S-1008 Viktor Kravets | 24 | 1 |
 
-Сегмент «клієнти з поверненнями» (урок 1.6): 4 людини. Сегмент VIP (LTV > 500): 4 людини, і Olena потрапляє в обидва: waterfall має лишити її лише у VIP.
+Segment "customers with returns" (lesson 1.6): 4 people. Segment VIP (LTV > 500): 4 people. Olena lands in both: a waterfall must keep her in VIP only.
 
-## Тестові запити для пошукового індексу (урок 1.7)
+## Test queries for the search index (lesson 1.7)
 
-- "How many days do I have to return a grinder?" → 14 днів, якщо не використовувалась.
-- "Warranty on Barista Pro 2" → 2 роки, 3 з реєстрацією.
-- "Is shipping free?" → так, від 100 EUR.
+- "How many days do I have to return a grinder?" → 14 days, if it was not used.
+- "Warranty on Barista Pro 2" → 2 years, 3 with registration.
+- "Is shipping free?" → yes, from 100 EUR.

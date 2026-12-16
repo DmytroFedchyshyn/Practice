@@ -1,25 +1,25 @@
 # AI Engineer Path 2027
 
-Навчальний простір Дмитра: шлях до AI-інженера (Agentforce + Data 360 + agentic engineering).
+A learning path to becoming an AI engineer: Salesforce Agentforce + Data 360 + agentic engineering. Not model training or fine-tuning: using models to build agents.
 
-План цілком: [Claude Doc](https://claude.ai/artifact/2Cg9jR54UVLjgZSUTvRuPg)
-
-| Фаза | Папка | Коли | Результат |
+| Phase | Folder | When | Outcome |
 | --- | --- | --- | --- |
-| 1. Data 360 + сертифікат | [01-data-360](01-data-360/README.md) | січень–березень 2027 | Data 360 Consultant |
-| 2. Основи agentic engineering | `02-agent-basics` (буде) | квітень–травень | KB-агент |
-| 3. Agentforce для розробника | `03-agentforce-dev` (буде) | червень–липень | сервісний агент |
-| 4. Evals, observability, guardrails | `04-evals` (буде) | серпень–вересень | тести й трейси |
-| 5. Мультиагенти й портфоліо | `05-capstone` (буде) | жовтень–грудень | фінальний проєкт |
+| 1. Data 360 + certification | [01-data-360](01-data-360/README.md) | Jan–Mar 2027 | Data 360 Consultant |
+| 2. Agentic engineering basics | `02-agent-basics` (planned) | Apr–May | Knowledge-base agent |
+| 3. Agentforce for developers | `03-agentforce-dev` (planned) | Jun–Jul | Service agent |
+| 4. Evals, observability, guardrails | `04-evals` (planned) | Aug–Sep | Tests and traces |
+| 5. Multi-agent and portfolio | `05-capstone` (planned) | Oct–Dec | Capstone project |
 
-Agentforce Specialist уже складений.
+Agentforce Specialist is already passed.
 
-## Як працювати з уроком
+## How to work through a lesson
 
-1. Відкрий урок у `lessons/`, прочитай «Коротко» і «Пояснення».
-2. Зроби «Практику» в Developer Edition org (дані лежать у `practice-data/`).
-3. Відповідай на питання для самоперевірки, лише потім розгорни відповіді.
-4. Познач крок у `progress.md` і запиши слабкі місця.
-5. Скажи Claude «запиши це в базу»: коротка нотатка англійською піде в `knowledge-base`.
+1. Open a lesson in `lessons/`, read "In short" and "Explanation".
+2. Do the "Practice" in a Developer Edition org (data is in `practice-data/`).
+3. Answer the self-check questions before you open the answers.
+4. Tick the step in `progress.md` and write down weak spots.
+5. Save a short note to the knowledge base.
 
-Відкрий Practice у Claude Code і скажи «давай крок 1.2»: правила для Claude лежать у `projects/ai-engineer-path/CLAUDE.md`. Папка в публічному репозиторії Practice, тому тут лише вигадані дані.
+Open Practice in Claude Code and say "давай крок 1.2" ("let's do step 1.2"): the tutor rules are in [CLAUDE.md](CLAUDE.md).
+
+All companies, people and data here are invented.
