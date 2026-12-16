@@ -99,7 +99,7 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
   - [x] Live preview of the script: eight questions, documents answered with the right source, agent user's access enough
   - [x] Ukrainian answers: locale `uk` (Beta) in the script, previewed
   - [x] Version 7 published, active and tested since 2026-12-16 (D-62)
-  - [ ] Compare the variants
+  - [x] Compare the variants: same search, different answers around it; which one the agent keeps is open (OQ-5)
   - [ ] Owner, separately: build a Data Library in the UI (Setup → Agentforce Data Library) and compare
 - [ ] Calculated insights
 - [ ] Identity resolution

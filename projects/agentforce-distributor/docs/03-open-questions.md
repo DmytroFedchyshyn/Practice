@@ -12,6 +12,7 @@ it goes here with an owner. A question that closes moves to *Closed*, with its a
 | ID | Question | Owner | Raised | Detail |
 |---|---|---|---|---|
 | OQ-1 | Agent identity on the site | Developer (this project) | 2026-11-24 | One help page says credential-based user verification makes a Service agent on an Experience Cloud site run as the logged-in site user. Another says user verification is supported only on an external website and a few Aura templates (Build Your Own Aura, Help Center, Customer Service). Resolve before phase 4: it drives the template choice and how we prove a partner sees only their own account. |
+| OQ-5 | Does the agent keep the prompt template for document questions, or call the retriever directly | Owner | 2026-12-16 | The comparison in [04-unstructured-data](investigation/04-unstructured-data.md): `retriever://` on our retriever gave the same facts and pages in about half the time, but is Beta and not in the Agent Script reference, and puts about 12,000 characters of passages into the conversation per call. Version 7 uses the template. |
 
 ## Closed
 

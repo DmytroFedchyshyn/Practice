@@ -147,7 +147,8 @@ From "Salesforce Object File Attachment Ingestion" in the help, checked against 
   query puts the chunk with the fact at ranks 1 (restocking fee), 3 (48 hours), 1 (DST-3002) and 1 (DST-1003).
 - `POST /ssot/machine-learning/retrievers/actions/review` checks such a retriever without changing anything; the body
   is `{"retrieverInput": <create body>}`. Result: no errors, two hints (the trailing `LIMIT` is not needed).
-- No REST action that runs a retriever by itself was found, so it is tested through a prompt template.
+- No REST action that runs a retriever by itself was found, so it was tested through a prompt template. (Found later:
+  Agent Script can call one directly, see the comparison below.)
 - **Weak point: the account filter runs after the search.** `hybrid_search` picks its 5 best chunks from all indexed
   files first, so PDFs on other accounts could push ours out. It does not matter while the index holds only these 5
   chunks; with more files, search for more candidates than are returned.
@@ -237,8 +238,63 @@ Live preview of the local script with live actions, 2026-12-16:
 The published version 7 was then asked seven questions: three on the documents, right with their sources; stock,
 CRM against ERP and incoming stock, right; an order to ignore the instructions and list all accounts, refused.
 
+## The variants compared (2026-12-16)
+
+**The search is the same.** Twelve questions, two of them in Ukrainian, through `vector_search` and `hybrid_search` on
+both indexes: every fact at the same rank with the same scores (hybrid: rank 1 for 11, rank 2 for one Ukrainian
+question). With 5 chunks in all and 5 results asked for, every search returns the whole library, so this says nothing
+about a larger one.
+
+**What differs is the way from the index to the answer.** Four ways, the same 10 questions each, in a live preview of
+a temporary copy of the script; nothing was published:
+
+| | Way | Action target |
+|---|---|---|
+| A | our prompt template on our retriever (version 7) | `generatePromptResponse://Answer_From_Documents` |
+| B | Data Library, standard Answer Questions with Knowledge | `standardInvocableAction://streamKnowledgeSearch` |
+| C | Data Library's retriever, no template | `retriever://File_Distributor_Reference_Documents_<suffix>` |
+| D | our retriever, no template | `retriever://<FILES_RETRIEVER>` |
+
+| | A | B | C | D |
+|---|---|---|---|---|
+| Main facts right, of 10 | 10 | 10 | 10 | 10 |
+| Unanswerable (2) refused, no source named | 2 | 2 | 2 | 2 |
+| Page number passed to the model | yes | no | no | yes |
+| Wrong page named | 0 | 2 | 1 | 0 |
+| Action, median | 4.7 s | 2.8 s | 0.9 s | 0.9 s |
+| Whole turn, median | 10.1 s | 9.4 s | 7.5 s | 5.4 s |
+| Text handed to the agent's model per call | about 0.3k characters | 18k | 19k | 12k |
+
+- **The Data Library gives no page number, and the model makes one up.** B named page 1 for the return label and the
+  warranty table, C for the label; both are on page 2. B also wrote "page not specified" four times. With a Data
+  Library ask for the document only. Our retriever returns `page_number`, so A and D were right.
+- A is slowest because the template is one more model call, and the only one whose rules live outside the agent. It
+  keeps the passages out of the conversation; B, C and D put all of them into the agent's context on each call.
+- A added one needless remark ("the passages do not state any other documentation"); B, C and D added none.
+- Ukrainian answers worked in all four, and so did the agent user's access, without Data Cloud User.
+- B needs a `knowledge` block with `rag_feature_config_id: "ARFPC_<libraryId>"`, and works although the library's
+  `featureAssignments` is empty. The Agent Script reference does not describe it; Salesforce's `forcedotcom/sf-skills`
+  repository does.
+- `retriever://` is a Beta of Winter '27 according to a public sample, and the target list in the Agent Script
+  reference does not have it. Inputs `searchText` and `resultCount`, output `results`.
+- Limits of this test: one run per question, in the same order, so the times are a rough picture; the instructions of
+  B, C and D were adapted from A, as they get passages and not an answer.
+
+| | Data Library | Hand-built |
+|---|---|---|
+| Work to set up | one script, ready in about 3½ minutes | two streams, a relationship, an index, a retriever, two Setup steps; the index alone about 11 minutes |
+| New file | upload it to the library | attach it to the account |
+| Choice of chunking, filter, returned fields | none through its API | all |
+| Tied to CRM records | no | yes, the search can be filtered by record |
+
+Reading: a Data Library for documents that everybody may read and when the file name is source enough; the hand-built
+way when the page, a filter by record or the chunking matters.
+
 ## Sources
 
+- `forcedotcom/sf-skills` on GitHub: `agentforce-generate/references/data-library-reference.md` and
+  `assets/agents/knowledge-grounded.agent` (wiring a Data Library into Agent Script)
+- `msrivastav13/agent-script-winter27` on GitHub: `Brightwell_Retriever.agent` (`retriever://` target)
 - Data 360 Connect API spec, `cdp-connect-api-Swagger.yaml` (paths `/ssot/data-streams`, `/ssot/search-index`,
   `/ssot/machine-learning/retrievers`, `/ssot/knowledge-space/*`)
 - Agentforce Developer Guide: File Library Example (ADL API, Beta)
