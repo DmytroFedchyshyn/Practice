@@ -101,7 +101,11 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
   - [x] Version 7 published, active and tested since 2026-12-16 (D-62)
   - [x] Compare the variants: same search, different answers around it; the agent keeps the template (D-63)
   - [ ] Owner, separately: build a Data Library in the UI (Setup → Agentforce Data Library) and compare
-- [ ] Calculated insights
+- [ ] Calculated insights ([research](investigation/05-calculated-insights.md), D-64):
+  - [x] SQL and request body for `ERP_Stock_By_Product__cio`, checked as a plain query; not created yet
+  - [ ] Create it in the org, run it, compare its rows with the query
+  - [ ] Let the agent read it ("which products are running out?")
+  - [ ] Partner insight from orders and returns; needs new CRM data streams first
 - [ ] Identity resolution
 - [ ] Segments
 

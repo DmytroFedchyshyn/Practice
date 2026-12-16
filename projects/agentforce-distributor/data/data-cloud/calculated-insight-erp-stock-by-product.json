@@ -1,0 +1,9 @@
+{
+  "apiName": "ERP_Stock_By_Product__cio",
+  "displayName": "ERP Stock by Product",
+  "description": "ERP stock of each product over all warehouses: on hand, reserved, available, incoming, and how many warehouses have none available.",
+  "definitionType": "CALCULATED_METRIC",
+  "dataSpaceName": "default",
+  "publishScheduleInterval": "NotScheduled",
+  "expression": "SELECT\n  ERP_Stock_Level__dlm.product_code__c AS product_code__c,\n  SUM(ERP_Stock_Level__dlm.quantity_on_hand__c) AS on_hand__c,\n  SUM(ERP_Stock_Level__dlm.quantity_reserved__c) AS reserved__c,\n  SUM(ERP_Stock_Level__dlm.quantity_available__c) AS available__c,\n  SUM(ERP_Stock_Level__dlm.quantity_incoming__c) AS incoming__c,\n  COUNT(ERP_Stock_Level__dlm.stock_key__c) AS warehouse_count__c,\n  SUM(CASE WHEN ERP_Stock_Level__dlm.quantity_available__c <= 0 THEN 1 ELSE 0 END) AS empty_warehouse_count__c\nFROM ERP_Stock_Level__dlm\nGROUP BY ERP_Stock_Level__dlm.product_code__c"
+}

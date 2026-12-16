@@ -46,6 +46,12 @@ API: the PDF files attached to accounts, with the chunking and model the Agentfo
 The request body of the retriever `Distributor Files`, for `POST /ssot/machine-learning/retrievers`: a Custom SQL query
 over that index, limited to the files of the account `Distributor Documents`, with title and page number.
 
+## `calculated-insight-erp-stock-by-product.json`
+
+The request body of the calculated insight `ERP_Stock_By_Product__cio` (D-64), for `POST /ssot/calculated-insights`:
+one row per product with the ERP stock of all warehouses added up. `POST
+/ssot/calculated-insights/ERP_Stock_By_Product__cio/actions/run` runs it.
+
 ## `erp-stock-ingestion-schema.yaml`
 
 The OpenAPI 3.0 schema uploaded to the Ingestion API connector (D-58): one object, `erp_stock_level`, with the same
