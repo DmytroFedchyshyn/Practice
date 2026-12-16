@@ -3,7 +3,7 @@
 Exam planned: end of March 2027 (add the date after you register).
 
 - [x] 1.1 Why Data 360 (2026-12-16)
-- [ ] 1.2 Data sources and ingestion
+- [x] 1.2 Data sources and ingestion (theory 2026-12-16; practice in the org pending)
 - [ ] 1.3 Data modeling: DLO → DMO
 - [ ] 1.4 Identity resolution
 - [ ] 1.5 Transforms, insights, enrichments, reports
