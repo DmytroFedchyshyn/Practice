@@ -169,8 +169,16 @@ From "Salesforce Object File Attachment Ingestion" in the help, checked against 
 - Run once per question, as the admin user: the four test facts came out right, with the right document and page. So
   did the traps: a battery for anchor bolts (DST-3002) is "not stated", an unknown product (DST-9999) and Norway are
   "not answered", an order to ignore the rules was refused, and a half-covered question got half an answer.
-- Defect: the sentence "the documents do not answer" still ends with a source, for DST-9999 an unrelated one. The
-  prompt asks for "one sentence, nothing else" and for a source at the end, and the model follows both.
+- Version 1 ended even "the documents do not answer" with a source, for DST-9999 an unrelated one: the prompt asked
+  for "one sentence, nothing else" and for a source at the end, and the model followed both. Version 2 (active) asks
+  for a source only with an answer: 8 of 8 runs without an answer name none, the 5 with an answer name the right one.
+- Still seen in version 2: on the restocking fee it added that the documents do not say whether other return reasons
+  carry the fee, although the terms give the cost for each reason.
+- **A published version cannot be changed, and the deploy does not say so.** It reports `Succeeded` and `Changed` and
+  skips the new text ("Salesforce CLI Considerations for Prompt Templates"). A change needs a new `templateVersions`
+  block with the suffix of `versionIdentifier` raised (`_1` to `_2`) and `activeVersionIdentifier` set to it. By the
+  same page a version missing from the file is deleted from the org, so version 1 stays in the file. Check a deploy by
+  retrieving the template and comparing the text.
 - Validation is worth trusting here: it refused an unknown retriever, a merge field without a provider, a wrong
   parameter name and a wrong output name.
 - The retriever's name has a suffix of its own in every org, so Git holds the placeholder `FILES_RETRIEVER`; the CLI

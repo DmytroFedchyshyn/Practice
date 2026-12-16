@@ -70,7 +70,7 @@ never go here: the repository is public.
   indexed too.
 - Retriever `Distributor Files` (2026-12-15, Connect API, from `data/data-cloud/retriever-distributor-files.json`),
   type Custom SQL, version 1 active: hybrid search, 5 results, only files of the account `Distributor Documents`.
-- Prompt template `Answer_From_Documents` (2026-12-16, deployed, active) answers from that retriever. Not used by the
+- Prompt template `Answer_From_Documents` (2026-12-16, version 2 active) answers from that retriever. Not used by the
   agent yet.
 - The ERP feed's integration user (username only in `.env`) has the Salesforce API Integration and Data Cloud
   permission set licences and `Distributor_ERP_Ingest`; the external client app `Distributor_ERP_Feed` is deployed,
