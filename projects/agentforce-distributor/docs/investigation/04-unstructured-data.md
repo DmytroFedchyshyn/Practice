@@ -225,8 +225,14 @@ Live preview of the local script with live actions, 2026-12-16:
 - **The agent answers only in the languages of the `language` block.** The trace shows the platform adding "Reply ONLY
   in en_US, en_GB. Other languages are prohibited.", which beats "in the language of the partner's message" in our
   system instructions. It is not new: the stock action does the same. The help for employee agents lists Ukrainian
-  (`uk`) as Beta. `sf agent validate` accepts `additional_locales: "en_GB,uk"` and refuses a made-up locale; not run
-  in a preview yet.
+  (`uk`) as Beta. `sf agent validate` accepts `additional_locales: "en_GB,uk"` and refuses a made-up locale.
+- **With `uk` added the agent answers in the partner's language** (two previews, 16 questions, same day): Ukrainian
+  for Ukrainian, English for English, also when the language changes inside one session.
+- It then translated the document titles in 4 of 6 cited Ukrainian answers, so the source no longer named a file. The
+  instruction now says to copy the title exactly; after that 7 of 7 kept it.
+- Two weak points of the template, not of the agent, seen again here: one of two runs on the restocking fee added that
+  the documents do not state who pays return shipping, although the terms put it on the partner; and two "not in the
+  documents" answers still named a source, so version 2 reduces that and does not remove it.
 
 ## Sources
 

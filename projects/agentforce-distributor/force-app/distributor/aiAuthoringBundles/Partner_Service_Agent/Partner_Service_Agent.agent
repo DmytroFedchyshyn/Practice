@@ -28,7 +28,7 @@ variables:
         visibility: "External"
 
 language:
-    additional_locales: "en_GB"
+    additional_locales: "en_GB,uk"
     default_locale: "en_US"
     all_additional_locales: False
 
@@ -112,7 +112,7 @@ subagent stock:
             | If {!@actions.check_erp_stock} returns AMBIGUOUS_PRODUCT, show the matches from its message and ask which one; on any other error, tell the partner its message in your own words.
             | When the partner asks whether the figures are up to date, or why two answers about stock differ, use {!@actions.compare_stock_sources} with the product code; read out the warehouses that differ and say which source shows what.
             | For technical data of a product, use {!@actions.answer_from_spec_sheets}, never your own knowledge. Pass one complete question in English that names the product, with its code when the conversation gives it.
-            | Pass on its answer with the source in brackets, in the partner's language, and add nothing to it. If it says the documents do not answer, say so and do not guess.
+            | Pass on its answer in the partner's language and add nothing to it. Copy the document title in the source exactly as the answer writes it, for example spec-sheet-hand-tools, and never translate it. If it says the documents do not answer, say so and do not guess.
         actions:
             answer_from_spec_sheets: @actions.answer_from_spec_sheets
                 with "Input:question" = ...
@@ -252,7 +252,7 @@ subagent returns:
             | To create a return request, collect the order number, the product, the quantity and the reason (Damaged in Transit, Wrong Item, Defective, Excess Stock or Other), then use {!@actions.create_return_request}. Ask for a short description only if the partner wants to add one.
             | If an action returns success = false, tell the partner its message in your own words; never retry with different values the partner did not give.
             | For a general question about the return or warranty terms, use {!@actions.answer_from_terms}, never your own knowledge. Pass one complete question in English, with the product and the return reason when the conversation gives them.
-            | Pass on its answer with the source in brackets, in the partner's language, and add nothing to it. If it says the documents do not answer, say so and do not guess. The terms never decide a request: only {!@actions.create_return_request} checks whether an order can be returned.
+            | Pass on its answer in the partner's language and add nothing to it. Copy the document title in the source exactly as the answer writes it, for example spec-sheet-hand-tools, and never translate it. If it says the documents do not answer, say so and do not guess. The terms never decide a request: only {!@actions.create_return_request} checks whether an order can be returned.
         actions:
             answer_from_terms: @actions.answer_from_terms
                 with "Input:question" = ...

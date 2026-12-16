@@ -97,7 +97,8 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
   - [x] Flex prompt template `Answer_From_Documents` on the custom retriever, deployed and tested by itself
   - [x] The template as an agent action in the repository's script, in Returns and Stock; script validated, not published
   - [x] Live preview of the script: eight questions, documents answered with the right source, agent user's access enough
-  - [ ] Decide on Ukrainian answers (locale `uk`, Beta), then publish and activate the new version
+  - [x] Ukrainian answers: locale `uk` (Beta) in the script, previewed
+  - [ ] Publish and activate the new version
   - [ ] Compare the variants
   - [ ] Owner, separately: build a Data Library in the UI (Setup → Agentforce Data Library) and compare
 - [ ] Calculated insights
