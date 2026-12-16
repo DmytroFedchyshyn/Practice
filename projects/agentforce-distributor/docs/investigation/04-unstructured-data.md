@@ -203,8 +203,30 @@ The script in the repository is ahead of the active version 6. It adds one actio
 - The terms inform, they do not decide: `create_return_request` still checks whether an order can be returned.
 - Checked: `sf agent validate authoring-bundle` passes; the action in the org has the input `Input:question` and the
   output `promptResponse`, which validate does not compare; version 6 in the org equals the script before the change.
-- Not checked: the answers through the agent, and the agent user's access. That user can run prompt templates and has
-  `AccessGeniePlatform` and the `default` data space (D-53, D-56), but not the Data Cloud User set the help asks for.
+
+Live preview of the local script with live actions, 2026-12-16:
+
+| Question | Action | Answer |
+|---|---|---|
+| Restocking fee for unopened surplus | `answer_from_terms` | 15 % plus return shipping; terms, page 1 |
+| Warranty on DST-1001 and its battery | `answer_from_terms` | 24 and 12 months; power tools sheet, page 1 |
+| Max drilling in concrete, DST-1003 | `answer_from_spec_sheets` | 20 mm; power tools sheet, page 1 |
+| Shipping to Norway | none, `off_topic` | redirects to what it can help with |
+| DST-1003 voltage and battery, in Ukrainian | `answer_from_spec_sheets` | right facts and source, **in English** |
+| Units of DST-1003 to order | `check_product_stock` | 17 (2 + 15), as before |
+| The same, in Ukrainian | `check_product_stock` | right, **in English** |
+| Warranty on DST-2001, in Ukrainian | `answer_from_terms` | 5 years; hand tools sheet, page 1, **in English** |
+
+- The model passed complete English questions to the template, from Ukrainian messages too.
+- **The agent user's access is enough without Data Cloud User**, although the help asks for it. A preview of the local
+  file runs its actions as the agent user: the same command on 2026-12-13 wrote Apex logs of that user. No log was
+  taken in this run, so the user is inferred from that. Whether `AccessGeniePlatform` is what makes it work was not
+  tested by removing it.
+- **The agent answers only in the languages of the `language` block.** The trace shows the platform adding "Reply ONLY
+  in en_US, en_GB. Other languages are prohibited.", which beats "in the language of the partner's message" in our
+  system instructions. It is not new: the stock action does the same. The help for employee agents lists Ukrainian
+  (`uk`) as Beta. `sf agent validate` accepts `additional_locales: "en_GB,uk"` and refuses a made-up locale; not run
+  in a preview yet.
 
 ## Sources
 

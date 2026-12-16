@@ -237,8 +237,9 @@ preview of the local file (`sf agent preview start --authoring-bundle ... --use-
 | "How many units of DST-1003 can I order right now?" | `check_product_stock`: 17 (2 + 15) | same |
 | "Is anything incoming for ladders?" | — | "No active product matches ladder", asks for a code |
 
-The answers match the CSV. Both previews ran as the admin, so they prove the agent wiring, not the agent user's
-data space; that was proved by Flow Debug as the agent user (above).
+The answers match the CSV. The agent user's data space was proved by Flow Debug as the agent user (above).
+*Corrected 2026-12-16:* this said both previews ran as the admin. A trace flag later the same day showed that the CLI's
+live preview of the local file runs its actions as the agent user (below).
 
 Where the two differ:
 
