@@ -1,0 +1,25 @@
+order_id,customer_id,order_date,amount,currency,status,product
+O-5001,S-1001,2026-03-05T11:00:00Z,649.00,EUR,delivered,Barista Pro 2
+O-5002,S-1001,2026-06-12T09:30:00Z,48.00,EUR,delivered,Coffee beans 1kg x2
+O-5003,S-1001,2026-11-18T18:20:00Z,289.00,EUR,returned,Grinder Pro
+O-5004,S-1002,2026-04-15T10:10:00Z,129.00,EUR,delivered,Grinder Mini
+O-5005,S-1002,2026-09-30T13:00:00Z,24.00,EUR,delivered,Coffee beans 1kg
+O-5006,S-1003,2026-01-22T17:00:00Z,649.00,EUR,delivered,Barista Pro 2
+O-5007,S-1003,2026-02-14T12:45:00Z,59.00,EUR,delivered,Milk Frother
+O-5008,S-1003,2026-07-08T08:15:00Z,289.00,EUR,delivered,Grinder Pro
+O-5009,S-1003,2026-12-01T18:00:00Z,15.00,EUR,delivered,Descaler kit
+O-5010,S-1004,2026-05-09T14:30:00Z,59.00,EUR,returned,Milk Frother
+O-5011,S-1004,2026-09-12T10:00:00Z,129.00,EUR,delivered,Grinder Mini
+O-5012,S-1005,2026-06-20T15:00:00Z,24.00,EUR,delivered,Coffee beans 1kg
+O-5013,S-1005,2026-10-31T11:20:00Z,649.00,EUR,returned,Barista Pro 2
+O-5014,S-1006,2026-03-01T09:00:00Z,129.00,EUR,delivered,Grinder Mini
+O-5015,S-1006,2026-08-28T16:40:00Z,72.00,EUR,delivered,Coffee beans 1kg x3
+O-5016,S-1007,2026-07-03T10:30:00Z,649.00,EUR,delivered,Barista Pro 2
+O-5017,S-1007,2026-07-03T10:31:00Z,289.00,EUR,delivered,Grinder Pro
+O-5018,S-1007,2026-11-27T19:00:00Z,15.00,EUR,delivered,Descaler kit
+O-5019,S-1008,2026-08-14T12:00:00Z,24.00,EUR,delivered,Coffee beans 1kg
+O-5020,S-1008,2026-10-20T13:15:00Z,129.00,EUR,returned,Grinder Mini
+O-5021,S-1009,2026-09-05T09:45:00Z,59.00,EUR,delivered,Milk Frother
+O-5022,S-1009,2026-12-02T17:30:00Z,1149.00,EUR,processing,Barista Pro 2 + Grinder Pro + Milk Frother bundle
+O-5023,S-1010,2026-10-16T11:00:00Z,24.00,EUR,delivered,Coffee beans 1kg
+O-5024,S-1010,2026-12-09T20:10:00Z,48.00,EUR,delivered,Coffee beans 1kg x2

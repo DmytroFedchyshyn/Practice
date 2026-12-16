@@ -1,0 +1,11 @@
+customer_id,first_name,last_name,email,phone,created_at,last_modified
+S-1001,Olena,Kovalenko,olena.k@shopmail.example,050 111 22 33,2026-03-02T10:15:00Z,2026-11-20T08:00:00Z
+S-1002,Andriy,Melnyk,ANDRII.MELNYK@EXAMPLE.COM,+380679990011,2026-04-11T12:00:00Z,2026-10-05T09:30:00Z
+S-1003,Iryna,Shevchenko-Bondar,iryna.shevchenko@example.com,+380931112244,2026-01-20T16:40:00Z,2026-12-01T18:10:00Z
+S-1004,Taras,Bondarenko,taras.b@example.com,+38 050 222 33 44,2026-05-07T09:00:00Z,2026-09-14T11:00:00Z
+S-1005,Maria,Petrenko,maria.petrenko@example.com,+380441234000,2026-06-18T14:20:00Z,2026-11-02T13:45:00Z
+S-1006,Sofia,Tkachenko,sofiia.t@example.com,+380635556677,2026-02-27T19:05:00Z,2026-08-30T10:00:00Z
+S-1007,Nadiia,Hrytsenko,nadiia.h@example.com,+380503334455,2026-07-01T08:30:00Z,2026-11-28T07:15:00Z
+S-1008,Viktor,Kravets,v.kravets@example.com,+380672223311,2026-08-12T17:00:00Z,2026-10-22T16:00:00Z
+S-1009,Halyna,Oliinyk,halyna.o@example.com,+380934445566,2026-09-03T11:11:00Z,2026-12-03T12:00:00Z
+S-1010,Roman,Boiko,roman.boiko@example.com,+380665557788,2026-10-15T15:45:00Z,2026-12-10T09:20:00Z
