@@ -29,6 +29,7 @@
 | Data transform | Reshaping data between DLOs (batch or streaming) | 1.5 |
 | Calculated insight (CI) | A scheduled SQL metric (LTV, order count) | 1.5 |
 | Streaming insight | A near real-time metric over a time window | 1.5 |
+| LTV (Lifetime Value) | Total a customer has spent over the whole relationship; a classic calculated insight | 1.5 |
 | Measure / Dimension | The number you compute / the slice you compute it by | 1.5 |
 | Enrichment | Data 360 data on a CRM record: copy fields or related lists | 1.5 |
 | Segment | An audience defined by rules | 1.6 |
