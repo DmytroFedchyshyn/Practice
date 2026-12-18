@@ -45,6 +45,15 @@ warehouse each.
 - Products with an empty warehouse, by what is left: DST-2002 (0, 40 incoming), DST-2003 (20), DST-3002 (35),
   DST-1002 (120).
 
+## The agent reads the insight (2026-12-18, not deployed yet)
+
+- `ErpStockInsightSelector` reads the insight with `sfsqlquery`, like `ErpStockSelector` reads the DMO; `LowStockService`
+  applies the rule of D-65 and takes the product names from `Product2`; `ListLowStockAction` gives the agent one line
+  per product. Unit tests mock the insight's rows with `sfsqlquery.SqlTester` (`ErpStockInsightMocks`).
+- `sf project deploy validate` with all local tests: 89 passed; coverage 100 % for the selector and the action, 91 % for
+  the service (its `catch` is not reachable from a unit test, as with the DMO).
+- Not known yet: whether the agent user's data space reaches an insight as it reaches a DMO.
+
 ## Sources
 
 - Salesforce Help: SQL Rules for Calculated Insights; Data Types for Insights SQL; Create a Calculated Insight with
