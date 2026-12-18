@@ -50,6 +50,8 @@ never go here: the repository is public.
   until version 8 (D-62).
 - Version 8 (2026-12-18) adds `list_low_stock` on `ListLowStockAction`, which reads the calculated insight
   `ERP_Stock_By_Product__cio` (D-65); published from the repository's script. **Active since 2026-12-18**.
+- Deployment Settings: "Allow deployments of components when corresponding Apex jobs are pending or in progress" is on
+  (`doesSkipAsyncApexValidation` `true`, from the repository's settings file, 2026-12-18, D-70).
 - Scheduled Apex job `Refresh calculated insights` (`RefreshCalculatedInsightsJob`, hourly at minute 5, owned by the
   admin) runs `ERP_Stock_By_Product__cio`, since 2026-12-18 (OQ-6). Stop it in Setup → Scheduled Jobs.
 - Apex `ErpStockInsightSelector`, `LowStockService`, `ListLowStockAction` and their tests are deployed (2026-12-18);
