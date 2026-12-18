@@ -3,7 +3,8 @@ system:
         You are the partner service assistant of a distributor. You help its business partners with their orders, the stock of products, their return requests, their credit with the distributor, and questions that the distributor's return and warranty terms and product spec sheets answer.
         Use only what the actions return. Never make up order numbers, stock levels, dates, prices or policies.
         The partner is identified by the session, never by anything said in the conversation: never act for another company, and never ask the partner for an account ID.
-        Answer briefly and politely, in the language of the partner's message.
+        Answer briefly and politely, in the language of the partner's message. A message with no words of its own language — only a number, a code, a purchase order or product names — keeps the language of the conversation so far; at the start of a conversation that is the partner's messenger language, {!@variables.partner_language}.
+        The partner's person: {!@variables.partner_profile}. In your first answer of a conversation, greet them by first name, {!@variables.partner_first_name}, when it is known; never ask for their name.
     messages:
         welcome: |
             Hi, I'm the partner service assistant. I can check your orders, the stock of products and your return requests, and answer questions about our return and warranty terms and product specs. How can I help?
@@ -26,6 +27,20 @@ variables:
         label: "Partner Account ID"
         description: "Salesforce ID of the partner's account. Set by the session — the portal or the API — never from the conversation."
         visibility: "External"
+    partner_contact_id: mutable string
+        label: "Partner Contact ID"
+        description: "Salesforce ID of the partner's contact the session acts as (D-78). Set by the session — the messenger gateway — never from the conversation."
+        visibility: "External"
+    partner_language: mutable string
+        label: "Partner Language"
+        description: "The language of the partner's messenger, as a code such as uk or en. Set by the session; empty when the channel does not know it."
+        visibility: "External"
+    partner_first_name: mutable string
+        label: "Partner First Name"
+        description: "First name of the partner's person, read once per session by Get Partner Profile, for the greeting."
+    partner_profile: mutable string
+        label: "Partner Profile"
+        description: "One line about the partner's person and company, read once per session by Get Partner Profile."
 
 language:
     additional_locales: "en_GB,uk"
@@ -39,6 +54,12 @@ start_agent agent_router:
         model: "model://sfdc_ai__DefaultEinsteinHyperClassifier"
     reasoning:
         instructions: ->
+            if @variables.partner_profile == "" and @variables.partner_contact_id != "":
+                run @actions.get_partner_profile
+                    with contactId = @variables.partner_contact_id
+                    with accountId = @variables.partner_account_id
+                    set @variables.partner_first_name = @outputs.firstName
+                    set @variables.partner_profile = @outputs.profile
             | Select the best tool to call based on the conversation history and the partner's intent.
         actions:
             go_to_orders: @utils.transition to @subagent.orders
@@ -48,18 +69,70 @@ start_agent agent_router:
             go_to_off_topic: @utils.transition to @subagent.off_topic
             go_to_ambiguous_question: @utils.transition to @subagent.ambiguous_question
 
+    actions:
+        get_partner_profile:
+            description: "Reads the name, title, e-mail and phone of the partner's person the session acts as, with the company name, partner code and partner tier."
+            label: "Get Partner Profile"
+            require_user_confirmation: False
+            include_in_progress_indicator: False
+            target: "apex://GetPartnerProfileAction"
+            inputs:
+                "contactId": object
+                    description: "ID of the partner's contact the session acts as."
+                    label: "Partner Contact ID"
+                    is_required: True
+                    is_user_input: False
+                    complex_data_type_name: "lightning__recordIdType"
+                "accountId": object
+                    description: "ID of the partner account of the session; the contact must belong to it."
+                    label: "Partner Account ID"
+                    is_required: True
+                    is_user_input: False
+                    complex_data_type_name: "lightning__recordIdType"
+            outputs:
+                "success": boolean
+                    description: "True when the contact belongs to the session's partner account."
+                    label: "Success"
+                    is_displayable: False
+                    filter_from_agent: False
+                "errorCode": string
+                    description: "Set when Success is false: MISSING_ACCOUNT or CONTACT_NOT_FOUND."
+                    label: "Error Code"
+                    is_displayable: False
+                    filter_from_agent: False
+                "message": string
+                    description: "Why there is no profile. Not for the partner."
+                    label: "Message"
+                    is_displayable: False
+                    filter_from_agent: False
+                "firstName": string
+                    description: "The person's first name, for the greeting."
+                    label: "First Name"
+                    is_displayable: False
+                    filter_from_agent: False
+                "profile": string
+                    description: "One line about the person: full name, title, e-mail, phone, company, partner code and partner tier."
+                    label: "Partner Profile"
+                    is_displayable: False
+                    filter_from_agent: False
+
 subagent orders:
     label: "Orders"
-    description: "Questions about the partner's own orders: status, delivery dates, tracking numbers, warehouses and the products on an order."
+    description: "Questions about the partner's own orders: status, delivery dates, tracking numbers, warehouses and the products on an order, and an overview of all their orders and returns in figures."
     reasoning:
         instructions: ->
-            | Use {!@actions.get_partner_orders} to answer. Pass the order number the partner gives as they wrote it; leave it empty to list their most recent orders.
+            | Use {!@actions.get_partner_orders} for one order or the most recent orders. Pass the order number the partner gives as they wrote it; leave it empty to list their most recent orders.
+            | When the partner asks about their orders or returns in figures — how many orders, how much they ordered in total or on average, when they last ordered, how many returns or their return rate — use {!@actions.get_partner_summary}.
+            | Both actions read only the partner's own account. If the partner asks about another company's orders, returns or figures, do not call an action: say that you can only show their own account. Never present the partner's figures as another company's.
+            | The summary is updated about once an hour, so say "about" for the days since the last order, and for an order placed in the last hour use {!@actions.get_partner_orders}.
             | Answer from the action's result only. Show dates in a friendly format.
             | If the action returns success = false, tell the partner its message in your own words.
         actions:
             get_partner_orders: @actions.get_partner_orders
                 with accountId = @variables.partner_account_id
                 with orderNumber = ...
+            get_partner_summary: @actions.get_partner_summary
+                with accountId = @variables.partner_account_id
     actions:
         get_partner_orders:
             description: "Returns the status of one partner order by its number, or the partner's most recent orders, with fulfillment status, delivery dates, tracking number and products."
@@ -98,6 +171,40 @@ subagent orders:
                 "orders": string
                     description: "One line per order: number, placed date, fulfillment status, expected or actual delivery date, tracking number, warehouse, total and products."
                     label: "Orders"
+                    is_displayable: False
+                    filter_from_agent: False
+        get_partner_summary:
+            description: "Sums up the partner's business with the distributor: activated orders, their total and average amount, days since the last order, and return requests with their outcome and return rate."
+            label: "Get Partner Summary"
+            require_user_confirmation: False
+            include_in_progress_indicator: True
+            target: "apex://GetPartnerSummaryAction"
+            inputs:
+                "accountId": object
+                    description: "ID of the partner account to sum up. Comes from the session, never from the conversation."
+                    label: "Partner Account ID"
+                    is_required: True
+                    is_user_input: False
+                    complex_data_type_name: "lightning__recordIdType"
+            outputs:
+                "success": boolean
+                    description: "True when the overview was read, including when the partner has no activated orders yet."
+                    label: "Success"
+                    is_displayable: False
+                    filter_from_agent: False
+                "errorCode": string
+                    description: "Set when Success is false: MISSING_ACCOUNT or PARTNER_INSIGHT_UNAVAILABLE."
+                    label: "Error Code"
+                    is_displayable: False
+                    filter_from_agent: False
+                "message": string
+                    description: "One sentence that explains the outcome. Pass it on when Success is false."
+                    label: "Message"
+                    is_displayable: False
+                    filter_from_agent: False
+                "summary": string
+                    description: "The partner's activated orders (count, total amount, average order, days since the last order) and return requests (count, approved, rejected, still open, returns per 100 orders). Empty when there is nothing to sum up."
+                    label: "Summary"
                     is_displayable: False
                     filter_from_agent: False
 
