@@ -47,7 +47,7 @@ public with sharing class CreditPositionService {
 
     private static CreditResult toResult(ErpClient.CreditPosition position) {
         if (!position.success) {
-            return failure(position.errorCode, messageFor(position.errorCode));
+            return failure(position.errorCode, ErpMessages.forFailure(position.errorCode));
         }
         CreditResult result = new CreditResult();
         result.success = true;
@@ -57,20 +57,11 @@ public with sharing class CreditPositionService {
         result.availableCredit = position.availableCredit;
         result.blocked = position.blocked;
         result.message = position.blocked
-            ? 'Your account is blocked for new orders in the ERP; please contact your account manager.'
-            : 'You can order up to ' + money(position.availableCredit, position.currencyCode) + ' more on credit.';
+            ? ErpMessages.blocked()
+            : 'You can order up to ' +
+              ErpMessages.money(position.availableCredit, position.currencyCode) +
+              ' more on credit.';
         return result;
-    }
-
-    @TestVisible
-    private static String messageFor(String errorCode) {
-        if (errorCode == ErpClient.PARTNER_NOT_IN_ERP) {
-            return 'Your account is not set up in the ERP yet; please contact your account manager.';
-        }
-        if (errorCode == ErpClient.ERP_BUSY) {
-            return 'The ERP is busy right now; please try again in a minute.';
-        }
-        return 'I cannot reach the ERP right now; please try again later.';
     }
 
     private static CreditResult failure(String errorCode, String message) {
@@ -78,11 +69,6 @@ public with sharing class CreditPositionService {
         result.errorCode = errorCode;
         result.message = message;
         return result;
-    }
-
-    @TestVisible
-    private static String money(Decimal amount, String currencyCode) {
-        return amount.setScale(2).toPlainString() + ' ' + currencyCode;
     }
 
     private static List<Id> withoutNulls(List<Id> ids) {

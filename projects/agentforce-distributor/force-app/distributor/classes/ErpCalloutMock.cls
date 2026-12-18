@@ -21,6 +21,57 @@ public class ErpCalloutMock implements HttpCalloutMock {
         return answer('/partners/' + partnerCode + '/credit', 200, JSON.serialize(body));
     }
 
+    /**
+     * Answers POST /sales-orders/simulate (orderNumber null) or POST /sales-orders with a priced order.
+     * Lines are code, quantity and unit price; the total is their sum.
+     */
+    public ErpCalloutMock order(
+        String path,
+        Integer status,
+        String orderNumber,
+        List<List<Object>> lines,
+        Decimal availableAfter
+    ) {
+        List<Map<String, Object>> priced = new List<Map<String, Object>>();
+        Decimal total = 0;
+        for (List<Object> line : lines) {
+            Decimal amount = (Decimal) line[2] * (Integer) line[1];
+            total += amount;
+            priced.add(
+                new Map<String, Object>{
+                    'productCode' => line[0],
+                    'quantity' => line[1],
+                    'unitPrice' => line[2],
+                    'lineAmount' => amount
+                }
+            );
+        }
+        Map<String, Object> body = new Map<String, Object>{
+            'currency' => 'EUR',
+            'lines' => priced,
+            'totalAmount' => total
+        };
+        if (orderNumber != null) {
+            body.put('orderNumber', orderNumber);
+            body.put('status', 'Open');
+        }
+        if (availableAfter != null) {
+            body.put('availableAfterOrder', availableAfter);
+        }
+        return answer(path, status, JSON.serialize(body));
+    }
+
+    /** Answers a path with the ERP's error body. */
+    public ErpCalloutMock refusal(String path, Integer status, String code, String message) {
+        return answer(
+            path,
+            status,
+            JSON.serialize(
+                new Map<String, Object>{ 'error' => new Map<String, Object>{ 'code' => code, 'message' => message } }
+            )
+        );
+    }
+
     /** Answers a path with any status and body. */
     public ErpCalloutMock answer(String path, Integer status, String body) {
         HttpResponse response = new HttpResponse();

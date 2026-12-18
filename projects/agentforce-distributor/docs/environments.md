@@ -101,6 +101,8 @@ never go here: the repository is public.
 - ERP data changed by the smoke tests: BOR-001 has 2 test orders (365.40 EUR); KES-002 has 9 (1 328.40 EUR) and only
   21.60 EUR credit left, so any order of it is refused for credit until the data is reset; MAR-003 is unchanged and
   blocked. The account allows 10 concurrent Lambda executions.
+- The agent's preview of 2026-12-18 placed SO-261218-ZUWHB for BOR-001 (PO-2026-118, 445.50 EUR); the ERP holds 12
+  orders in all.
 
 - External Credential and Named Credential `Distributor_ERP` (2026-12-18, deployed from the repository with the
   AWS URLs from `.env`); the principal `ErpIntegration` holds the Cognito client id and secret, entered through the

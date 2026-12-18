@@ -375,3 +375,32 @@ carries the class, changed or not, so `tools/deploy-build.sh` would fail for eve
 the default. Way out: set it to `true` (Setup → Deployment Settings, "Allow deployments of components when
 corresponding Apex jobs are pending or in progress"), here kept in `force-app/distributor/settings/` and un-ignored
 in `.forceignore` (D-70). The risk left: a deployment of a class that a running job is using at that moment.
+
+## `Assert` throws when its message is null, even when the assertion holds (2026-12-18)
+
+`Assert.isTrue(result.success, result.errorCode)` and `Assert.isNull(parsed.errorCode, parsed.message)` failed with
+"System.NullPointerException: Message parameter cannot be null" in tests whose results were right: on success the
+error code and message are null, and the `Assert` class refuses a null message before it checks anything. Way out: a
+message that is never null, such as `'Error code: ' + result.errorCode`. A message that is set only on failure must
+not be passed as is.
+
+## What the live preview of `create_erp_order` showed (2026-12-18)
+
+The two steps worked as designed: `confirmed` false gave `SIMULATED` with the total, the partner's yes gave `CREATED`
+(SO-261218-ZUWHB, 445.50 EUR), and the same purchase order in a new session gave `ALREADY_CREATED` with no second
+order. KES-002 got the ERP's credit refusal with the amounts, in Ukrainian; MAR-003 got the block. Four things needed
+attention:
+
+- **The agent called `get_credit_position` before every order** and opened each answer with the credit figures,
+  unasked: one extra callout per turn. Way out: the subagent's instructions call it only for credit questions, since
+  the order action checks credit itself.
+- **Product names as the partner said them**: "box of wood screws" is no substring of "Wood Screws 4x40 (box of
+  1000)", and the Ukrainian "перфоратор" matches no English name, so both got `PRODUCT_NOT_FOUND`. As for the stock
+  action, the instructions were changed first: one English word of the catalogue name, singular, no packaging words
+  (with "a perforator is a hammer" as an example). After it the model sent "2 x drill; 10 x screw" and "5 x hammer".
+  Matching every word in Apex would not depend on the model; it is left for the owner to decide.
+- **In the same session the agent remembered the purchase order** and refused to reuse it without calling the
+  action, so the ERP's replay could only be seen in a fresh session.
+- **A simulation does not know the purchase order was used**: in the fresh session the partner saw the summary and
+  was asked to confirm an order that already existed, and only the confirmed call answered `ALREADY_CREATED`.
+  Sending the idempotency key with the simulation and letting the ERP say "already placed" would spare that step.

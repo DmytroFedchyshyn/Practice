@@ -94,10 +94,10 @@ private class CreditPositionServiceTest {
     @IsTest
     static void givesOneMessageForEveryOtherFailure() {
         String expected = 'I cannot reach the ERP right now; please try again later.';
-        Assert.areEqual(expected, CreditPositionService.messageFor(ErpClient.ERP_UNAVAILABLE));
+        Assert.areEqual(expected, ErpMessages.forFailure(ErpClient.ERP_UNAVAILABLE));
         Assert.areEqual(
             expected,
-            CreditPositionService.messageFor(ErpClient.ERP_ACCESS_DENIED),
+            ErpMessages.forFailure(ErpClient.ERP_ACCESS_DENIED),
             'A setup problem is not the partner\'s to fix'
         );
     }

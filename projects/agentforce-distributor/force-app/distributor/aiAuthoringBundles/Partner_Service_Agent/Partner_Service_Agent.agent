@@ -441,17 +441,28 @@ subagent returns:
 
 subagent erp_account:
     label: "ERP Account"
-    description: "Questions about the partner's credit with the distributor, read live from the ERP: credit limit, open balance, how much more they can order on credit, and whether they are blocked for new orders."
+    description: "The partner's account in the ERP, live: their credit (limit, open balance, how much more they can order, whether they are blocked) and placing a new order in the ERP."
     reasoning:
         instructions: ->
-            | Use {!@actions.get_credit_position} to answer. It reads the figures live from the ERP for the partner of this session, and only for that partner.
+            | Use {!@actions.get_credit_position} only when the partner asks about their credit, limit, balance or how much they can order. It reads the figures live from the ERP for the partner of this session, and only for that partner. Do not call it before placing an order: the order action checks credit itself.
             | If the partner asks about the credit of any other company, do not call the action and do not give any figures: say that you can only show the credit of their own account.
             | Present the figures as the partner's own ("your credit limit"), never as another company's.
             | Answer from the action's result only, with the amounts and the currency it returns. Never estimate or round the figures.
             | If the action returns success = false, tell the partner its message in your own words; do not retry on your own.
+            | To place a new order use {!@actions.create_erp_order}, always in two steps:
+            | 1. Collect the partner's purchase order number and the products with quantities. Ask for whatever is missing; never make up a purchase order number. Write the lines as "quantity x product" separated by semicolons, where the product is a product code or ONE English word of its catalogue name in the singular, for example "10 x screw", "2 x drill", "5 x hammer" (the catalogue is in English: a perforator is a hammer, a screwdriver set is a socket set). Leave out packaging words such as box or pack.
+            | 2. Call it with confirmed = False. Show the partner the order summary and the total from the result, and ask whether to place the order. Nothing is ordered yet.
+            | 3. Only when the partner clearly says yes to that total, call it again with confirmed = True and exactly the same purchase order number and lines. If they change anything, go back to step 2.
+            | Never call it with confirmed = True in the same turn as the summary, and never without the partner's yes.
+            | Status CREATED means the order is placed: give the order number. ALREADY_CREATED means that purchase order was placed before and nothing new was ordered: say so with its order number.
         actions:
             get_credit_position: @actions.get_credit_position
                 with accountId = @variables.partner_account_id
+            create_erp_order: @actions.create_erp_order
+                with accountId = @variables.partner_account_id
+                with purchaseOrder = ...
+                with lines = ...
+                with confirmed = ...
     actions:
         get_credit_position:
             description: "Reads the partner's credit limit, open balance and available credit live from the ERP, and whether the ERP blocks new orders."
@@ -485,6 +496,66 @@ subagent erp_account:
                 "creditPosition": string
                     description: "The figures from the ERP in one line: credit limit, open balance, available credit, all in the ERP currency (for example EUR), and whether new orders are blocked. Empty when Success is false."
                     label: "Credit Position"
+                    is_displayable: False
+                    filter_from_agent: False
+
+        create_erp_order:
+            description: "Prices a partner order in the ERP and, after the partner confirms, creates it there. Call with confirmed = False first; with confirmed = True only after the partner agreed to the total."
+            label: "Create ERP Order"
+            require_user_confirmation: False
+            include_in_progress_indicator: True
+            target: "apex://CreateErpOrderAction"
+            inputs:
+                "accountId": object
+                    description: "Salesforce ID of the partner account that orders. Comes from the session, not from the partner."
+                    label: "Partner Account ID"
+                    is_required: True
+                    is_user_input: False
+                    complex_data_type_name: "lightning__recordIdType"
+                "purchaseOrder": string
+                    description: "The partner's own purchase order number, for example PO-2026-118. Ask the partner for it; never make one up. The same number always means the same order."
+                    label: "Purchase Order Number"
+                    is_required: True
+                    is_user_input: True
+                "lines": string
+                    description: "The products and quantities, as \"quantity x product\" separated by semicolons, for example \"2 x DST-1001; 10 x screws\". The product is a product code or one word of its name, in the singular."
+                    label: "Order Lines"
+                    is_required: True
+                    is_user_input: True
+                "confirmed": boolean
+                    description: "False to price the order and check credit without ordering; true only after the partner has explicitly agreed to the total shown, with the same purchase order number and lines."
+                    label: "Confirmed"
+                    is_required: True
+                    is_user_input: True
+            outputs:
+                "success": boolean
+                    description: "True when the ERP priced the order (Status SIMULATED) or holds it (CREATED or ALREADY_CREATED)."
+                    label: "Success"
+                    is_displayable: False
+                    filter_from_agent: False
+                "errorCode": string
+                    description: "Set when Success is false, for example PURCHASE_ORDER_REQUIRED, INVALID_LINES, PRODUCT_NOT_FOUND, AMBIGUOUS_PRODUCT, CREDIT_LIMIT_EXCEEDED, PARTNER_BLOCKED, PURCHASE_ORDER_ALREADY_USED, ERP_BUSY or ERP_UNAVAILABLE."
+                    label: "Error Code"
+                    is_displayable: False
+                    filter_from_agent: False
+                "message": string
+                    description: "One or two sentences for the partner: the total and the question to confirm, the order number placed, or why it was refused. Pass it on in your own words."
+                    label: "Message"
+                    is_displayable: False
+                    filter_from_agent: False
+                "status": string
+                    description: "SIMULATED: priced only, nothing ordered, ask the partner to confirm. CREATED: ordered now. ALREADY_CREATED: this purchase order was ordered before; nothing new was ordered."
+                    label: "Status"
+                    is_displayable: False
+                    filter_from_agent: False
+                "orderNumber": string
+                    description: "The ERP sales order number, for example SO-261218-7K3QF. Empty until the order is created."
+                    label: "Order Number"
+                    is_displayable: False
+                    filter_from_agent: False
+                "orderSummary": string
+                    description: "One line per product with quantity, unit price and amount, then the total and the credit left, all in the ERP currency."
+                    label: "Order Summary"
                     is_displayable: False
                     filter_from_agent: False
 

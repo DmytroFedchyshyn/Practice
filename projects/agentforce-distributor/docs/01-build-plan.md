@@ -119,9 +119,10 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
 - [x] Mock ERP on AWS: CDK stack `DistributorErpMock` in `erp-mock/` (Cognito with resource server and app client, HTTP API with JWT authorizer, Lambda, DynamoDB), seeded credit data, created 2026-12-18 and checked with `curl`: scopes, replay, key reuse, credit limit and its race, blocked partner, throttling
 - [x] Salesforce: External Credential and Named Credential in the repository with URLs from `.env` (D-67); principal access on `Distributor_Agent_Access`; deployed 2026-12-18; client id and secret on the principal through the Connect API (status Configured)
 - [x] Apex: `get_credit_position` (`GetCreditPositionAction` → `CreditPositionService` → `AccountSelector`, `ErpClient`), `HttpCalloutMock` tests (11), deployed 2026-12-18 with the action and `Account.Partner_Code__c` on `Distributor_Agent_Access`
-- [ ] Apex: `create_erp_order` with an idempotency key and the partner's confirmation in the agent
+- [x] Apex: `create_erp_order` in two steps, simulate then create (D-69): ERP route `POST /sales-orders/simulate` deployed, `ErpOrderRules`, `ErpOrderService`, `CreateErpOrderAction`, 30 ERP tests, deployed 2026-12-18
 - [x] Agent Script: subagent `erp_account` with `get_credit_position`, live preview as BOR-001, KES-002 and MAR-003 (English and Ukrainian), answers match the ERP; first call 3.1 s, then under 1.6 s
-- [ ] Agent Script: `create_erp_order`, then publish a new version
+- [x] Agent Script: `create_erp_order` in `erp_account` with the two-step instructions; live preview: simulate, confirm, create, replay, credit refusal, block (instructions tightened twice)
+- [ ] Publish and activate a new agent version
 - [ ] What went wrong: pitfalls, knowledge base
 
 ## Phase 4: Portal
