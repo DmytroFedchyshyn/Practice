@@ -104,6 +104,7 @@ private class ReturnRequestServiceTest {
         Order processing = DistributorTestData.orderWithStatus('BOR-001', 'Processing');
         Order otherPartners = DistributorTestData.recentDeliveredOrder('KES-002');
         String product = lineWithoutReturns(recent).Product2.ProductCode;
+        Integer seeded = [SELECT COUNT() FROM Return_Request__c];
 
         ReturnRequestService.ReturnInput badReason = input('BOR-001', recent.OrderNumber, product, 1);
         badReason.reason = 'Changed my mind';
@@ -146,7 +147,7 @@ private class ReturnRequestServiceTest {
             Assert.areEqual(expected[i], results[i].errorCode, 'Case ' + i + ': ' + results[i].message);
             Assert.isTrue(String.isNotBlank(results[i].message), 'Every error explains itself');
         }
-        Assert.areEqual(3, [SELECT COUNT() FROM Return_Request__c], 'Nothing was saved beyond the seed data');
+        Assert.areEqual(seeded, [SELECT COUNT() FROM Return_Request__c], 'Nothing was saved beyond the seed data');
     }
 
     @IsTest
