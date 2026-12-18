@@ -484,3 +484,12 @@ loaded: the trace's `SessionInitialStateStep` listed only the session's variable
 turn. `sf agent validate authoring-bundle` accepted both versions: only a preview with live actions showed it, and
 the preview's traces sit in `.sfdx/agents/<agent>/sessions/<id>/traces/`.
 
+## "Leave out packaging words" turned a box into one unit (2026-12-19)
+
+The order instructions told the agent to write lines as "quantity x product" and to leave out packaging words such as
+box or pack, meant for "10 x screw" instead of "10 x screws box". Asked in plain Ukrainian for "коробку саморізів" (a
+box of screws), the agent followed it literally: it dropped "box" and priced 1 screw, and it dropped "на наступний
+тиждень" (next week) without a word. Structured test messages ("PO-7: 2 x drill") never showed it, since only a
+person's way of writing has packages and vague dates in it. The instructions now ask for units whenever a quantity is
+a package, and a delivery wish is either a calendar day passed to the ERP or a question back (D-81).
+
