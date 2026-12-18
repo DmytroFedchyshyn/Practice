@@ -39,6 +39,33 @@ describe('parseOrderRequest', () => {
         assert.deepEqual(request.lines, [{ productCode: 'DST-1001', quantity: 1 }]);
     });
 
+    it('keeps the channel and the person who placed the order (D-80)', () => {
+        const request = parseOrderRequest({
+            partnerCode: 'BOR-001',
+            lines: [{ productCode: 'DST-1001', quantity: 1 }],
+            channel: 'Telegram',
+            placedBy: { contactId: '003bm00002CGSoPAAX', name: ' Olena Hrytsenko ' }
+        });
+        assert.equal(request.channel, 'Telegram');
+        assert.deepEqual(request.placedBy, { contactId: '003bm00002CGSoPAAX', name: 'Olena Hrytsenko' });
+    });
+
+    it('refuses a bad channel or person', () => {
+        const order = { partnerCode: 'BOR-001', lines: [{ productCode: 'DST-1001', quantity: 1 }] };
+        assert.equal('INVALID_REQUEST', errorCode(() => parseOrderRequest({ ...order, channel: '<script>' })));
+        assert.equal('INVALID_REQUEST', errorCode(() => parseOrderRequest({ ...order, placedBy: { contactId: 'x', name: 'A' } })));
+        assert.equal(
+            'INVALID_REQUEST',
+            errorCode(() => parseOrderRequest({ ...order, placedBy: { contactId: '003bm00002CGSoPAAX', name: '' } }))
+        );
+    });
+
+    it('hashes an order without channel and person as before', () => {
+        const order = { partnerCode: 'BOR-001', customerReference: 'PO-1', lines: [{ productCode: 'DST-1001', quantity: 1 }] };
+        assert.equal(requestHash(parseOrderRequest(order)), requestHash(order as never));
+        assert.notEqual(requestHash(parseOrderRequest({ ...order, channel: 'Telegram' })), requestHash(order as never));
+    });
+
     it('refuses bad input with a code', () => {
         assert.equal('INVALID_REQUEST', errorCode(() => parseOrderRequest(null)));
         assert.equal('INVALID_REQUEST', errorCode(() => parseOrderRequest({ partnerCode: 'bor-1', lines: [] })));

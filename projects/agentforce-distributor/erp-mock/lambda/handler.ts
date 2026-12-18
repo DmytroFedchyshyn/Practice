@@ -111,6 +111,8 @@ async function createOrder(event: APIGatewayProxyEventV2WithJWTAuthorizer) {
         orderNumber: newOrderNumber(new Date()),
         partnerCode: request.partnerCode,
         customerReference: request.customerReference,
+        ...(request.channel ? { channel: request.channel } : {}),
+        ...(request.placedBy ? { placedBy: request.placedBy } : {}),
         status: 'Open',
         currency: CURRENCY,
         lines,

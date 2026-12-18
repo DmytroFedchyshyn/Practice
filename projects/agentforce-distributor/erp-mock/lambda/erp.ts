@@ -34,10 +34,19 @@ export interface OrderLineRequest {
     quantity: number;
 }
 
+/** The partner's person who placed an order, as the CRM knows them (D-80). */
+export interface PlacedBy {
+    contactId: string;
+    name: string;
+}
+
 export interface OrderRequest {
     partnerCode: string;
     customerReference: string | null;
     lines: OrderLineRequest[];
+    /** Where the order came from, for example Telegram; absent, not null, when not sent, so old hashes still match. */
+    channel?: string;
+    placedBy?: PlacedBy;
 }
 
 export interface PricedLine extends OrderLineRequest {
@@ -82,7 +91,7 @@ export function parseOrderRequest(body: unknown): OrderRequest {
     if (typeof body !== 'object' || body === null) {
         throw invalid('The body must be a JSON object.');
     }
-    const { partnerCode, customerReference, lines } = body as Record<string, unknown>;
+    const { partnerCode, customerReference, lines, channel, placedBy } = body as Record<string, unknown>;
     if (!isPartnerCode(partnerCode)) {
         throw invalid('partnerCode must look like BOR-001.');
     }
@@ -107,7 +116,24 @@ export function parseOrderRequest(body: unknown): OrderRequest {
         }
         return { productCode, quantity: quantity as number };
     });
-    return { partnerCode, customerReference: (customerReference as string | undefined) ?? null, lines: parsed };
+    const request: OrderRequest = { partnerCode, customerReference: (customerReference as string | undefined) ?? null, lines: parsed };
+    if (channel != null) {
+        if (typeof channel !== 'string' || !/^[A-Za-z][A-Za-z ]{0,39}$/.test(channel)) {
+            throw invalid('channel must be a name of at most 40 letters, for example Telegram.');
+        }
+        request.channel = channel;
+    }
+    if (placedBy != null) {
+        const { contactId, name } = placedBy as Record<string, unknown>;
+        if (typeof contactId !== 'string' || !/^[A-Za-z0-9]{15}([A-Za-z0-9]{3})?$/.test(contactId)) {
+            throw invalid('placedBy.contactId must be a CRM record id.');
+        }
+        if (typeof name !== 'string' || name.trim() === '' || name.length > 80) {
+            throw invalid('placedBy.name must be text of 1 to 80 characters.');
+        }
+        request.placedBy = { contactId, name: name.trim() };
+    }
+    return request;
 }
 
 /** Prices the lines; amounts are rounded to cents. */
