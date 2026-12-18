@@ -1,7 +1,7 @@
 @IsTest
 private class MessengerLinkServiceTest {
-    private static final String TELEGRAM = MessengerLinkService.TELEGRAM;
-    private static final String BRIDGE_USER_LAST_NAME = 'Telegram Bridge Test';
+    private static final String TELEGRAM = 'Telegram';
+    private static final String BRIDGE_USER_LAST_NAME = 'Messenger Gateway Test';
 
     @TestSetup
     static void setUp() {
@@ -11,9 +11,9 @@ private class MessengerLinkServiceTest {
             Profile minimum = [SELECT Id FROM Profile WHERE Name = 'Minimum Access - Salesforce' LIMIT 1];
             User bridge = new User(
                 LastName = BRIDGE_USER_LAST_NAME,
-                Alias = 'tgbridge',
-                Email = 'telegram.bridge@example.com',
-                Username = 'telegram.bridge.' + System.currentTimeMillis() + '@example.com',
+                Alias = 'msggate',
+                Email = 'messenger.gateway@example.com',
+                Username = 'messenger.gateway.' + System.currentTimeMillis() + '@example.com',
                 ProfileId = minimum.Id,
                 TimeZoneSidKey = 'Europe/Kyiv',
                 LocaleSidKey = 'en_US',
@@ -33,7 +33,7 @@ private class MessengerLinkServiceTest {
     private static String issueAs(User manager, Id accountId) {
         MessengerLinkService.IssuedCode issued;
         System.runAs(manager) {
-            issued = MessengerLinkService.issueCodes(new List<Id>{ accountId }, TELEGRAM)[0];
+            issued = MessengerLinkService.issueCodes(new List<Id>{ accountId })[0];
         }
         Assert.isTrue(issued.success, 'Message: ' + issued.message);
         return issued.code;
@@ -145,11 +145,29 @@ private class MessengerLinkServiceTest {
 
         List<MessengerLinkService.IssuedCode> issued;
         System.runAs(DistributorTestData.dataAdmin()) {
-            issued = MessengerLinkService.issueCodes(new List<Id>{ missing, null }, TELEGRAM);
+            issued = MessengerLinkService.issueCodes(new List<Id>{ missing, null });
         }
 
         Assert.areEqual('ACCOUNT_NOT_FOUND', issued[0].errorCode);
         Assert.areEqual('ACCOUNT_NOT_FOUND', issued[1].errorCode);
         Assert.areEqual(0, [SELECT COUNT() FROM Messenger_Link__c]);
+    }
+
+    @IsTest
+    static void knowsTheChannelsOfThePicklistAndRecordsTheOneACodeCameFrom() {
+        Assert.isTrue(MessengerLinkService.isKnownChannel('Telegram'));
+        Assert.isFalse(MessengerLinkService.isKnownChannel('Fax'));
+        Assert.isFalse(MessengerLinkService.isKnownChannel(null));
+
+        String code = issueAs(DistributorTestData.dataAdmin(), DistributorTestData.partnerId('BOR-001'));
+        Assert.isNull([SELECT Channel__c FROM Messenger_Link__c].Channel__c, 'A code is not tied to a messenger');
+        System.runAs(bridgeUser()) {
+            Assert.areEqual(
+                'INVALID_REQUEST',
+                MessengerLinkService.redeem('Fax', MessengerLinkRules.hash('1'), code).errorCode
+            );
+            MessengerLinkService.redeem(TELEGRAM, MessengerLinkRules.hash('1'), code);
+        }
+        Assert.areEqual('Telegram', [SELECT Channel__c FROM Messenger_Link__c].Channel__c);
     }
 }

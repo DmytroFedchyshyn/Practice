@@ -5,6 +5,11 @@
     <hasActivationRequired>false</hasActivationRequired>
     <fieldPermissions>
         <editable>true</editable>
+        <field>Messenger_Link__c.Channel__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
         <field>Messenger_Link__c.Code_Expires_At__c</field>
         <readable>true</readable>
     </fieldPermissions>

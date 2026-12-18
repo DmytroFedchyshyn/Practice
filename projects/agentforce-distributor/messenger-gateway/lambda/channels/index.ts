@@ -1,0 +1,11 @@
+// The messengers the gateway serves, by the path their webhook calls: /telegram, later /whatsapp and so on (D-75).
+import type { ChannelAdapter, ChannelName } from '../core/channel';
+import { telegram } from './telegram';
+
+export const adaptersByPath: Record<string, ChannelAdapter> = {
+    '/telegram': telegram
+};
+
+export const adaptersByName: Record<ChannelName, ChannelAdapter> = {
+    Telegram: telegram
+};

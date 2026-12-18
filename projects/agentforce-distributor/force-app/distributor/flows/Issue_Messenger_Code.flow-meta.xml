@@ -21,10 +21,10 @@
         </inputParameters>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
-    <description>Quick action on Account: issues a one-time code the partner sends to the Telegram bot @dst_partner_practice_bot to tie their chat to this account (D-74). The code is shown once.</description>
+    <description>Quick action on Account: issues a one-time code the partner sends from a messenger (Telegram: @dst_partner_practice_bot) to tie it to this account (D-74, D-75). The code is shown once.</description>
     <environments>Default</environments>
-    <interviewLabel>Issue Telegram Code {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>Issue Telegram Code</label>
+    <interviewLabel>Issue Messenger Code {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Issue Messenger Code</label>
     <processType>Flow</processType>
     <runInMode>DefaultMode</runInMode>
     <screens>
@@ -37,7 +37,7 @@
         <allowPause>false</allowPause>
         <fields>
             <name>Code_Text</name>
-            <fieldText>&lt;p&gt;{!Issue_Code.message}&lt;/p&gt;&lt;p&gt;Bot: @dst_partner_practice_bot&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;{!Issue_Code.message}&lt;/p&gt;&lt;p&gt;Telegram: @dst_partner_practice_bot&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <showFooter>true</showFooter>

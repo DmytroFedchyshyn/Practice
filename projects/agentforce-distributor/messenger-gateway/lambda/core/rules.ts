@@ -1,18 +1,11 @@
-// Rules of the Telegram bridge that need no network or database (D-73, D-74).
-import { createHash, timingSafeEqual } from 'node:crypto';
+// Rules of the messenger gateway that need no network or database (D-73, D-74, D-75), for every channel.
+import { timingSafeEqual } from 'node:crypto';
 
 export const CODE_LENGTH = 8;
 const CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-/** Telegram refuses texts over 4096 characters; leave room. */
-export const MAX_TELEGRAM_TEXT = 4000;
 /** An agent session idle longer than this is ended and a new one started. */
 export const SESSION_IDLE_MS = 20 * 60 * 1000;
 export const MAX_CODE_ATTEMPTS_PER_HOUR = 5;
-
-/** SHA-256 of the chat id in lower-case hex: all that Salesforce ever sees of a chat. */
-export function chatHash(chatId: number | string): string {
-    return createHash('sha256').update(String(chatId)).digest('hex');
-}
 
 /** Compares the webhook's secret header in constant time. */
 export function isSameSecret(received: string | undefined, expected: string): boolean {
@@ -35,7 +28,7 @@ export function asLinkCode(text: string): string | null {
 
 export type Command = 'start' | 'unlink' | 'new' | 'help' | null;
 
-/** "/start", "/start@dst_partner_practice_bot", "/unlink" and so on; null for ordinary text. */
+/** "/start", "/start@some_bot", "/unlink" and so on, typed in any messenger; null for ordinary text. */
 export function commandOf(text: string): Command {
     const match = /^\/([a-z]+)(@\w+)?(\s|$)/i.exec(text.trim());
     if (!match) {
@@ -45,36 +38,8 @@ export function commandOf(text: string): Command {
     return name === 'start' || name === 'unlink' || name === 'new' || name === 'help' ? name : 'help';
 }
 
-export interface IncomingMessage {
-    updateId: number;
-    chatId: number;
-    text: string;
-    languageCode?: string;
-}
-
-/** Only text messages in private chats are answered; groups, channels, edits and media are ignored. */
-export function readUpdate(update: unknown): IncomingMessage | null {
-    if (typeof update !== 'object' || update === null) {
-        return null;
-    }
-    const u = update as Record<string, any>;
-    const message = u.message;
-    if (typeof u.update_id !== 'number' || !message || message.chat?.type !== 'private') {
-        return null;
-    }
-    if (typeof message.text !== 'string' || message.text.trim() === '' || typeof message.chat.id !== 'number') {
-        return null;
-    }
-    return {
-        updateId: u.update_id,
-        chatId: message.chat.id,
-        text: message.text.slice(0, 2000),
-        languageCode: typeof message.from?.language_code === 'string' ? message.from.language_code : undefined
-    };
-}
-
-/** Splits an answer at line breaks into pieces Telegram accepts. */
-export function splitForTelegram(text: string, max = MAX_TELEGRAM_TEXT): string[] {
+/** Splits an answer at line breaks into pieces a messenger accepts (each adapter gives its own limit). */
+export function splitText(text: string, max: number): string[] {
     const pieces: string[] = [];
     let current = '';
     for (const line of text.split('\n')) {
@@ -127,7 +92,7 @@ export function agentText(response: unknown): string {
         .join('\n\n');
 }
 
-/** Short texts of the bot itself, in Ukrainian or English by the user's Telegram language. */
+/** Short texts of the gateway itself, in Ukrainian or English by the user's messenger language. */
 export function botText(key: 'welcome' | 'notLinked' | 'linked' | 'badCode' | 'tooManyCodes' | 'unlinked' | 'notLinkedYet' | 'newSession' | 'help' | 'error', lang?: string): string {
     const uk = (lang ?? '').startsWith('uk');
     const texts: Record<typeof key, [string, string]> = {

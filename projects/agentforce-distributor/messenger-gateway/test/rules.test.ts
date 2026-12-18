@@ -1,23 +1,17 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import {
-    agentText,
-    asLinkCode,
-    botText,
-    canReuseSession,
-    chatHash,
-    commandOf,
-    isSameSecret,
-    readUpdate,
-    SESSION_IDLE_MS,
-    splitForTelegram
-} from '../lambda/rules';
+import { parseUpdate } from '../lambda/channels/telegram';
+import { userHash } from '../lambda/core/channel';
+import { agentText, asLinkCode, botText, canReuseSession, commandOf, isSameSecret, SESSION_IDLE_MS, splitText } from '../lambda/core/rules';
 
-describe('chatHash', () => {
-    it('is the lower-case hex SHA-256 of the chat id, the same for number and text', () => {
-        assert.match(chatHash(123456789), /^[0-9a-f]{64}$/);
-        assert.equal(chatHash(123456789), chatHash('123456789'));
-        assert.notEqual(chatHash(1), chatHash(2));
+describe('userHash', () => {
+    it('is the lower-case hex SHA-256 of channel and user, the same for number and text', () => {
+        assert.match(userHash('Telegram', 123456789), /^[0-9a-f]{64}$/);
+        assert.equal(userHash('Telegram', 123456789), userHash('Telegram', '123456789'));
+        assert.notEqual(userHash('Telegram', 1), userHash('Telegram', 2));
+    });
+    it('gives the same id in two messengers two different hashes', () => {
+        assert.notEqual(userHash('Telegram', 42), userHash('WhatsApp' as 'Telegram', 42));
     });
 });
 
@@ -52,31 +46,33 @@ describe('commandOf', () => {
     });
 });
 
-describe('readUpdate', () => {
+describe('telegram parseUpdate', () => {
     const update = (chatType: string, text: unknown) => ({
         update_id: 7,
         message: { chat: { id: 42, type: chatType }, from: { language_code: 'uk' }, text }
     });
     it('reads a private text message', () => {
-        assert.deepEqual(readUpdate(update('private', 'Hi')), { updateId: 7, chatId: 42, text: 'Hi', languageCode: 'uk' });
+        assert.deepEqual(parseUpdate(update('private', 'Hi')), [
+            { channel: 'Telegram', messageId: '7', replyTo: '42', userHash: userHash('Telegram', 42), text: 'Hi', languageCode: 'uk' }
+        ]);
     });
     it('ignores groups, stickers, edits and junk', () => {
-        assert.equal(readUpdate(update('group', 'Hi')), null);
-        assert.equal(readUpdate(update('private', undefined)), null);
-        assert.equal(readUpdate({ update_id: 8, edited_message: { chat: { id: 1, type: 'private' }, text: 'x' } }), null);
-        assert.equal(readUpdate('nonsense'), null);
+        assert.deepEqual(parseUpdate(update('group', 'Hi')), []);
+        assert.deepEqual(parseUpdate(update('private', undefined)), []);
+        assert.deepEqual(parseUpdate({ update_id: 8, edited_message: { chat: { id: 1, type: 'private' }, text: 'x' } }), []);
+        assert.deepEqual(parseUpdate('nonsense'), []);
     });
     it('cuts very long texts', () => {
-        assert.equal(readUpdate(update('private', 'a'.repeat(5000)))?.text.length, 2000);
+        assert.equal(parseUpdate(update('private', 'a'.repeat(5000)))[0].text.length, 2000);
     });
 });
 
-describe('splitForTelegram', () => {
+describe('splitText', () => {
     it('keeps a short answer whole', () => {
-        assert.deepEqual(splitForTelegram('one\ntwo'), ['one\ntwo']);
+        assert.deepEqual(splitText('one\ntwo', 4000), ['one\ntwo']);
     });
     it('splits at line breaks and cuts a line that is too long', () => {
-        const pieces = splitForTelegram(['a'.repeat(6), 'b'.repeat(6), 'c'.repeat(14)].join('\n'), 10);
+        const pieces = splitText(['a'.repeat(6), 'b'.repeat(6), 'c'.repeat(14)].join('\n'), 10);
         assert.deepEqual(pieces, ['aaaaaa', 'bbbbbb', 'cccccccccc', 'cccc']);
         assert.ok(pieces.every((p) => p.length <= 10));
     });

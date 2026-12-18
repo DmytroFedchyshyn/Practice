@@ -30,7 +30,7 @@ private class MessengerLinkResourceTest {
         List<RestResponse> responses = new List<RestResponse>();
 
         System.runAs(DistributorTestData.dataAdmin()) {
-            String code = MessengerLinkService.issueCodes(new List<Id>{ borealis }, 'Telegram')[0].code;
+            String code = MessengerLinkService.issueCodes(new List<Id>{ borealis })[0].code;
             responses.add(
                 call(
                     'POST',
@@ -86,7 +86,7 @@ private class MessengerLinkResourceTest {
         Assert.areEqual(400, responses[0].statusCode);
         Assert.areEqual(400, responses[1].statusCode);
         Assert.areEqual(400, responses[2].statusCode);
-        Assert.areEqual(404, responses[3].statusCode, 'An unknown channel is a chat that is not linked');
+        Assert.areEqual(400, responses[3].statusCode, 'A channel that is not a picklist value is refused');
         Map<String, Object> body = (Map<String, Object>) JSON.deserializeUntyped(responses[0].responseBody.toString());
         Assert.areEqual('INVALID_REQUEST', body.get('errorCode'));
     }

@@ -2,7 +2,7 @@
 <CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
     <label>Messenger Link</label>
     <pluralLabel>Messenger Links</pluralLabel>
-    <description>Ties a messenger chat (Telegram) to a partner account (D-73, D-74). Created Pending with the hash of a one-time code; the bridge activates it with the hash of the chat id. Neither the code nor the chat id is stored in clear.</description>
+    <description>Ties a messenger user (Telegram first) to a partner account (D-73, D-74, D-75). Created Pending with the hash of a one-time code; the bridge activates it with the hash of the chat id. Neither the code nor the chat id is stored in clear.</description>
     <deploymentStatus>Deployed</deploymentStatus>
     <sharingModel>Private</sharingModel>
     <externalSharingModel>Private</externalSharingModel>

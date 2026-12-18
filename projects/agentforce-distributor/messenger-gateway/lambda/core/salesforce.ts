@@ -1,6 +1,7 @@
-// Salesforce for the bridge: a client credentials token as the API-only bridge user, the messenger link REST resource,
-// and the Agentforce Agent API (D-74).
-import type { Secrets } from './secrets';
+// The gateway's one Salesforce connection (D-74, D-75): a client credentials token as the API-only gateway user, the
+// messenger link REST resource, and the Agentforce Agent API. The same for every messenger.
+import type { ChannelName } from './channel';
+import type { SalesforceSettings as Secrets } from './secrets';
 
 const AGENT_API = 'https://api.salesforce.com/einstein/ai-agent/v1';
 /** The Agent API answers within 120 seconds or with 500; wait a little longer than that. */
@@ -56,15 +57,15 @@ async function call(secrets: Secrets, url: string, init: RequestInit, timeoutMs 
 export type LinkAnswer = { accountId: string } | { errorCode: string };
 
 /** GET or POST /services/apexrest/messenger-links/v1. */
-export async function linkResource(secrets: Secrets, request: { action: 'find' | 'redeem' | 'unlink'; userHash: string; code?: string }): Promise<LinkAnswer> {
+export async function linkResource(secrets: Secrets, request: { action: 'find' | 'redeem' | 'unlink'; channel: ChannelName; userHash: string; code?: string }): Promise<LinkAnswer> {
     const base = `${secrets.myDomainUrl}/services/apexrest/messenger-links/v1`;
     const response =
         request.action === 'find'
-            ? await call(secrets, `${base}?${new URLSearchParams({ channel: 'Telegram', userHash: request.userHash })}`, { method: 'GET' })
+            ? await call(secrets, `${base}?${new URLSearchParams({ channel: request.channel, userHash: request.userHash })}`, { method: 'GET' })
             : await call(secrets, base, {
                   method: 'POST',
                   headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({ action: request.action, channel: 'Telegram', userHash: request.userHash, code: request.code })
+                  body: JSON.stringify({ action: request.action, channel: request.channel, userHash: request.userHash, code: request.code })
               });
     if (response.status === 200 || response.status === 400 || response.status === 404) {
         return (await response.json()) as LinkAnswer;

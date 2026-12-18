@@ -1,12 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
     <label>Distributor Messenger Bridge</label>
-    <description>The messenger bridge user (D-74): the link REST resource, View All on Messenger Link (links are private to managers), read on Account for the link's lookup. The agent runs as its own user.</description>
+    <description>The messenger gateway user (D-74, D-75): the link REST resource, View All on Messenger Link (links are private to managers), read on Account for the link lookup.</description>
     <hasActivationRequired>false</hasActivationRequired>
     <classAccesses>
         <apexClass>MessengerLinkResource</apexClass>
         <enabled>true</enabled>
     </classAccesses>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Messenger_Link__c.Channel__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
         <field>Messenger_Link__c.Code_Expires_At__c</field>

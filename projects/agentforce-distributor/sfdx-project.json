@@ -26,7 +26,7 @@
       "replaceWithEnv": "ERP_API_URL"
     },
     {
-      "filename": "force-app/distributor/extlClntAppOauthPolicies/Distributor_Telegram_Bridge_oauthPlcy.ecaOauthPlcy-meta.xml",
+      "filename": "force-app/distributor/extlClntAppOauthPolicies/Distributor_Messenger_Gateway_oauthPlcy.ecaOauthPlcy-meta.xml",
       "stringToReplace": "BRIDGE_USER",
       "replaceWithEnv": "BRIDGE_USER"
     }

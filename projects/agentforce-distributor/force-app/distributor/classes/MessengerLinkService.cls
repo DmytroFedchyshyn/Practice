@@ -1,16 +1,16 @@
 /**
- * Ties messenger chats to partner accounts (D-73, D-74).
+ * Ties messenger users to partner accounts (D-73, D-74, D-75), the same way for every messenger.
  *
- * A manager issues a one-time code for an account; only its hash is stored, as a Pending link. The partner sends the
- * code to the bot, and the bridge redeems it with the hash of the chat id: the link becomes Active and the chat acts
- * for that account from then on. The bridge asks which account a chat acts for before each agent session.
+ * A manager issues a one-time code for an account; only its hash is stored, as a Pending link with no channel. The
+ * partner sends the code from any messenger, and the gateway redeems it with the channel and the hash of the user: the
+ * link becomes Active for that channel and the user acts for that account from then on. One partner may link several
+ * messengers. The gateway asks which account a user acts for before each agent session.
  *
  * Reads run in user mode: the manager needs create access on the link and read on the account; the bridge's user
  * sees every link through View All on its own permission set. Links are private to the manager who issued them, so
  * the bridge changes a link it found by code or chat hash in system mode (see changeLinks).
  */
 public with sharing class MessengerLinkService {
-    public static final String TELEGRAM = 'Telegram';
     private static DstDml dml = DstDmlProvider.get();
 
     public class IssuedCode {
@@ -29,7 +29,7 @@ public with sharing class MessengerLinkService {
     }
 
     /** One code per account the user can see; an account the user cannot see gets ACCOUNT_NOT_FOUND. */
-    public static List<IssuedCode> issueCodes(List<Id> accountIds, String channel) {
+    public static List<IssuedCode> issueCodes(List<Id> accountIds) {
         Set<Id> ids = new Set<Id>();
         for (Id accountId : accountIds) {
             if (accountId != null) {
@@ -54,7 +54,6 @@ public with sharing class MessengerLinkService {
             links.add(
                 new Messenger_Link__c(
                     Account__c = accountId,
-                    Channel__c = channel,
                     Status__c = 'Pending',
                     Code_Hash__c = MessengerLinkRules.hash(result.code),
                     Code_Expires_At__c = expiresAt
@@ -69,7 +68,7 @@ public with sharing class MessengerLinkService {
                 result.message =
                     'Code ' +
                     result.code +
-                    ': the partner sends it to the bot within ' +
+                    ': the partner sends it to the distributor\'s bot in Telegram within ' +
                     MessengerLinkRules.CODE_MINUTES +
                     ' minutes. It works once.';
             }
@@ -82,13 +81,13 @@ public with sharing class MessengerLinkService {
      * account: its old link is revoked. An unknown, used and expired code get the same answer.
      */
     public static LinkResult redeem(String channel, String userHash, String typedCode) {
-        if (!MessengerLinkRules.isUserHash(userHash)) {
+        if (!isKnownChannel(channel) || !MessengerLinkRules.isUserHash(userHash)) {
             return failure('INVALID_REQUEST');
         }
         String code = MessengerLinkRules.normalizeCode(typedCode);
         List<Messenger_Link__c> pending = code == null
             ? new List<Messenger_Link__c>()
-            : MessengerLinkSelector.selectPendingByCodeHash(channel, MessengerLinkRules.hash(code));
+            : MessengerLinkSelector.selectPendingByCodeHash(MessengerLinkRules.hash(code));
         if (pending.isEmpty() || pending[0].Code_Expires_At__c < Datetime.now()) {
             return failure('INVALID_OR_EXPIRED_CODE');
         }
@@ -106,6 +105,7 @@ public with sharing class MessengerLinkService {
             new List<Messenger_Link__c>{
                 new Messenger_Link__c(
                     Id = pending[0].Id,
+                    Channel__c = channel,
                     Status__c = 'Active',
                     External_User_Hash__c = userHash,
                     Code_Hash__c = null,
@@ -122,7 +122,7 @@ public with sharing class MessengerLinkService {
 
     /** @return the account the chat acts for, as a result with NOT_LINKED when there is none */
     public static LinkResult findAccount(String channel, String userHash) {
-        if (!MessengerLinkRules.isUserHash(userHash)) {
+        if (!isKnownChannel(channel) || !MessengerLinkRules.isUserHash(userHash)) {
             return failure('INVALID_REQUEST');
         }
         List<Messenger_Link__c> active = MessengerLinkSelector.selectActiveByUserHash(channel, userHash);
@@ -157,6 +157,19 @@ public with sharing class MessengerLinkService {
      */
     private static void changeLinks(List<Messenger_Link__c> links) {
         dml.updateAll(links, DstDmlMode.SYSTEM_WITHOUT_SHARING);
+    }
+
+    /** A channel is a value of Messenger_Link__c.Channel__c: a new messenger is one picklist value, no code change. */
+    public static Boolean isKnownChannel(String channel) {
+        if (String.isBlank(channel)) {
+            return false;
+        }
+        for (Schema.PicklistEntry entry : Messenger_Link__c.Channel__c.getDescribe().getPicklistValues()) {
+            if (entry.isActive() && entry.getValue() == channel) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static LinkResult failure(String errorCode) {

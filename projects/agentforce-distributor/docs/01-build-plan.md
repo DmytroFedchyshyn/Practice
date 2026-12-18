@@ -132,13 +132,15 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
 ## Phase 3c: The agent in messengers
 
 - [x] Research: Slack, Teams, Telegram, WhatsApp and Bring Your Own Channel; what the org has ([research](investigation/07-messengers.md))
-- [x] Decide: Telegram first, through a bridge on AWS and the Agent API; partner tied by a one-time code (D-73)
+- [x] Decide: Telegram first, through a bridge on AWS and the Agent API; partner tied by a one-time code (D-73, D-74)
 - [x] Telegram: bot `@dst_partner_practice_bot` ("Distributor Partner Service (practice)") created 2026-12-18 through the owner's Telegram Web, each message to BotFather after the owner's yes
-- [ ] Telegram: the bot token into AWS (SSM SecureString) by the owner, never in Git or chat
-- [ ] Salesforce: `Messenger_Link__c`, `MessengerLinkService`, REST `MessengerLinkResource`, quick action "Issue Telegram Code", permission set `Distributor_Messenger_Bridge`, External Client App `Distributor_Telegram_Bridge` (D-74); deployed 2026-12-18 with 13 tests; the bridge user created (Salesforce licence, Minimum Access, username only in `.env`) and given `Distributor_Messenger_Bridge`
-- [ ] AWS: stack `DistributorTelegramBridge` in `telegram-bridge/` (webhook checked by Telegram's secret token, worker with one Agent API session a chat); 14 tests, synth passes; not deployed
-- [ ] Live test in Telegram: credit, an order with confirmation, an unlinked chat
-- [ ] Slack (Agentforce in Slack, Employee agent), then WhatsApp and Teams after a feasibility check
+- [x] Salesforce, first cut for Telegram: `Messenger_Link__c`, link service and REST, quick action, External Client App `Distributor_Telegram_Bridge`, API-only user with `Distributor_Messenger_Bridge` (deployed 2026-12-18, 13 tests)
+- [x] Decide: one gateway with adapters instead of a bridge per messenger (D-75)
+- [ ] Salesforce for the gateway: codes with no channel, channel checked against the picklist, quick action "Issue Messenger Code", External Client App `Distributor_Messenger_Gateway` (14 tests in a check-only deploy); deploy, then delete the Telegram-named flow, quick action and app
+- [ ] AWS: stack `DistributorMessengerGateway` in `messenger-gateway/` (ingress with adapters, FIFO queue and dead letters, conversation core; 15 tests, synth passes); deploy
+- [ ] Settings in SSM (owner: bot token, consumer key and secret), the Telegram webhook, the quick action on the account page
+- [ ] Live test in Telegram: link with a code, credit, an order with confirmation, an unlinked chat
+- [ ] Next adapters: Slack (Employee agent), WhatsApp and Teams after a feasibility check
 
 ## Phase 4: Portal
 

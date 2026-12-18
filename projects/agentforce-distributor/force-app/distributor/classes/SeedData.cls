@@ -73,7 +73,32 @@ public with sharing class SeedData {
         new List<Object>{ 15, 'Cancelled', null, null }
     };
 
-    // Partner code, index into ORDER_SHAPES, reason, status, resolution notes
+    // Delivered orders before the shapes above, so the partners differ in volume and value:
+    // partner code, days since the order was placed, quantity multiplier.
+    // Borealis buys every month, Kestrel rarely and little, Marlow and Finch less often but large.
+    private static final List<List<Object>> HISTORY_ROWS = new List<List<Object>>{
+        new List<Object>{ 'BOR-001', 30, 1 },
+        new List<Object>{ 'BOR-001', 60, 1 },
+        new List<Object>{ 'BOR-001', 90, 1 },
+        new List<Object>{ 'BOR-001', 120, 1 },
+        new List<Object>{ 'BOR-001', 150, 1 },
+        new List<Object>{ 'BOR-001', 180, 1 },
+        new List<Object>{ 'BOR-001', 210, 1 },
+        new List<Object>{ 'BOR-001', 240, 1 },
+        new List<Object>{ 'KES-002', 120, 1 },
+        new List<Object>{ 'KES-002', 200, 1 },
+        new List<Object>{ 'MAR-003', 45, 4 },
+        new List<Object>{ 'MAR-003', 105, 4 },
+        new List<Object>{ 'MAR-003', 165, 4 },
+        new List<Object>{ 'MAR-003', 230, 4 },
+        new List<Object>{ 'MAR-003', 300, 4 }
+    };
+
+    // Days between placing a history order and its delivery
+    private static final Integer HISTORY_DELIVERY_DAYS = 5;
+
+    // Partner code, index into the partner's orders (ORDER_SHAPES first, then the partner's HISTORY_ROWS
+    // in the order listed), reason, status, resolution notes
     private static final List<List<Object>> RETURN_ROWS = new List<List<Object>>{
         new List<Object>{ 'BOR-001', 3, 'Damaged in Transit', 'Under Review', null },
         new List<Object>{
@@ -87,6 +112,21 @@ public with sharing class SeedData {
             'MAR-003',
             4,
             'Defective',
+            'Rejected',
+            'Rejected: the order was delivered outside the 30-day return window.'
+        },
+        new List<Object>{
+            'BOR-001',
+            7,
+            'Defective',
+            'Approved',
+            'Approved under warranty. A replacement was shipped.'
+        },
+        new List<Object>{ 'KES-002', 6, 'Defective', 'Under Review', null },
+        new List<Object>{
+            'KES-002',
+            7,
+            'Wrong Item',
             'Rejected',
             'Rejected: the order was delivered outside the 30-day return window.'
         }
@@ -365,6 +405,20 @@ public with sharing class SeedData {
                     )
                 );
             }
+            for (List<Object> history : HISTORY_ROWS) {
+                if (history[0] == partnerCode) {
+                    partnerOrders.add(
+                        newHistoryOrder(
+                            accounts.get(partnerCode),
+                            priceBookId,
+                            warehouses,
+                            p,
+                            partnerOrders.size(),
+                            (Integer) history[1]
+                        )
+                    );
+                }
+            }
             byPartner.put(partnerCode, partnerOrders);
             orders.addAll(partnerOrders);
         }
@@ -377,8 +431,9 @@ public with sharing class SeedData {
             for (Integer s = 0; s < partnerOrders.size(); s++) {
                 Product2 first = products[Math.mod(p + s, products.size())];
                 Product2 second = products[Math.mod(p + s + 3, products.size())];
-                items.add(newItem(partnerOrders[s], entries.get(first.Id), 5 + s));
-                items.add(newItem(partnerOrders[s], entries.get(second.Id), 2 + p));
+                Integer multiplier = s < ORDER_SHAPES.size() ? 1 : historyMultiplier(PARTNER_ROWS[p][0], s);
+                items.add(newItem(partnerOrders[s], entries.get(first.Id), (5 + s) * multiplier));
+                items.add(newItem(partnerOrders[s], entries.get(second.Id), (2 + p) * multiplier));
             }
         }
         dml.insertAll(items, MODE);
@@ -392,6 +447,48 @@ public with sharing class SeedData {
         }
         dml.updateAll(toActivate, MODE);
         return byPartner;
+    }
+
+    private static Order newHistoryOrder(
+        Account partner,
+        Id priceBookId,
+        Map<String, Warehouse__c> warehouses,
+        Integer partnerIndex,
+        Integer orderIndex,
+        Integer daysAgo
+    ) {
+        Date today = Date.today();
+        Date delivered = today.addDays(-daysAgo + HISTORY_DELIVERY_DAYS);
+        return new Order(
+            AccountId = partner.Id,
+            Pricebook2Id = priceBookId,
+            EffectiveDate = today.addDays(-daysAgo),
+            Status = 'Draft',
+            Fulfillment_Status__c = 'Delivered',
+            Fulfillment_Warehouse__c = warehouses.get(
+                    WAREHOUSE_ROWS[Math.mod(partnerIndex + orderIndex, WAREHOUSE_ROWS.size())][0]
+                )
+                .Id,
+            Expected_Delivery_Date__c = delivered,
+            Delivered_Date__c = delivered,
+            Tracking_Number__c = 'TRK-' + partner.Partner_Code__c + '-' + (orderIndex + 1)
+        );
+    }
+
+    /**
+     * The multiplier of the partner's history order at a position in its order list.
+     */
+    private static Integer historyMultiplier(String partnerCode, Integer orderIndex) {
+        Integer position = ORDER_SHAPES.size();
+        for (List<Object> history : HISTORY_ROWS) {
+            if (history[0] == partnerCode) {
+                if (position == orderIndex) {
+                    return (Integer) history[2];
+                }
+                position++;
+            }
+        }
+        return 1;
     }
 
     private static OrderItem newItem(Order parent, PricebookEntry entry, Integer quantity) {

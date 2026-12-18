@@ -1,6 +1,6 @@
 /**
- * Flow action behind the account's "Issue Telegram Code" button (D-74): issues a one-time code the partner sends to
- * the Telegram bot to tie their chat to the account. Thin wrapper over MessengerLinkService.
+ * Flow action behind the account's "Issue Messenger Code" button (D-74, D-75): issues a one-time code the partner sends
+ * from a messenger to tie it to the account. Thin wrapper over MessengerLinkService.
  */
 public with sharing class IssueMessengerCodeAction {
     public class Request {
@@ -23,8 +23,8 @@ public with sharing class IssueMessengerCodeAction {
     }
 
     @InvocableMethod(
-        label='Issue Telegram Code'
-        description='Issues a one-time code that ties a partner\'s Telegram chat to the account.'
+        label='Issue Messenger Code'
+        description='Issues a one-time code that ties a partner\'s messenger to the account.'
         category='Distributor'
     )
     public static List<Response> run(List<Request> requests) {
@@ -33,12 +33,7 @@ public with sharing class IssueMessengerCodeAction {
             accountIds.add(request.accountId);
         }
         List<Response> responses = new List<Response>();
-        for (
-            MessengerLinkService.IssuedCode issued : MessengerLinkService.issueCodes(
-                accountIds,
-                MessengerLinkService.TELEGRAM
-            )
-        ) {
+        for (MessengerLinkService.IssuedCode issued : MessengerLinkService.issueCodes(accountIds)) {
             Response response = new Response();
             response.success = issued.success;
             response.code = issued.code;

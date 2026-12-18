@@ -1,0 +1,58 @@
+# Messenger gateway
+
+The Partner Service Agent in messengers, Telegram first (D-73, D-74, D-75, [research](../docs/investigation/07-messengers.md)).
+One gateway serves every messenger: a thin adapter per messenger, one conversation core, one Salesforce connection.
+
+```
+Telegram ─┐                                                       ┌─ link REST (who the user is)
+WhatsApp ─┼─▶ IngressFunction ─▶ FIFO queue ─▶ ConversationFunction ─┤
+  …      ─┘   /<channel>: adapter  (per user,   commands, codes,     └─ Agent API (one session per user)
+              checks and reshapes   dead letters) sessions            as the API-only gateway user
+```
+
+## Adding a messenger
+
+1. `lambda/channels/<name>.ts`: an adapter (`verify`, `parse`, `send`, `showTyping`), see `core/channel.ts`.
+2. One entry in `lambda/channels/index.ts` (path and name) and the name in `ChannelName`.
+3. One picklist value in `Messenger_Link__c.Channel__c`. Nothing else in Salesforce changes.
+4. Its secrets under `/distributor/messenger-gateway/<name>/`, and its webhook pointed at `<IngressUrl>/<name>`.
+
+## How a user is identified
+
+A manager opens the partner's account and runs **Issue Messenger Code**. The partner sends the eight-character code
+from a messenger within 30 minutes; the gateway redeems it with the channel and the SHA-256 of channel and user id,
+and from then on every agent session of that user starts with `partner_account_id` from the link. Salesforce stores
+only hashes. Five wrong codes an hour per user are allowed; codes are read only from users who are not linked.
+
+Commands in any messenger: `/start`, `/help`, `/new` (a new conversation), `/unlink`.
+
+## Settings (SSM Parameter Store, `/distributor/messenger-gateway/`)
+
+| Name | What | Who sets it |
+|---|---|---|
+| `salesforce/client-id`, `salesforce/client-secret` | consumer key and secret of `Distributor_Messenger_Gateway` | the owner, from the clipboard |
+| `salesforce/my-domain-url`, `salesforce/agent-id` | My Domain URL, the agent's `BotDefinition` id | `scripts/put-secret.sh <name> <value>` |
+| `telegram/bot-token` | from BotFather | the owner, from the clipboard |
+| `telegram/webhook-secret` | random | `scripts/put-secret.sh telegram/webhook-secret --generate` |
+
+None of them is in Git, in the CDK template or in a log. The public entry may read only the webhook secrets; logs hold
+a channel, an outcome and a duration per message, never a text or a user id.
+
+## Commands
+
+Run from this folder with Node 22 or later.
+
+```bash
+npm install
+npm run build && npm test
+npm run synth
+npm run deploy -- --outputs-file cdk.out/outputs.json   # only after the owner's yes
+scripts/telegram-webhook.sh            # point the Telegram bot at <IngressUrl>/telegram
+scripts/telegram-webhook.sh --info
+npm run destroy
+```
+
+## Costs
+
+Lambda, SQS, DynamoDB and the function URL stay in the free tier at this volume. Each agent answer uses the org's
+Agentforce credits as any agent conversation does.

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExternalClientApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <contactEmail>messenger-gateway@example.com</contactEmail>
+    <description>The messenger gateway on AWS (D-73, D-74, D-75): calls the Agent API and the messenger link REST resource with the OAuth 2.0 client credentials flow, as the API-only gateway user, for every messenger.</description>
+    <distributionState>Local</distributionState>
+    <isProtected>false</isProtected>
+    <label>Distributor Messenger Gateway</label>
+</ExternalClientApplication>

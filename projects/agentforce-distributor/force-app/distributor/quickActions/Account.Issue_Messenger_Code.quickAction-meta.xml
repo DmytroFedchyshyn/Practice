@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Issues a one-time code that ties a partner's messenger to the account (D-74, D-75).</description>
+    <flowDefinition>Issue_Messenger_Code</flowDefinition>
+    <label>Issue Messenger Code</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>
