@@ -71,6 +71,13 @@ Live preview of the script, as the agent user:
 - After a Ukrainian question in the same session, the English question "Is anything below 200 units?" was answered
   in Ukrainian. On 2026-12-16 a switch the other way worked; not looked into further.
 
+Published as agent version 8 and activated the same day; the org's script equals the repository's. Asked as the
+published agent: running out (5 products, with reasons), technical data of DST-3002 (45 Nm, spec sheet) and stock of
+DST-1003 (17) were right. For "which products have fewer than 30 units" (Ukrainian) the model **filtered the action's
+list by itself**: it kept the three under 30 and said DST-3002 (35) was left out, where the preview of the file had
+listed every product with its reason. Both read the question sensibly; the rule of D-65 is applied by the action, and
+the model may narrow it to what the partner asked.
+
 ## Sources
 
 - Salesforce Help: SQL Rules for Calculated Insights; Data Types for Insights SQL; Create a Calculated Insight with

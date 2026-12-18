@@ -46,8 +46,12 @@ never go here: the repository is public.
 - Version 6 of Partner Service Agent (2026-12-13) adds `compare_stock_sources`; published from the repository's
   script, tested live as the agent user. Active from 2026-12-13 until version 7 (D-57).
 - Version 7 (2026-12-16) adds `answer_from_terms` and `answer_from_spec_sheets` on the template
-  `Answer_From_Documents`, and Ukrainian answers; published from the repository's script. **Active since
-  2026-12-16** (D-62).
+  `Answer_From_Documents`, and Ukrainian answers; published from the repository's script. Active from 2026-12-16
+  until version 8 (D-62).
+- Version 8 (2026-12-18) adds `list_low_stock` on `ListLowStockAction`, which reads the calculated insight
+  `ERP_Stock_By_Product__cio` (D-65); published from the repository's script. **Active since 2026-12-18**.
+- Apex `ErpStockInsightSelector`, `LowStockService`, `ListLowStockAction` and their tests are deployed (2026-12-18);
+  `Distributor_Agent_Access` grants `ListLowStockAction`.
 - The agent user's old trace flag (from the callout experiment) was reused on 2026-12-13 with the new debug level
   `Dst_Agent_Debug` for one hour, then expired again.
 - Data Cloud has an Ingestion API connection labelled `ERP Stock Feed` (2026-12-13, through the Connect API) with
