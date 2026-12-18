@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
     <label>Distributor Agent Access</label>
-    <description>Least access the partner service agent user needs: action classes and flow, read orders, products and stock, create return requests. Record access comes from the Partner Service Agent role.</description>
+    <description>Least access the partner service agent user needs: action classes and flow, read orders, products, stock, contact title, e-mail and phone and partner tier (D-78), create return requests. Record access comes from the Partner Service Agent role.</description>
     <hasActivationRequired>false</hasActivationRequired>
     <license>Einstein Agent</license>
     <classAccesses>
@@ -75,6 +75,31 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
+        <field>Account.Partner_Tier__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Contact.AccountId</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Contact.Email</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Contact.Phone</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Contact.Title</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
         <field>Order.Delivered_Date__c</field>
         <readable>true</readable>
     </fieldPermissions>
@@ -99,13 +124,13 @@
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <editable>true</editable>
-        <field>Return_Request__c.Description__c</field>
+        <editable>false</editable>
+        <field>Product2.IsActive</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <editable>false</editable>
-        <field>Product2.IsActive</field>
+        <editable>true</editable>
+        <field>Return_Request__c.Description__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -114,13 +139,13 @@
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <editable>true</editable>
-        <field>Return_Request__c.Product__c</field>
+        <editable>false</editable>
+        <field>Return_Request__c.Product_Name__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <editable>false</editable>
-        <field>Return_Request__c.Product_Name__c</field>
+        <editable>true</editable>
+        <field>Return_Request__c.Product__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
     <label>Distributor Messenger Bridge</label>
-    <description>The messenger gateway user (D-74, D-75, D-78): the link REST resource, View All on Messenger Connection (private to managers), read on Contact so the link's contact lookup is visible.</description>
+    <description>The messenger gateway user (D-74, D-75, D-78): the link REST resource, View All on Messenger Connection (private to managers), read on Contact for the lookup id only, no contact or account fields.</description>
     <hasActivationRequired>false</hasActivationRequired>
     <classAccesses>
         <apexClass>MessengerLinkResource</apexClass>
