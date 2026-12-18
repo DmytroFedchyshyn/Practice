@@ -410,3 +410,22 @@ attention:
 Publishing version 9 with `--skip-retrieve` kept the 33 copied files out of the repository, as hoped, but left
 `Partner_Service_Agent.bundle-meta.xml` changed: the CLI rewrote its indentation from four spaces to two. Nothing
 else differed, so `git checkout` of the file undid it. Check `git status` after every publish.
+
+## The Salesforce Platform licence does not allow API Only (2026-12-18)
+
+The client credentials flow's run-as user "must have the API Only permission" (`ExtlClntAppOauthConfigurablePolicies.clientCredentialsFlowUser`).
+A test that made the bridge user on the Standard Platform User profile with a permission set holding `ApiUserOnly`
+failed on the assignment: "FIELD_INTEGRITY_EXCEPTION, The user license doesn't allow the permission: ApiUserOnly".
+Way out: a Salesforce licence (2 of 4 free in this org) with the Minimum Access - Salesforce profile; the permission
+set gives the rest. A check-only deploy with tests caught it before any user was created.
+
+## Modify All needs Delete (2026-12-18)
+
+The bridge's permission set asked for Modify All on `Messenger_Link__c` so its user could change links managers own;
+the check-only deploy refused: "Permission Modify All Messenger_Link__c depends on permission(s): Delete". Rather than
+give a delete it never needs, the set keeps View All for reading, and the service changes only a link it has just
+found by a hash in system mode without sharing, with the reason at the call (SEC-04). In the same run a quick action
+with `actionSubtype` `ScreenFlow` failed to parse: a flow quick action needs only `type` Flow and `flowDefinition`.
+In the next run the bridge user's queries failed with "No such column 'Account__c' on entity 'Messenger_Link__c'":
+in user mode a lookup field is hidden from a user who cannot read the object it points to, even a required one. The
+bridge's set got read on Account.

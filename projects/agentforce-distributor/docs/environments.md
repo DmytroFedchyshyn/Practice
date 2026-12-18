@@ -111,6 +111,9 @@ never go here: the repository is public.
   AWS URLs from `.env`); the principal `ErpIntegration` holds the Cognito client id and secret, entered through the
   Connect API. First callouts 2026-12-18 from the agent's live preview (credit position of all three partners). `Callout_Probe` (the earlier experiment) is still in the org, untouched.
 
+- Telegram bot `@dst_partner_practice_bot` (2026-12-18), created with BotFather in the owner's Telegram account. Its
+  token is the owner's and is kept out of Git and chat.
+
 ## Findings at the start (phase 0)
 
 - Licences are present for the whole plan: Partner Community and Customer Community (5 each), Agentforce Service Agent User, Enhanced Chat User, Data Cloud, Prompt Templates.
