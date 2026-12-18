@@ -12,6 +12,7 @@ it goes here with an owner. A question that closes moves to *Closed*, with its a
 | ID | Question | Owner | Raised | Detail |
 |---|---|---|---|---|
 | OQ-1 | Agent identity on the site | Developer (this project) | 2026-11-24 | One help page says credential-based user verification makes a Service agent on an Experience Cloud site run as the logged-in site user. Another says user verification is supported only on an external website and a few Aura templates (Build Your Own Aura, Help Center, Customer Service). Resolve before phase 4: it drives the template choice and how we prove a partner sees only their own account. |
+| OQ-6 | How the calculated insights get recalculated | Developer (this project) | 2026-12-18 | Developer Edition ignores an insight's schedule, and creating an insight does not run it: `ERP_Stock_By_Product__cio` stayed empty for 45 hours until run by hand. Its rows go stale whenever the ERP feed sends new stock. Options to weigh: run it at the end of `tools/ingest-erp-stock.sh`; a scheduled Apex job that starts the run; a schedule in an org that honours it. Until then, run `POST .../actions/run` after each ERP send. To be fixed before the agent relies on the insight in a demo. |
 
 ## Closed
 
