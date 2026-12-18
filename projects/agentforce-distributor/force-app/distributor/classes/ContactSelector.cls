@@ -18,4 +18,29 @@ public inherited sharing class ContactSelector {
             [SELECT Id, AccountId, Account.Partner_Code__c FROM Contact WHERE Id IN :contactIds WITH USER_MODE]
         );
     }
+
+    /** What the agent may know about a partner's person (D-78), with the account it belongs to. */
+    public static Map<Id, Contact> selectProfilesByIds(Set<Id> contactIds) {
+        if (contactIds == null || contactIds.isEmpty()) {
+            return new Map<Id, Contact>();
+        }
+        return new Map<Id, Contact>(
+            [
+                SELECT
+                    Id,
+                    FirstName,
+                    LastName,
+                    Title,
+                    Email,
+                    Phone,
+                    AccountId,
+                    Account.Name,
+                    Account.Partner_Code__c,
+                    Account.Partner_Tier__c
+                FROM Contact
+                WHERE Id IN :contactIds
+                WITH USER_MODE
+            ]
+        );
+    }
 }
