@@ -448,3 +448,30 @@ since a production org rolls back the whole deploy, nothing was deleted. Deactiv
 deploy of their own, worked; the flow still refused the Metadata API, and went as a Tooling API record:
 `sf data delete record -s Flow -i <version id> --use-tooling-api`. On the way, `sf api request rest -X DELETE` failed
 with "No 'mode' found in 'body' entry" with and without `-b ""`: a DELETE through that command does not work.
+
+## The consumer secret does not come out of the API (2026-12-18)
+
+To spare the owner the copying, the consumer key and secret of `Distributor_Messenger_Gateway` were read with
+`GET /services/data/v68.0/apps/oauth/credentials/<app id>/<consumer id>?part=keyandsecret` (the app id from
+`ExternalClientApplication` in the Tooling API, the consumer id from `/apps/oauth/credentials/<app id>`). The answer
+held the key but no secret, with `part=secret` too: the secret is shown only in Setup (External Client App Manager →
+Settings → OAuth Settings → Consumer Key and Secret), after a verification code. The key went into SSM straight from
+the answer; the owner pasted the secret at the script's hidden prompt. Earlier the clipboard route stored a Salesforce
+key as the Telegram token, and the script now checks each value's shape before storing it.
+
+## A lookup to Contact is no column for a user who cannot read contacts (2026-12-18)
+
+After `Messenger_Link__c.Account__c` became `Contact__c`, every test where the gateway's user redeemed a code failed
+with "No such column 'Contact__c' on entity 'Messenger_Link__c'". The selector queries in user mode, and a lookup field
+is hidden from a user without read on the object it points to, required field or not. The gateway's set got read on
+Contact, with no View All and no fields: the user sees the id, not the contacts. The account comes through a formula
+field, `CASESAFEID(Contact__r.AccountId)`, which reads the parent whatever the user's access to it. The same
+validation also refused `<length>` on the formula field ("Can not specify a length for CustomFields that have a
+formula") and the delete of the account's quick action while "Account Layout" still placed it.
+
+## A test pinned to the seed data's size broke when the seed grew (2026-12-18)
+
+`ReturnRequestServiceTest.enforcesTheReturnPolicy` asserted 3 return requests after the refused cases; the seed now
+makes 6 (D-77), so the test failed in every run that included it, and with it the coverage of `ContactSelector`. It
+now counts the requests before the calls and compares with that.
+
