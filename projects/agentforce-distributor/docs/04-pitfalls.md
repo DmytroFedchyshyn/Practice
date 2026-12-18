@@ -404,3 +404,9 @@ attention:
 - **A simulation does not know the purchase order was used**: in the fresh session the partner saw the summary and
   was asked to confirm an order that already existed, and only the confirmed call answered `ALREADY_CREATED`.
   Sending the idempotency key with the simulation and letting the ERP say "already placed" would spare that step.
+
+## `sf agent publish --skip-retrieve` still rewrites the bundle's meta file (2026-12-18)
+
+Publishing version 9 with `--skip-retrieve` kept the 33 copied files out of the repository, as hoped, but left
+`Partner_Service_Agent.bundle-meta.xml` changed: the CLI rewrote its indentation from four spaces to two. Nothing
+else differed, so `git checkout` of the file undid it. Check `git status` after every publish.

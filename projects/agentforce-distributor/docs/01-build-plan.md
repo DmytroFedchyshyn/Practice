@@ -122,7 +122,7 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
 - [x] Apex: `create_erp_order` in two steps, simulate then create (D-71): ERP route `POST /sales-orders/simulate` deployed, `ErpOrderRules`, `ErpOrderService`, `CreateErpOrderAction`, 30 ERP tests, deployed 2026-12-18
 - [x] Agent Script: subagent `erp_account` with `get_credit_position`, live preview as BOR-001, KES-002 and MAR-003 (English and Ukrainian), answers match the ERP; first call 3.1 s, then under 1.6 s
 - [x] Agent Script: `create_erp_order` in `erp_account` with the two-step instructions; live preview: simulate, confirm, create, replay, credit refusal, block (instructions tightened twice)
-- [ ] Publish and activate a new agent version
+- [x] Publish and activate a new agent version: version 9, active since 2026-12-18 (D-72)
 - [ ] What went wrong: pitfalls, knowledge base
 
 ## Phase 4: Portal
