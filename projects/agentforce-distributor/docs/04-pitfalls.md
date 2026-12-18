@@ -475,3 +475,12 @@ formula") and the delete of the account's quick action while "Account Layout" st
 makes 6 (D-77), so the test failed in every run that included it, and with it the coverage of `ContactSelector`. It
 now counts the requests before the calls and compares with that.
 
+## An Agent Script variable without a default is None, not empty (2026-12-18)
+
+The router was to read the partner profile once, `if @variables.partner_profile == ""`. In preview the profile never
+loaded: the trace's `SessionInitialStateStep` listed only the session's variables, and the system instructions read
+"The partner's person: None". A `mutable string` with no default starts as `None`, so `== ""` is false. Declaring
+`= ""` fixed it, and a `mutable boolean = False` flag set after the call keeps a failed read from running on every
+turn. `sf agent validate authoring-bundle` accepted both versions: only a preview with live actions showed it, and
+the preview's traces sit in `.sfdx/agents/<agent>/sessions/<id>/traces/`.
+
