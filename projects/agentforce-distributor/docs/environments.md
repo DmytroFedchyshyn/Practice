@@ -79,7 +79,7 @@ never go here: the repository is public.
 - Data stream `Account_Home` is active since 2026-12-15 (UI); its first run brought all 4 accounts into the Account DMO.
 - CRM data streams `Order_Home` (Engagement, event date `EffectiveDate`), `OrderItem_Home` (Other) and
   `Return_Request_Home` (Engagement, event date `CreatedDate`) are active since 2026-12-18 (Connect API, from
-  `data/data-cloud/crm-streams/`, D-75). They map to `ssot__SalesOrder__dlm`, `ssot__SalesOrderProduct__dlm` and the
+  `data/data-cloud/crm-streams/`, D-76). They map to `ssot__SalesOrder__dlm`, `ssot__SalesOrderProduct__dlm` and the
   custom DMO `Return_Request__dlm` (Engagement); the first runs, started by hand, brought 18 orders, 36 lines and 3
   return requests, equal to the CRM.
 - Content_Bundle (2026-12-15, UI) added the active data streams `ContentDocument_Home`, `ContentVersion_Home` and

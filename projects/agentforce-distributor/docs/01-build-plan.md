@@ -108,7 +108,7 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
     schedules; the deployment setting it needs is in the repository (OQ-6, D-70)
   - [x] Let the agent read it ("which products are running out?"): `list_low_stock` in agent version 8, active since
     2026-12-18 (D-65, D-69)
-  - [ ] Partner insight from orders and returns (D-75):
+  - [ ] Partner insight from orders and returns (D-76):
     - [x] CRM data streams `Order_Home`, `OrderItem_Home`, `Return_Request_Home` through the Connect API, mapped to
       Sales Order, Sales Order Product and a custom DMO `Return_Request__dlm`; 18 orders, 36 lines and 3 returns,
       equal to the CRM

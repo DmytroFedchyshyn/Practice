@@ -109,7 +109,7 @@ Chosen by the owner: a scheduled Apex job instead of the insight's own schedule,
 - Considered and not chosen: a run at the end of `tools/ingest-erp-stock.sh` (covers only that script), and a Data
   Cloud-triggered flow on the DMO (fires once per changed row; Developer Edition support unchecked).
 
-## Orders and returns in Data Cloud (D-75, 2026-12-18)
+## Orders and returns in Data Cloud (D-76, 2026-12-18)
 
 The partner insight needs orders, order lines and return requests, which were only in the CRM.
 

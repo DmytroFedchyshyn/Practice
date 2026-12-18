@@ -70,7 +70,7 @@ Request bodies for `tools/ingestion-api-setup.sh` (`01`–`04`) and the payloads
 
 ## `crm-streams/`
 
-Connect API request bodies that bring CRM orders, order lines and return requests into Data Cloud (D-75), sent in
+Connect API request bodies that bring CRM orders, order lines and return requests into Data Cloud (D-76), sent in
 order:
 
 | File | Endpoint | Creates |
