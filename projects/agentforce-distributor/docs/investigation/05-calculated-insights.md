@@ -131,8 +131,12 @@ The partner insight needs orders, order lines and return requests, which were on
 - **First run:** created streams are `ACTIVE` with no run; `POST /ssot/data-streams/{name}/actions/run` with `{}`
   queued them. They stayed `PENDING` 6 to 10 minutes. The stream counters said 19 and 4 rows, the DMOs hold 18 orders,
   36 lines and 3 returns, the same as the CRM, with the same totals per partner. A SQL join of lines to orders works.
-- **Data:** every partner has 5 activated orders, one draft and one return, and all last orders are dated 2026-11-23,
-  so a partner insight on this seed data gives three nearly equal rows.
+- **Data:** every partner had 5 activated orders, one draft and one return, and all last orders were dated 2026-11-23,
+  so a partner insight on that seed data would give three nearly equal rows.
+- **Reseed (D-77):** `SeedData` now adds 15 delivered history orders and 3 returns. Activated orders, amount and
+  returns: Borealis 13, 16 093.05, 2; Kestrel 7, 6 940.75, 3; Marlow and Finch 10, 38 851.15, 1; every last order is
+  dated the day before the seed. The seed deletes and recreates every order and return; after one run of the three
+  streams the DMOs held exactly the new 33 orders, 66 lines and 6 returns: the CRM connector carries deletes.
 
 ## Sources
 

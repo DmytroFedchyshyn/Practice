@@ -29,7 +29,7 @@ A hands-on reference build in a Developer Edition org with Agentforce and Data 3
 - [x] Seed script: partner accounts and contacts, products and price book entries, warehouses and stock, orders in every fulfillment status, return requests
 - [x] Apex test for the seed script
 - [x] Deploy `SeedData` and `SeedDataTest`
-- [x] Load data: 3 partners, 6 contacts, 8 products, 2 warehouses, 16 stock levels, 18 orders, 36 order lines, 3 return requests
+- [x] Load data: 3 partners, 6 contacts, 8 products, 2 warehouses, 16 stock levels, 18 orders, 36 order lines, 3 return requests; since 2026-12-18 each partner has its own order history: 33 orders, 66 lines, 6 return requests (D-77)
 
 ## Phase 2: Agentforce
 
@@ -112,6 +112,8 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
     - [x] CRM data streams `Order_Home`, `OrderItem_Home`, `Return_Request_Home` through the Connect API, mapped to
       Sales Order, Sales Order Product and a custom DMO `Return_Request__dlm`; 18 orders, 36 lines and 3 returns,
       equal to the CRM
+    - [x] Seed data with a different profile per partner (D-77), reseeded; the streams carried the deletes, the DMOs
+      hold 33 orders, 66 lines and 6 returns, equal to the CRM
     - [ ] The insight, its refresh and an agent action
 - [ ] Identity resolution
 - [ ] Segments

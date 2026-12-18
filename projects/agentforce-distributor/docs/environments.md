@@ -81,7 +81,8 @@ never go here: the repository is public.
   `Return_Request_Home` (Engagement, event date `CreatedDate`) are active since 2026-12-18 (Connect API, from
   `data/data-cloud/crm-streams/`, D-76). They map to `ssot__SalesOrder__dlm`, `ssot__SalesOrderProduct__dlm` and the
   custom DMO `Return_Request__dlm` (Engagement); the first runs, started by hand, brought 18 orders, 36 lines and 3
-  return requests, equal to the CRM.
+  return requests, equal to the CRM. After the reseed of 2026-12-18 (D-77) they hold 33 orders, 66 lines and 6 return
+  requests; the old records were deleted from the DMOs too.
 - Content_Bundle (2026-12-15, UI) added the active data streams `ContentDocument_Home`, `ContentVersion_Home` and
   `ContentDocumentLink_Home`, mapped to the Content Document, Content Document Version and Content Document
   Relationship DMOs. A custom relationship (Connect API) links Content Document Relationship.Related Item to the
