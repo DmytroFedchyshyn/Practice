@@ -17,6 +17,10 @@
         <enabled>true</enabled>
     </classAccesses>
     <classAccesses>
+        <apexClass>GetCreditPositionAction</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
         <apexClass>ListLowStockAction</apexClass>
         <enabled>true</enabled>
     </classAccesses>
@@ -56,6 +60,15 @@
         <viewSegmentationDefinitions>false</viewSegmentationDefinitions>
         <viewSemanticSearchDefinitions>false</viewSemanticSearchDefinitions>
     </dataspaceScopes>
+    <externalCredentialPrincipalAccesses>
+        <enabled>true</enabled>
+        <externalCredentialPrincipal>Distributor_ERP-ErpIntegration</externalCredentialPrincipal>
+    </externalCredentialPrincipalAccesses>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Account.Partner_Code__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
         <field>Order.Delivered_Date__c</field>

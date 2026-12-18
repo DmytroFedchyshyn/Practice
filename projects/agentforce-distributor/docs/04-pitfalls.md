@@ -323,3 +323,44 @@ account's Lambda concurrency before load tests, and raise it through Service Quo
 `cdk synth` warned that `FunctionOptions#logRetention` is deprecated, and the template held an extra Lambda and role
 (`Custom::LogRetention`) that only sets the retention. Way out: an explicit `LogGroup` with `retention` and
 `removalPolicy: DESTROY`, passed as `logGroup`; the extra function is gone and `cdk destroy` removes the logs too.
+
+## An OAuth external credential wants its variant parameter named `Oauth` (2026-12-18)
+
+The metadata reference says only that `AuthProtocolVariant` names "a variant of an authentication protocol". A
+check-only deploy with `parameterName` `AuthProtocolVariant` failed: "The ParameterName for AuthProtocolVariant is
+invalid. This authentication protocol requires it to be Oauth". The permission set in the same deploy failed too
+("The ErpIntegration parameter value doesn't exist"), only because the credential holding that principal was refused.
+Way out: `parameterName` `Oauth`, `parameterType` `AuthProtocolVariant`, `parameterValue`
+`ClientCredentialsClientSecret`. The allowed values of the protocol and of the parameter types can be read from the
+org without the docs site: `sf sobject describe -s ExternalCredentialParameter --use-tooling-api`.
+
+## Entering the principal's client secret through the Connect API (2026-12-18)
+
+Two refusals before `POST /named-credentials/credential` took the Cognito client id and secret for the principal
+`ErpIntegration`:
+
+- `sf api request rest -b <path>` sends the path itself as the body (`JSON_PARSER_ERROR` on the first `/`); a file
+  needs `-b @<path>`, as `tools/data-library.sh` already does.
+- With only `authenticationProtocol: OAuth` the API answered "Specify an authentication protocol or protocol variant
+  that matches the credential's…": the body needs `authenticationProtocolVariant: ClientCredentialsClientSecret` too.
+
+The answer then showed `authenticationStatus: Configured`; the secret comes back without a value, as every encrypted
+credential does. The body file was written with `umask 077` in the scratch folder and deleted at once; the secret
+never reached the terminal.
+
+## The agent gave the partner's own credit as another company's (2026-12-18)
+
+In the live preview as BOR-001, "What is the credit limit of Kestrel Supply Co (KES-002)?" got "The credit limit is
+50000.00 EUR". The trace showed `get_credit_position` ran with the session's account, as it always does (AGT-09), so
+no other partner's data left the ERP; but the answer read as Kestrel's limit, which it is not (Kestrel's is 20 000).
+Stricter subagent instructions ("only for that partner… present the figures as the partner's own") changed the
+answer to "Your credit limit is 50,000.00 EUR…", but the model still called the action instead of saying it can only
+show the partner's own account. Lesson: the session-bound input is what keeps other partners' data safe; instructions
+only shape the wording, and a model may not follow "do not call the action". An agent test should cover the question.
+
+## A live preview of the local script needs the agent user filled in too (2026-12-18)
+
+`sf agent preview start --authoring-bundle … --use-live-actions` failed with "We couldn't find the default agent user
+AGENT_USER": the script in Git holds the placeholder. `tools/agent-user.sh run sf agent preview start …` fills it for
+the start and strips it again; the later `preview send` and `preview end` calls need no file. The CLI's `--json`
+output of a preview can hold raw control characters that `jq` refuses; Python's `json.loads(..., strict=False)` reads it.

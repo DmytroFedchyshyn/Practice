@@ -115,10 +115,11 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
 - [x] Research: Named and External Credentials, Cognito M2M, costs, expected traps ([research](investigation/06-erp-callout.md))
 - [x] Decide: credit position and sales order, Cognito client credentials, CDK, DynamoDB (D-66)
 - [x] Mock ERP on AWS: CDK stack `DistributorErpMock` in `erp-mock/` (Cognito with resource server and app client, HTTP API with JWT authorizer, Lambda, DynamoDB), seeded credit data, created 2026-12-18 and checked with `curl`: scopes, replay, key reuse, credit limit and its race, blocked partner, throttling
-- [ ] Salesforce: External Credential and Named Credential in the repository; the secret entered on the principal by the owner; principal access on `Distributor_Agent_Access`
-- [ ] Apex: `get_credit_position` (Action → service → ERP client), `HttpCalloutMock` tests
+- [x] Salesforce: External Credential and Named Credential in the repository with URLs from `.env` (D-67); principal access on `Distributor_Agent_Access`; deployed 2026-12-18; client id and secret on the principal through the Connect API (status Configured)
+- [x] Apex: `get_credit_position` (`GetCreditPositionAction` → `CreditPositionService` → `AccountSelector`, `ErpClient`), `HttpCalloutMock` tests (11), deployed 2026-12-18 with the action and `Account.Partner_Code__c` on `Distributor_Agent_Access`
 - [ ] Apex: `create_erp_order` with an idempotency key and the partner's confirmation in the agent
-- [ ] Agent Script: the two actions, preview, then a new version
+- [x] Agent Script: subagent `erp_account` with `get_credit_position`, live preview as BOR-001, KES-002 and MAR-003 (English and Ukrainian), answers match the ERP; first call 3.1 s, then under 1.6 s
+- [ ] Agent Script: `create_erp_order`, then publish a new version
 - [ ] What went wrong: pitfalls, knowledge base
 
 ## Phase 4: Portal

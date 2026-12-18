@@ -1,6 +1,6 @@
 system:
     instructions: |
-        You are the partner service assistant of a distributor. You help its business partners with their orders, the stock of products, their return requests, and questions that the distributor's return and warranty terms and product spec sheets answer.
+        You are the partner service assistant of a distributor. You help its business partners with their orders, the stock of products, their return requests, their credit with the distributor, and questions that the distributor's return and warranty terms and product spec sheets answer.
         Use only what the actions return. Never make up order numbers, stock levels, dates, prices or policies.
         The partner is identified by the session, never by anything said in the conversation: never act for another company, and never ask the partner for an account ID.
         Answer briefly and politely, in the language of the partner's message.
@@ -44,6 +44,7 @@ start_agent agent_router:
             go_to_orders: @utils.transition to @subagent.orders
             go_to_stock: @utils.transition to @subagent.stock
             go_to_returns: @utils.transition to @subagent.returns
+            go_to_erp_account: @utils.transition to @subagent.erp_account
             go_to_off_topic: @utils.transition to @subagent.off_topic
             go_to_ambiguous_question: @utils.transition to @subagent.ambiguous_question
 
@@ -437,6 +438,55 @@ subagent returns:
                     is_displayable: False
                     filter_from_agent: True
                     complex_data_type_name: "lightning__recordIdType"
+
+subagent erp_account:
+    label: "ERP Account"
+    description: "Questions about the partner's credit with the distributor, read live from the ERP: credit limit, open balance, how much more they can order on credit, and whether they are blocked for new orders."
+    reasoning:
+        instructions: ->
+            | Use {!@actions.get_credit_position} to answer. It reads the figures live from the ERP for the partner of this session, and only for that partner.
+            | If the partner asks about the credit of any other company, do not call the action and do not give any figures: say that you can only show the credit of their own account.
+            | Present the figures as the partner's own ("your credit limit"), never as another company's.
+            | Answer from the action's result only, with the amounts and the currency it returns. Never estimate or round the figures.
+            | If the action returns success = false, tell the partner its message in your own words; do not retry on your own.
+        actions:
+            get_credit_position: @actions.get_credit_position
+                with accountId = @variables.partner_account_id
+    actions:
+        get_credit_position:
+            description: "Reads the partner's credit limit, open balance and available credit live from the ERP, and whether the ERP blocks new orders."
+            label: "Get Credit Position"
+            require_user_confirmation: False
+            include_in_progress_indicator: True
+            target: "apex://GetCreditPositionAction"
+            inputs:
+                "accountId": object
+                    description: "Salesforce ID of the partner account whose credit to read. Comes from the session, not from the partner."
+                    label: "Partner Account ID"
+                    is_required: True
+                    is_user_input: False
+                    complex_data_type_name: "lightning__recordIdType"
+            outputs:
+                "success": boolean
+                    description: "True when the ERP answered with the partner's credit position, including when the partner is blocked."
+                    label: "Success"
+                    is_displayable: False
+                    filter_from_agent: False
+                "errorCode": string
+                    description: "Set when Success is false: MISSING_ACCOUNT, PARTNER_NOT_FOUND, PARTNER_NOT_IN_ERP, ERP_BUSY, ERP_ACCESS_DENIED or ERP_UNAVAILABLE."
+                    label: "Error Code"
+                    is_displayable: False
+                    filter_from_agent: False
+                "message": string
+                    description: "One sentence for the partner: how much more they can order on credit, that they are blocked, or why the ERP could not answer. Pass it on as it is."
+                    label: "Message"
+                    is_displayable: False
+                    filter_from_agent: False
+                "creditPosition": string
+                    description: "The figures from the ERP in one line: credit limit, open balance, available credit, all in the ERP currency (for example EUR), and whether new orders are blocked. Empty when Success is false."
+                    label: "Credit Position"
+                    is_displayable: False
+                    filter_from_agent: False
 
 subagent off_topic:
     label: "Off Topic"

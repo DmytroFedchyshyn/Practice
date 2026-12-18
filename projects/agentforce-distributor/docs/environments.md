@@ -100,6 +100,10 @@ never go here: the repository is public.
   21.60 EUR credit left, so any order of it is refused for credit until the data is reset; MAR-003 is unchanged and
   blocked. The account allows 10 concurrent Lambda executions.
 
+- External Credential and Named Credential `Distributor_ERP` (2026-12-18, deployed from the repository with the
+  AWS URLs from `.env`); the principal `ErpIntegration` holds the Cognito client id and secret, entered through the
+  Connect API. First callouts 2026-12-18 from the agent's live preview (credit position of all three partners). `Callout_Probe` (the earlier experiment) is still in the org, untouched.
+
 ## Findings at the start (phase 0)
 
 - Licences are present for the whole plan: Partner Community and Customer Community (5 each), Agentforce Service Agent User, Enhanced Chat User, Data Cloud, Prompt Templates.
