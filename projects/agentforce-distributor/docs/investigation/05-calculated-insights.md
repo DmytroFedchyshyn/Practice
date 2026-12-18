@@ -78,6 +78,19 @@ list by itself**: it kept the three under 30 and said DST-3002 (35) was left out
 listed every product with its reason. Both read the question sensibly; the rule of D-65 is applied by the action, and
 the model may narrow it to what the partner asked.
 
+## Keeping the insight fresh (OQ-6, 2026-12-18)
+
+Chosen by the owner: a scheduled Apex job instead of the insight's own schedule, which this org ignores.
+
+- Apex can start a run: `ConnectApi.CdpCalculatedInsight.runCalculatedInsight(apiName)` (Apex reference,
+  ConnectApi.CdpCalculatedInsight). `RefreshCalculatedInsightsJob` (Schedulable) starts every insight in its list,
+  each on its own, and logs a failure instead of stopping. Its `Runner` interface keeps Data Cloud out of unit tests.
+- `scripts/apex/schedule-insight-refresh.apex` schedules it hourly at minute 5 and does nothing if it is scheduled
+  already. ERP rows reach the DMO about 3 minutes after a send, so the insight lags the ERP by up to an hour.
+- Validated with all local tests (91); 86 % of the job is covered, the two lines that call ConnectApi are not.
+- Considered and not chosen: a run at the end of `tools/ingest-erp-stock.sh` (covers only that script), and a Data
+  Cloud-triggered flow on the DMO (fires once per changed row; Developer Edition support unchecked).
+
 ## Sources
 
 - Salesforce Help: SQL Rules for Calculated Insights; Data Types for Insights SQL; Create a Calculated Insight with
