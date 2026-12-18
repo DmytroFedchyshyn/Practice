@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <actionCalls>
+        <description>Issues the one-time code; only its hash is stored (D-74).</description>
+        <name>Issue_Code</name>
+        <label>Issue Code</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <actionName>IssueMessengerCodeAction</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Show_Code</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>accountId</name>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputParameters>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <description>Quick action on Account: issues a one-time code the partner sends to the Telegram bot @dst_partner_practice_bot to tie their chat to this account (D-74). The code is shown once.</description>
+    <environments>Default</environments>
+    <interviewLabel>Issue Telegram Code {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Issue Telegram Code</label>
+    <processType>Flow</processType>
+    <runInMode>DefaultMode</runInMode>
+    <screens>
+        <name>Show_Code</name>
+        <label>Show Code</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Code_Text</name>
+            <fieldText>&lt;p&gt;{!Issue_Code.message}&lt;/p&gt;&lt;p&gt;Bot: @dst_partner_practice_bot&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Issue_Code</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>The account the quick action runs on.</description>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

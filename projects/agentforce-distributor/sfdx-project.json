@@ -24,6 +24,11 @@
       "filename": "force-app/distributor/namedCredentials/Distributor_ERP.namedCredential-meta.xml",
       "stringToReplace": "ERP_API_URL",
       "replaceWithEnv": "ERP_API_URL"
+    },
+    {
+      "filename": "force-app/distributor/extlClntAppOauthPolicies/Distributor_Telegram_Bridge_oauthPlcy.ecaOauthPlcy-meta.xml",
+      "stringToReplace": "BRIDGE_USER",
+      "replaceWithEnv": "BRIDGE_USER"
     }
   ]
 }
