@@ -119,9 +119,11 @@ never go here: the repository is public.
 - Telegram bot `@dst_partner_practice_bot` (2026-12-18), created with BotFather in the owner's Telegram account. Its
   token is the owner's and is kept out of Git and chat.
 
-- Telegram bridge in the org (2026-12-18): `Messenger_Link__c`, the link REST resource, quick action "Issue Telegram
-  Code" (not on the page layout yet), External Client App `Distributor_Telegram_Bridge`, and the API-only user
-  "Telegram Bridge" (username only in `.env`) with `Distributor_Messenger_Bridge`. The AWS side is not deployed.
+- Messenger gateway (2026-12-18, D-75). Org: `Messenger_Link__c`, the link REST resource, quick action "Issue Messenger
+  Code" (not on the page layout yet), External Client App `Distributor_Messenger_Gateway`, and the API-only user
+  "Messenger Gateway" (username only in `.env`) with `Distributor_Messenger_Bridge`; the first, Telegram-named flow,
+  quick action and app were deleted. AWS: stack `DistributorMessengerGateway` in `portfolio-old`, settings under
+  `/distributor/messenger-gateway/` in SSM.
 
 ## Findings at the start (phase 0)
 

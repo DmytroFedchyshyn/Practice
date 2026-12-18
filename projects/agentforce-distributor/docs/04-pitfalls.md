@@ -438,3 +438,13 @@ connectors do. With `mappings` empty it worked: the CRM connector maps each sour
 name. Custom fields are renamed in the DLO, `Account__c` → `Account_c` (`Account_c__c` in DMO mappings). A new stream
 is `ACTIVE` but does not run until `POST .../actions/run` (body `{}`) or its batch schedule.
 
+
+## An active flow will not go in a destructive deploy, and a quick action pins it (2026-12-18)
+
+Renaming the Telegram flow, quick action and External Client App to gateway names meant deleting the old ones. A
+post-destructive deploy of all six failed on the flow with "insufficient access rights on cross-reference id", and
+since a production org rolls back the whole deploy, nothing was deleted. Deactivating the flow (`FlowDefinition`
+`activeVersionNumber` 0 through the Tooling API) was not enough; deleting the quick action and the app first, in a
+deploy of their own, worked; the flow still refused the Metadata API, and went as a Tooling API record:
+`sf data delete record -s Flow -i <version id> --use-tooling-api`. On the way, `sf api request rest -X DELETE` failed
+with "No 'mode' found in 'body' entry" with and without `-b ""`: a DELETE through that command does not work.

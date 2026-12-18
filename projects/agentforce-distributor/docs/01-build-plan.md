@@ -136,9 +136,11 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
 - [x] Telegram: bot `@dst_partner_practice_bot` ("Distributor Partner Service (practice)") created 2026-12-18 through the owner's Telegram Web, each message to BotFather after the owner's yes
 - [x] Salesforce, first cut for Telegram: `Messenger_Link__c`, link service and REST, quick action, External Client App `Distributor_Telegram_Bridge`, API-only user with `Distributor_Messenger_Bridge` (deployed 2026-12-18, 13 tests)
 - [x] Decide: one gateway with adapters instead of a bridge per messenger (D-75)
-- [ ] Salesforce for the gateway: codes with no channel, channel checked against the picklist, quick action "Issue Messenger Code", External Client App `Distributor_Messenger_Gateway` (14 tests in a check-only deploy); deploy, then delete the Telegram-named flow, quick action and app
-- [ ] AWS: stack `DistributorMessengerGateway` in `messenger-gateway/` (ingress with adapters, FIFO queue and dead letters, conversation core; 15 tests, synth passes); deploy
-- [ ] Settings in SSM (owner: bot token, consumer key and secret), the Telegram webhook, the quick action on the account page
+- [x] Salesforce for the gateway: codes with no channel, channel checked against the picklist, quick action "Issue Messenger Code", External Client App `Distributor_Messenger_Gateway`; deployed 2026-12-18 (14 tests); the Telegram-named flow, quick action and app deleted; the user renamed "Messenger Gateway"
+- [x] AWS: stack `DistributorMessengerGateway` in `messenger-gateway/` (ingress with adapters, FIFO queue and dead letters, conversation core; 15 tests), deployed 2026-12-18; unknown path 404, missing or wrong Telegram secret 401
+- [x] SSM: My Domain URL, agent id, a generated Telegram webhook secret
+- [ ] Owner: bot token, consumer key and secret into SSM from the clipboard; the quick action on the account page
+- [ ] The Telegram webhook (`scripts/telegram-webhook.sh`)
 - [ ] Live test in Telegram: link with a code, credit, an order with confirmation, an unlinked chat
 - [ ] Next adapters: Slack (Employee agent), WhatsApp and Teams after a feasibility check
 
