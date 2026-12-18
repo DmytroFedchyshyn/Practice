@@ -148,9 +148,10 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
 - [x] The Telegram webhook (`scripts/telegram-webhook.sh`), registered 2026-12-18
 - [x] Live test, first part: `/start`, a code issued on Borealis Hardware linked the chat, "account information" answered with the ERP credit position
 - [x] Decide and build: a chat is tied to a partner's contact, not the account; the account is the contact's current one (D-78). Deployed 2026-12-18 (26 components, 22 tests): the old link deleted, `Account__c` and the account's quick action deleted, "Issue Messenger Code" on the Contact Layout (by hand, out of the Account Layout); the gateway redeployed; the agent reads the contact's title, e-mail and phone and the partner tier
-- [ ] Live test, rest: link through a contact, an order with confirmation, an unlinked chat, `/new`, `/unlink`
-- [ ] Phase B: the agent knows the person (`partner_contact_id`, a partner profile action, greeting by name)
+- [x] Live test, rest (2026-12-18): linked through Olena Hrytsenko's contact; an order with confirmation (simulate, then `SO-261218-UKUH2`, 445.50 EUR, found in the ERP table); `/new`; `/unlink` (link Revoked, chat hash cleared); an unlinked chat asked for a code. Gateway log: no errors, agent answers in 7–13 s. The agent switched to English after a message with only a PO number and product words
+- [ ] Phase B: the agent knows the person (`partner_contact_id`, a partner profile action, greeting by name) and keeps the partner's language (the messenger's language passed as a variable)
 - [ ] Phase C: where an order came from and who placed it (channel and person on the ERP order, a task on the contact)
+- [ ] Decide: the gateway inside Salesforce Messaging through Bring Your Own Channel, after phases B and C ([research](investigation/08-messaging-byoc.md))
 - [ ] Next adapters: Slack (Employee agent), WhatsApp and Teams after a feasibility check
 
 ## Phase 4: Portal
