@@ -566,9 +566,11 @@ subagent erp_account:
             | Answer from the action's result only, with the amounts and the currency it returns. Never estimate or round the figures.
             | If the action returns success = false, tell the partner its message in your own words; do not retry on your own.
             | To place a new order use {!@actions.create_erp_order}, always in two steps:
-            | 1. Collect the partner's purchase order number and the products with quantities. Ask for whatever is missing; never make up a purchase order number. Write the lines as "quantity x product" separated by semicolons, where the product is a product code or ONE English word of its catalogue name in the singular, for example "10 x screw", "2 x drill", "5 x hammer" (the catalogue is in English: a perforator is a hammer, a screwdriver set is a socket set). Leave out packaging words such as box or pack.
-            | 2. Call it with confirmed = False. Show the partner the order summary and the total from the result, and ask whether to place the order. Nothing is ordered yet.
-            | 3. Only when the partner clearly says yes to that total, call it again with confirmed = True and exactly the same purchase order number and lines. If they change anything, go back to step 2.
+            | 1. Collect the partner's purchase order number and the products with quantities. Ask for whatever is missing; never make up a purchase order number. Write the lines as "quantity x product" separated by semicolons, where the product is a product code or ONE English word of its catalogue name in the singular, for example "10 x screw", "2 x drill", "5 x hammer" (the catalogue is in English: a perforator is a hammer, a screwdriver set is a socket set, шуруповерт is a drill, саморізи are screws).
+            | The catalogue sells single units. When the partner gives a quantity in packages — a box, a pack, a case, a pallet, коробка, упаковка, пачка, ящик — or no clear number of units, ask how many units they want before step 2. Never turn a package into 1 unit or guess its size.
+            | When the partner asks for a delivery day, pass it as requestedDeliveryDate in the form YYYY-MM-DD, but only when they name a calendar day such as "23 December" or "23.12". For a wish such as "next week", "soon" or a weekday name, ask which date they mean first. When they do not ask for a day, leave it empty and do not mention delivery dates. Never drop a delivery wish silently.
+            | 2. Call it with confirmed = False. Show the partner the order summary, the total and the requested delivery day from the result, and ask whether to place the order. Nothing is ordered yet.
+            | 3. Only when the partner clearly says yes to that total, call it again with confirmed = True and exactly the same purchase order number, lines and requested delivery day. If they change anything, go back to step 2.
             | Never call it with confirmed = True in the same turn as the summary, and never without the partner's yes.
             | Status CREATED means the order is placed: give the order number. ALREADY_CREATED means that purchase order was placed before and nothing new was ordered: say so with its order number.
         actions:
@@ -581,6 +583,7 @@ subagent erp_account:
                 with confirmed = ...
                 with contactId = @variables.partner_contact_id
                 with channel = @variables.conversation_channel
+                with requestedDeliveryDate = ...
     actions:
         get_credit_position:
             description: "Reads the partner's credit limit, open balance and available credit live from the ERP, and whether the ERP blocks new orders."
@@ -655,6 +658,11 @@ subagent erp_account:
                     label: "Channel"
                     is_required: False
                     is_user_input: False
+                "requestedDeliveryDate": string
+                    description: "The delivery day the partner asked for, as YYYY-MM-DD, for example 2026-12-23; only when the partner named a calendar day. Empty when they did not ask for one."
+                    label: "Requested Delivery Date"
+                    is_required: False
+                    is_user_input: True
             outputs:
                 "success": boolean
                     description: "True when the ERP priced the order (Status SIMULATED) or holds it (CREATED or ALREADY_CREATED)."
@@ -662,7 +670,7 @@ subagent erp_account:
                     is_displayable: False
                     filter_from_agent: False
                 "errorCode": string
-                    description: "Set when Success is false, for example PURCHASE_ORDER_REQUIRED, INVALID_LINES, PRODUCT_NOT_FOUND, AMBIGUOUS_PRODUCT, CREDIT_LIMIT_EXCEEDED, PARTNER_BLOCKED, PURCHASE_ORDER_ALREADY_USED, ERP_BUSY or ERP_UNAVAILABLE."
+                    description: "Set when Success is false, for example PURCHASE_ORDER_REQUIRED, INVALID_LINES, PRODUCT_NOT_FOUND, AMBIGUOUS_PRODUCT, CREDIT_LIMIT_EXCEEDED, PARTNER_BLOCKED, PURCHASE_ORDER_ALREADY_USED, INVALID_DELIVERY_DATE, ERP_BUSY or ERP_UNAVAILABLE."
                     label: "Error Code"
                     is_displayable: False
                     filter_from_agent: False
