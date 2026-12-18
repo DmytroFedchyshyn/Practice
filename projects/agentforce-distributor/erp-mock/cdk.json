@@ -1,0 +1,7 @@
+{
+  "app": "npx tsx bin/erp-mock.ts",
+  "watch": { "include": ["bin/**", "lib/**", "lambda/**"] },
+  "context": {
+    "@aws-cdk/aws-lambda-nodejs:useLatestRuntimeVersion": true
+  }
+}

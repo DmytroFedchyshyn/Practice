@@ -307,3 +307,19 @@ The action caught it and answered `ERP_STOCK_UNAVAILABLE`, so only a debug log o
 Unit tests cannot catch it: `SqlTester` mocks the query. Way out: the user permission `AccessGeniePlatform` on the
 agent's own permission set (D-56).
 
+
+## A fresh AWS account answers bursts with 503, not only 429 (2026-12-18)
+
+The mock ERP's API is throttled at 5 requests a second (bursts of 10), so 30 parallel calls were expected to give
+429 "Too Many Requests". Some came back as 503 "Service Unavailable" instead. The account behind the stack allows
+only **10 concurrent Lambda executions** (`aws lambda get-account-settings`; new accounts start low), and the
+function's `Throttles` metric counted the rejected calls: when Lambda is throttled, API Gateway answers 503. Way out:
+none needed at practice volume; the Apex client treats 429 and 503 alike as "the ERP is busy, try again", and a
+repeated order is safe because of the idempotency key. Lesson: a gateway limit is not the only limit; check the
+account's Lambda concurrency before load tests, and raise it through Service Quotas if a real load needs it.
+
+## `logRetention` on a Lambda is deprecated in CDK and adds a function (2026-12-18)
+
+`cdk synth` warned that `FunctionOptions#logRetention` is deprecated, and the template held an extra Lambda and role
+(`Custom::LogRetention`) that only sets the retention. Way out: an explicit `LogGroup` with `retention` and
+`removalPolicy: DESTROY`, passed as `logGroup`; the extra function is gone and `cdk destroy` removes the logs too.

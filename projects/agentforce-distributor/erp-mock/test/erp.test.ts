@@ -1,0 +1,105 @@
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import {
+    ErpError,
+    checkIdempotencyKey,
+    isOrderNumber,
+    newOrderNumber,
+    parseOrderRequest,
+    priceLines,
+    requestHash
+} from '../lambda/erp';
+
+function errorCode(fn: () => unknown): string {
+    try {
+        fn();
+    } catch (error) {
+        assert.ok(error instanceof ErpError);
+        return error.code;
+    }
+    assert.fail('expected an ErpError');
+}
+
+describe('parseOrderRequest', () => {
+    it('accepts a valid order and fills a missing reference with null', () => {
+        const request = parseOrderRequest({ partnerCode: 'BOR-001', lines: [{ productCode: 'DST-1001', quantity: 2 }] });
+        assert.deepEqual(request, {
+            partnerCode: 'BOR-001',
+            customerReference: null,
+            lines: [{ productCode: 'DST-1001', quantity: 2 }]
+        });
+    });
+
+    it('drops fields it does not know', () => {
+        const request = parseOrderRequest({
+            partnerCode: 'BOR-001',
+            price: 1,
+            lines: [{ productCode: 'DST-1001', quantity: 1, unitPrice: 0.01 }]
+        });
+        assert.deepEqual(request.lines, [{ productCode: 'DST-1001', quantity: 1 }]);
+    });
+
+    it('refuses bad input with a code', () => {
+        assert.equal('INVALID_REQUEST', errorCode(() => parseOrderRequest(null)));
+        assert.equal('INVALID_REQUEST', errorCode(() => parseOrderRequest({ partnerCode: 'bor-1', lines: [] })));
+        assert.equal('INVALID_REQUEST', errorCode(() => parseOrderRequest({ partnerCode: 'BOR-001', lines: [] })));
+        assert.equal(
+            'UNKNOWN_PRODUCT',
+            errorCode(() => parseOrderRequest({ partnerCode: 'BOR-001', lines: [{ productCode: 'X', quantity: 1 }] }))
+        );
+        assert.equal(
+            'INVALID_REQUEST',
+            errorCode(() =>
+                parseOrderRequest({ partnerCode: 'BOR-001', lines: [{ productCode: 'DST-1001', quantity: 1.5 }] })
+            )
+        );
+        assert.equal(
+            'INVALID_REQUEST',
+            errorCode(() =>
+                parseOrderRequest({
+                    partnerCode: 'BOR-001',
+                    lines: [
+                        { productCode: 'DST-1001', quantity: 1 },
+                        { productCode: 'DST-1001', quantity: 2 }
+                    ]
+                })
+            )
+        );
+    });
+});
+
+describe('priceLines', () => {
+    it('prices from the catalogue and rounds to cents', () => {
+        const { lines, totalAmount } = priceLines([
+            { productCode: 'DST-1002', quantity: 3 },
+            { productCode: 'DST-3001', quantity: 7 }
+        ]);
+        assert.equal(268.5, lines[0].lineAmount);
+        assert.equal(131.25, lines[1].lineAmount);
+        assert.equal(399.75, totalAmount);
+    });
+});
+
+describe('idempotency', () => {
+    it('gives the same hash to the same request and another to a changed one', () => {
+        const a = parseOrderRequest({ partnerCode: 'BOR-001', lines: [{ productCode: 'DST-1001', quantity: 2 }] });
+        const b = parseOrderRequest({ partnerCode: 'BOR-001', lines: [{ productCode: 'DST-1001', quantity: 2 }] });
+        const c = parseOrderRequest({ partnerCode: 'BOR-001', lines: [{ productCode: 'DST-1001', quantity: 3 }] });
+        assert.equal(requestHash(a), requestHash(b));
+        assert.notEqual(requestHash(a), requestHash(c));
+    });
+
+    it('requires a usable key', () => {
+        assert.equal('INVALID_IDEMPOTENCY_KEY', errorCode(() => checkIdempotencyKey(undefined)));
+        assert.equal('INVALID_IDEMPOTENCY_KEY', errorCode(() => checkIdempotencyKey('short')));
+        assert.equal('a1b2c3d4-e5f6', checkIdempotencyKey('a1b2c3d4-e5f6'));
+    });
+});
+
+describe('newOrderNumber', () => {
+    it('has the date and a five-character suffix', () => {
+        const number = newOrderNumber(new Date('2026-12-18T10:00:00Z'), () => 0);
+        assert.equal('SO-261218-AAAAA', number);
+        assert.ok(isOrderNumber(number));
+    });
+});

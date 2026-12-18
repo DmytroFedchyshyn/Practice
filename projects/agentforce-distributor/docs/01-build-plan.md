@@ -110,6 +110,17 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
 - [ ] Identity resolution
 - [ ] Segments
 
+## Phase 3b: The agent calls the ERP
+
+- [x] Research: Named and External Credentials, Cognito M2M, costs, expected traps ([research](investigation/06-erp-callout.md))
+- [x] Decide: credit position and sales order, Cognito client credentials, CDK, DynamoDB (D-66)
+- [x] Mock ERP on AWS: CDK stack `DistributorErpMock` in `erp-mock/` (Cognito with resource server and app client, HTTP API with JWT authorizer, Lambda, DynamoDB), seeded credit data, created 2026-12-18 and checked with `curl`: scopes, replay, key reuse, credit limit and its race, blocked partner, throttling
+- [ ] Salesforce: External Credential and Named Credential in the repository; the secret entered on the principal by the owner; principal access on `Distributor_Agent_Access`
+- [ ] Apex: `get_credit_position` (Action → service → ERP client), `HttpCalloutMock` tests
+- [ ] Apex: `create_erp_order` with an idempotency key and the partner's confirmation in the agent
+- [ ] Agent Script: the two actions, preview, then a new version
+- [ ] What went wrong: pitfalls, knowledge base
+
 ## Phase 4: Portal
 
 - [ ] Enable Digital Experiences (irreversible, manual, after approval)

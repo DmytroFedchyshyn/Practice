@@ -89,6 +89,15 @@ never go here: the repository is public.
 - Version 5 (2026-12-13) adds `check_erp_stock`: made in Builder from version 2, then overwritten and committed by
   `sf agent publish` from the repository's script. Active from 2026-12-13 until version 6 (D-54).
 
+## Outside the org
+
+- Mock ERP stack `DistributorErpMock` (2026-12-18, `erp-mock/`), AWS `eu-central-1`, in the owner's second account
+  (CLI profile `portfolio-old`), not the one hosting the owner's sites. Its API and token URLs are CDK outputs
+  (`erp-mock/cdk.out/outputs.json`, not in Git); the app client's secret is read in the AWS console only.
+- ERP data changed by the smoke tests: BOR-001 has 2 test orders (365.40 EUR); KES-002 has 9 (1 328.40 EUR) and only
+  21.60 EUR credit left, so any order of it is refused for credit until the data is reset; MAR-003 is unchanged and
+  blocked. The account allows 10 concurrent Lambda executions.
+
 ## Findings at the start (phase 0)
 
 - Licences are present for the whole plan: Partner Community and Customer Community (5 each), Agentforce Service Agent User, Enhanced Chat User, Data Cloud, Prompt Templates.
