@@ -126,7 +126,7 @@ start_agent agent_router:
 
 subagent orders:
     label: "Orders"
-    description: "Questions about the partner's own orders: status, delivery dates, tracking numbers, warehouses and the products on an order, and an overview of all their orders and returns in figures."
+    description: "Questions about orders the partner has already placed: status, delivery dates, tracking numbers, warehouses and the products on an order, and an overview of all their orders and returns in figures. Not for buying or ordering products now, even when the partner gives their own order number for the new order."
     reasoning:
         instructions: ->
             | Use {!@actions.get_partner_orders} for one order or the most recent orders. Pass the order number the partner gives as they wrote it; leave it empty to list their most recent orders.
@@ -556,7 +556,7 @@ subagent returns:
 
 subagent erp_account:
     label: "ERP Account"
-    description: "The partner's own account: who they are (their name, title, e-mail, phone, company, partner code and tier), their credit in the ERP, live (limit, open balance, how much more they can order, whether they are blocked), and placing a new order in the ERP."
+    description: "The partner's own account: who they are (their name, title, e-mail, phone, company, partner code and tier), their credit in the ERP, live (limit, open balance, how much more they can order, whether they are blocked), and placing a new order in the ERP: the partner needs or wants to order products now (\"треба\", \"хочу замовити\", \"we need\", \"please order\") with quantities, often naming their own purchase order or order number for it."
     reasoning:
         instructions: ->
             | When the partner asks who they are, which company they act for, or for their own details, answer from their profile only: {!@variables.partner_profile} If the profile is empty, say that their details are not available in this chat. Never show the details of another person or company.
