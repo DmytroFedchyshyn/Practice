@@ -1,0 +1,30 @@
+{
+  "name": "distributor-telegram-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Telegram bridge to the Partner Service Agent through the Agentforce Agent API (practice project)",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "synth": "cdk synth --profile portfolio-old",
+    "diff": "cdk diff --profile portfolio-old",
+    "deploy": "cdk deploy --profile portfolio-old",
+    "destroy": "cdk destroy --profile portfolio-old"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.279.0",
+    "constructs": "^10.8.1"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1193.0",
+    "@aws-sdk/client-lambda": "^3.1193.0",
+    "@aws-sdk/client-ssm": "^3.1193.0",
+    "@aws-sdk/lib-dynamodb": "^3.1193.0",
+    "@types/aws-lambda": "^8.10.165",
+    "@types/node": "^22.20.8",
+    "aws-cdk": "^2.1151.0",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}

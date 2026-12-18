@@ -1,0 +1,6 @@
+{
+  "app": "npx tsx bin/telegram-bridge.ts",
+  "context": {
+    "@aws-cdk/aws-lambda-nodejs:useLatestRuntimeVersion": true
+  }
+}
