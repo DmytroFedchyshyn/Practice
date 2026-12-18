@@ -28,9 +28,22 @@ The same SQL run as a plain query (`POST /ssot/query-sql`) gives 8 rows, equal t
 rows. DST-2002 has none available in both warehouses and 40 incoming; DST-1002, DST-2003 and DST-3002 have one empty
 warehouse each.
 
-To find out when creating it: the API spec is not clear about two things. It says the API name must end in `__cio`,
-while its example has no suffix; and it lists `publishScheduleStartDateTime` as required, while the field's own text
-asks for it only with a schedule. The body has the suffix and no start time.
+### Created and run (2026-12-16 and 2026-12-18)
+
+- `POST /ssot/calculated-insights` accepted the body at once: the API name with `__cio`, `NotScheduled` and no start
+  time. The answer listed the dimension and the six measures, all `AGGREGATABLE`, with `queryDialect: ANSI_SQL`.
+- The answer shows `<=` as `&lt;=`; that is only how the text comes back: the empty warehouses are counted right.
+- Status went from `PROCESSING` to `ACTIVE` in about 20 seconds. **An active insight is not run**: its table stayed
+  empty and `lastRunStatus` null for 45 hours.
+- **`sf api request rest` sends no `POST` without a body**: `actions/run` without `-b` answered nothing useful and
+  ran nothing; it wants a body even where the endpoint takes none. With `-b` pointing to a file holding `{}` it answered
+  `success: true` with a `runId`.
+- The run went `PENDING` → `PROCESSING` → `SUCCESS` in about 2½ minutes. The insight is a table, `ERP_Stock_By_Product__cio`,
+  that SQL reads like a DMO; its 8 rows equal the plain query.
+- The Query API for insights works too:
+  `GET /ssot/insight/calculated-insights/ERP_Stock_By_Product__cio?dimensions=product_code__c&measures=available__c,incoming__c&filters=[product_code__c=DST-2002]`.
+- Products with an empty warehouse, by what is left: DST-2002 (0, 40 incoming), DST-2003 (20), DST-3002 (35),
+  DST-1002 (120).
 
 ## Sources
 

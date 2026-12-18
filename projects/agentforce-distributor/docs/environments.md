@@ -63,6 +63,8 @@ never go here: the repository is public.
   PDFs of `data/documents/` as Files, the source for the hand-built search index (D-61).
 - The permission set Data Cloud Salesforce Connector has Query Non Vetoed Files on (2026-12-15, by hand in Setup), so
   the CRM connector can read files.
+- Calculated insight `ERP_Stock_By_Product__cio` (2026-12-16, Connect API), not scheduled: Developer Edition ignores
+  schedules, so it is run by hand (`POST .../actions/run` with the body `{}`). Last run 2026-12-18 (D-64).
 - Data stream `Account_Home` is active since 2026-12-15 (UI); its first run brought all 4 accounts into the Account DMO.
 - Content_Bundle (2026-12-15, UI) added the active data streams `ContentDocument_Home`, `ContentVersion_Home` and
   `ContentDocumentLink_Home`, mapped to the Content Document, Content Document Version and Content Document

@@ -112,6 +112,13 @@ CLI adds `main/default` for a type the folder does not hold yet. Move the file u
 `sf agent publish authoring-bundle` does the same with copies of the agent's Apex, flows, templates and its runtime
 metadata (33 files on 2026-12-16): delete them, the sources are already in the repository.
 
+## A calculated insight is created active, but not run (2026-12-18)
+
+`POST /ssot/calculated-insights` made `ERP_Stock_By_Product__cio` `ACTIVE` within seconds, yet its table stayed empty
+and `lastRunStatus` null for 45 hours: Developer Edition ignores schedules, and creating one does not run it. Start it
+with `POST .../actions/run`. With the CLI that needs a body even though the endpoint takes none: `sf api request rest`
+without `-b` sent nothing, while `-b @empty.json` (holding `{}`) started the run.
+
 ## An Apex Id input is an object of type lightning__recordIdType in Agent Script (2026-11-25)
 
 `sf agent validate authoring-bundle` accepted `"accountId": string` for an `@InvocableVariable` of type `Id`, but

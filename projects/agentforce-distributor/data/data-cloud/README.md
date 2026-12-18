@@ -50,7 +50,8 @@ over that index, limited to the files of the account `Distributor Documents`, wi
 
 The request body of the calculated insight `ERP_Stock_By_Product__cio` (D-64), for `POST /ssot/calculated-insights`:
 one row per product with the ERP stock of all warehouses added up. `POST
-/ssot/calculated-insights/ERP_Stock_By_Product__cio/actions/run` runs it.
+/ssot/calculated-insights/ERP_Stock_By_Product__cio/actions/run` runs it; with the CLI give it a body file holding
+`{}`, as `sf api request rest` sends no `POST` without one.
 
 ## `erp-stock-ingestion-schema.yaml`
 
