@@ -14,6 +14,16 @@
       "filename": "force-app/distributor/genAiPromptTemplates/Answer_From_Documents.genAiPromptTemplate-meta.xml",
       "stringToReplace": "FILES_RETRIEVER",
       "replaceWithEnv": "FILES_RETRIEVER"
+    },
+    {
+      "filename": "force-app/distributor/externalCredentials/Distributor_ERP.externalCredential-meta.xml",
+      "stringToReplace": "ERP_TOKEN_URL",
+      "replaceWithEnv": "ERP_TOKEN_URL"
+    },
+    {
+      "filename": "force-app/distributor/namedCredentials/Distributor_ERP.namedCredential-meta.xml",
+      "stringToReplace": "ERP_API_URL",
+      "replaceWithEnv": "ERP_API_URL"
     }
   ]
 }
