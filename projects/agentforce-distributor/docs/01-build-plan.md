@@ -117,7 +117,10 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
     - [x] Two insights (D-78), `Partner_Order_Summary__cio` (activated orders: count, amount, average, days since
       the last order) and `Partner_Return_Summary__cio` (returns: count, quantity, approved, rejected, open); first
       run equal to the CRM
-    - [ ] Their refresh in `RefreshCalculatedInsightsJob` and an agent action
+    - [x] Their refresh in `RefreshCalculatedInsightsJob` and the action `get_partner_summary` (`GetPartnerSummaryAction`)
+      in the `orders` subagent, deployed; live preview of the local script passed
+    - [ ] Publish and activate the agent version with `get_partner_summary`, together with the partner profile work
+      of the messenger gateway, which changes the same script
 - [ ] Identity resolution
 - [ ] Segments
 

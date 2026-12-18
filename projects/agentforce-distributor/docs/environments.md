@@ -77,8 +77,9 @@ never go here: the repository is public.
 - Calculated insight `ERP_Stock_By_Product__cio` (2026-12-16, Connect API), not scheduled: Developer Edition ignores
   schedules, so it is run by hand (`POST .../actions/run` with the body `{}`). Last run 2026-12-18 (D-64).
 - Calculated insights `Partner_Order_Summary__cio` and `Partner_Return_Summary__cio` (2026-12-18, Connect API, D-78),
-  not scheduled and not yet in `RefreshCalculatedInsightsJob`; created `ACTIVE` with no run, first run started by hand
-  2026-12-18. 3 of the 10 insights of Developer Edition are used.
+  not scheduled; created `ACTIVE` with no run, first run started by hand 2026-12-18. Since the deployment of
+  2026-12-18 `RefreshCalculatedInsightsJob` runs them with `ERP_Stock_By_Product__cio`. 3 of the 10 insights of
+  Developer Edition are used.
 - Data stream `Account_Home` is active since 2026-12-15 (UI); its first run brought all 4 accounts into the Account DMO.
 - CRM data streams `Order_Home` (Engagement, event date `EffectiveDate`), `OrderItem_Home` (Other) and
   `Return_Request_Home` (Engagement, event date `CreatedDate`) are active since 2026-12-18 (Connect API, from

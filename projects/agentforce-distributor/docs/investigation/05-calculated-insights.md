@@ -164,6 +164,26 @@ The partner insight needs orders, order lines and return requests, which were on
   dated 2026-12-17; the plain query gave 1. The insight's `CURRENT_DATE()` may be later than the UTC date; to be
   checked on a run earlier in the UTC day before an agent relies on the exact number.
 
+## `get_partner_summary` (2026-12-18)
+
+- **Read:** `PartnerInsightSelector` joins the two insights in one Data Cloud SQL query
+  (`Partner_Order_Summary__cio o LEFT JOIN Partner_Return_Summary__cio r ON r.account_id__c = o.account_id__c`) with
+  the session's accounts as parameters, so one `SqlTester` mock serves a test. Insights can be joined in a plain query
+  although an insight's own SQL could not take a subquery.
+- **Tests:** without a mock, `sfsqlquery` in a test returned no error, so the "insight unavailable" path is tested
+  with a mocked row whose account is not an ID.
+- **Live preview as Kestrel:** the figures, the return rate (43 per 100) and the order status were right. Asked "how
+  many orders does Borealis Hardware have", the agent first answered with Kestrel's figures as Borealis's. No other
+  partner's data can leave the action, but the answer misled. A line in the `orders` subagent ("both actions read only
+  the partner's own account… never present the partner's figures as another company's") changed it to "your account
+  has 7 activated orders" and, for Marlow and Finch, "I can only show order information for your own account". Agent
+  tests should keep these questions.
+- **Publish refused:** the script in the working tree also held the messenger gateway's unfinished
+  `get_partner_profile`, whose class was not deployed; `sf agent publish authoring-bundle` failed validation and
+  created no version. Version 9 stays active until the two changes are published together.
+- **Where the code is:** the classes, the permission set and the refresh job landed in the gateway work's commit
+  `df1add3`, and the action in the script in `395eead`, both made while the two sessions shared the working tree.
+
 ## Sources
 
 - Salesforce Help: SQL Rules for Calculated Insights; Use SQL to Create Insights (legacy); Legacy SQL Functions for
