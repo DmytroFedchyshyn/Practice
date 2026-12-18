@@ -2,6 +2,9 @@
 # (docs/engineering/code-review-rules.md SEC-06).
 **/profiles/**
 **/settings/**
+# A setting the build itself depends on is deployed from the repository; un-ignore it here with its exact path.
+# Deployment: lets a deploy replace a class while a scheduled job uses it (RefreshCalculatedInsightsJob, OQ-6).
+!force-app/distributor/settings/Deployment.settings-meta.xml
 **/*.profile-meta.xml
 # A profile the build itself owns (for example, the one an external-user licence requires) is
 # deployed only when the project records it under SEC-06; un-ignore it here with its exact path:

@@ -103,6 +103,9 @@ Chosen by the owner: a scheduled Apex job instead of the insight's own schedule,
   settings file from a scratch project (the Setup page is Deployment Settings, "Allow deployments of components when
   corresponding Apex jobs are pending or in progress"). After that the whole folder validated with the job scheduled:
   66 classes, 102 tests. The risk the reference names: a deploy of a class that a running job is using.
+- The setting is kept in the repository: `force-app/distributor/settings/Deployment.settings-meta.xml`. The kit's
+  `.forceignore` ignores every `settings/` folder, so the file is un-ignored by its exact path, as the kit already
+  does for a profile the build owns; a validate then lists it (`Unchanged Settings Deployment`).
 - Considered and not chosen: a run at the end of `tools/ingest-erp-stock.sh` (covers only that script), and a Data
   Cloud-triggered flow on the DMO (fires once per changed row; Developer Edition support unchecked).
 
