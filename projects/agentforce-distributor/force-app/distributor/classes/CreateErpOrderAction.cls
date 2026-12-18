@@ -1,5 +1,5 @@
 /**
- * Agent action: places the partner's order in the ERP in two steps (D-69). First call it with Confirmed false: the
+ * Agent action: places the partner's order in the ERP in two steps (D-71). First call it with Confirmed false: the
  * ERP prices the order and checks credit, nothing is created. Only after the partner agrees, call it again with
  * Confirmed true and the same purchase order number and lines. Thin wrapper over ErpOrderService.
  */

@@ -1,5 +1,5 @@
 /**
- * Rules for an order the agent places in the ERP (D-69), with no database: how the partner's order lines are
+ * Rules for an order the agent places in the ERP (D-71), with no database: how the partner's order lines are
  * written, what a purchase order number may look like, and the idempotency key that makes a repeated order safe.
  */
 public with sharing class ErpOrderRules {

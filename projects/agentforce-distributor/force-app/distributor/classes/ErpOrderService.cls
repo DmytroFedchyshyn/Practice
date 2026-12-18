@@ -1,5 +1,5 @@
 /**
- * Places a partner's order in the ERP in two steps (D-69). Without confirmation it only simulates: the ERP prices
+ * Places a partner's order in the ERP in two steps (D-71). Without confirmation it only simulates: the ERP prices
  * the lines and checks credit, and nothing is created, so the partner sees the total before agreeing. With
  * confirmation it creates the order, keyed by the partner's purchase order number, so asking twice never orders twice.
  *
