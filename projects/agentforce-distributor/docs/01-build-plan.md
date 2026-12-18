@@ -135,7 +135,7 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
 - [x] Decide: Telegram first, through a bridge on AWS and the Agent API; partner tied by a one-time code (D-73)
 - [x] Telegram: bot `@dst_partner_practice_bot` ("Distributor Partner Service (practice)") created 2026-12-18 through the owner's Telegram Web, each message to BotFather after the owner's yes
 - [ ] Telegram: the bot token into AWS (SSM SecureString) by the owner, never in Git or chat
-- [ ] Salesforce: `Messenger_Link__c`, `MessengerLinkService`, REST `MessengerLinkResource`, quick action "Issue Telegram Code", permission set `Distributor_Messenger_Bridge`, External Client App `Distributor_Telegram_Bridge` (D-74); 13 tests pass in a check-only deploy; not deployed; the bridge user not created
+- [ ] Salesforce: `Messenger_Link__c`, `MessengerLinkService`, REST `MessengerLinkResource`, quick action "Issue Telegram Code", permission set `Distributor_Messenger_Bridge`, External Client App `Distributor_Telegram_Bridge` (D-74); deployed 2026-12-18 with 13 tests; the bridge user created (Salesforce licence, Minimum Access, username only in `.env`) and given `Distributor_Messenger_Bridge`
 - [ ] AWS: stack `DistributorTelegramBridge` in `telegram-bridge/` (webhook checked by Telegram's secret token, worker with one Agent API session a chat); 14 tests, synth passes; not deployed
 - [ ] Live test in Telegram: credit, an order with confirmation, an unlinked chat
 - [ ] Slack (Agentforce in Slack, Employee agent), then WhatsApp and Teams after a feasibility check

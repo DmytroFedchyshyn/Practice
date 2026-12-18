@@ -119,6 +119,10 @@ never go here: the repository is public.
 - Telegram bot `@dst_partner_practice_bot` (2026-12-18), created with BotFather in the owner's Telegram account. Its
   token is the owner's and is kept out of Git and chat.
 
+- Telegram bridge in the org (2026-12-18): `Messenger_Link__c`, the link REST resource, quick action "Issue Telegram
+  Code" (not on the page layout yet), External Client App `Distributor_Telegram_Bridge`, and the API-only user
+  "Telegram Bridge" (username only in `.env`) with `Distributor_Messenger_Bridge`. The AWS side is not deployed.
+
 ## Findings at the start (phase 0)
 
 - Licences are present for the whole plan: Partner Community and Customer Community (5 each), Agentforce Service Agent User, Enhanced Chat User, Data Cloud, Prompt Templates.
