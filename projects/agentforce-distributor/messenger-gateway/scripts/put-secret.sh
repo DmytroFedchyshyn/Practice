@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Puts one gateway setting into SSM Parameter Store (account `portfolio-old`) without showing it (D-75).
 #
-#   scripts/put-secret.sh telegram/bot-token                 # from the clipboard (copy it first), stored encrypted
+#   scripts/put-secret.sh telegram/bot-token                 # from the clipboard, or pasted at a hidden prompt
 #   scripts/put-secret.sh salesforce/client-id               # likewise: the External Client App's consumer key
 #   scripts/put-secret.sh salesforce/client-secret           # and its consumer secret
 #   scripts/put-secret.sh telegram/webhook-secret --generate # a new random secret, never shown
 #   scripts/put-secret.sh salesforce/agent-id 0Xx...         # a value that is not secret, on the command line
 #
-# Values never reach the terminal, Git or a log; the clipboard is cleared after reading.
+# Values never show in the terminal, Git or a log; the clipboard is cleared after reading.
 set -euo pipefail
 PROFILE=portfolio-old
 REGION=eu-central-1
@@ -27,8 +27,14 @@ elif [[ -n "${2:-}" ]]; then
 else
     value=$(pbpaste | tr -d '[:space:]')
     printf '' | pbcopy
+    # Nothing in the clipboard: ask for it, hidden like a password (paste with Cmd+V, then Enter).
+    if [[ -z "$value" && -t 0 ]]; then
+        read -rs -p "Paste the value for $name (hidden), then press Enter: " value
+        echo
+        value=$(printf '%s' "$value" | tr -d '[:space:]')
+    fi
 fi
-[[ -n "$value" ]] || { echo "Nothing to store: the clipboard is empty." >&2; exit 2; }
+[[ -n "$value" ]] || { echo "Nothing to store: the clipboard is empty and nothing was pasted." >&2; exit 2; }
 
 # Refuse a value of the wrong kind, so a key copied for one name never lands under another. The message names the
 # kind only, never the value.
