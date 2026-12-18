@@ -4,9 +4,11 @@
  * confirmation it creates the order, keyed by the partner's purchase order number, so asking twice never orders twice.
  *
  * The partner code comes from the partner's own account in user mode; products are matched in user mode as the
- * stock actions do. Nothing is written in Salesforce: the ERP is the system of record for the order.
+ * stock actions do. The ERP is the system of record for the order. It is told the channel and the partner's person
+ * that placed it, when the session knows them, and a created order leaves a completed task on the contact and the
+ * account, so the account team sees it in Salesforce (D-80). A contact of another account is ignored.
  *
- * Bulk-safe for queries: two queries whatever the number of requests; one callout per request.
+ * Bulk-safe: three queries and one insert whatever the number of requests; one callout per request.
  */
 public with sharing class ErpOrderService {
     public static final String SIMULATED = 'SIMULATED';
@@ -18,12 +20,22 @@ public with sharing class ErpOrderService {
         public String purchaseOrder;
         public String lines;
         public Boolean confirmed;
+        /** The partner's person of the session, when known. */
+        public Id contactId;
+        /** The messenger of the session, a value of Messenger_Link__c.Channel__c, when known. */
+        public String channel;
 
         public OrderInput(Id accountId, String purchaseOrder, String lines, Boolean confirmed) {
             this.accountId = accountId;
             this.purchaseOrder = purchaseOrder;
             this.lines = lines;
             this.confirmed = confirmed == true;
+        }
+
+        public OrderInput placedBy(Id contactId, String channel) {
+            this.contactId = contactId;
+            this.channel = channel;
+            return this;
         }
     }
 
@@ -56,11 +68,15 @@ public with sharing class ErpOrderService {
         String purchaseOrder;
         ErpOrderRules.ParsedLines parsed;
         ErpClient.OrderRequest request;
+        Contact placedBy;
     }
+
+    private static DstDml dml = DstDmlProvider.get();
 
     public static List<OrderOutcome> placeOrders(List<OrderInput> inputs) {
         List<Draft> drafts = new List<Draft>();
         Set<Id> accountIds = new Set<Id>();
+        Set<Id> contactIds = new Set<Id>();
         Set<String> codes = new Set<String>();
         List<String> namePatterns = new List<String>();
         for (OrderInput input : inputs) {
@@ -70,6 +86,9 @@ public with sharing class ErpOrderService {
                 continue;
             }
             accountIds.add(input.accountId);
+            if (input.contactId != null) {
+                contactIds.add(input.contactId);
+            }
             for (ErpOrderRules.ParsedLine line : draft.parsed.lines) {
                 codes.add(line.product.toUpperCase());
                 namePatterns.add(ProductMatcher.containsPattern(line.product));
@@ -77,6 +96,7 @@ public with sharing class ErpOrderService {
         }
 
         Map<Id, Account> accounts = AccountSelector.selectPartnerCodesByIds(accountIds);
+        Map<Id, Contact> contacts = ContactSelector.selectProfilesByIds(contactIds);
         List<Product2> candidates = ProductSelector.selectActiveByCodesOrNames(codes, namePatterns);
         List<String> candidateCodes = new List<String>();
         List<String> candidateNames = new List<String>();
@@ -88,13 +108,87 @@ public with sharing class ErpOrderService {
         }
 
         List<OrderOutcome> outcomes = new List<OrderOutcome>();
+        List<Task> tasks = new List<Task>();
         for (Draft draft : drafts) {
             if (draft.refusal == null) {
                 resolve(draft, accounts, candidateCodes, candidateNames);
             }
-            outcomes.add(draft.refusal != null ? draft.refusal : send(draft, nameByCode));
+            if (draft.refusal == null) {
+                tellWhoPlacedIt(draft, contacts);
+            }
+            OrderOutcome outcome = draft.refusal != null ? draft.refusal : send(draft, nameByCode);
+            outcomes.add(outcome);
+            if (outcome.status == CREATED) {
+                tasks.add(taskFor(draft, outcome));
+            }
         }
+        recordInSalesforce(tasks);
         return outcomes;
+    }
+
+    /** Channel and person for the ERP; a channel that is no messenger and a contact of another account are left out. */
+    private static void tellWhoPlacedIt(Draft draft, Map<Id, Contact> contacts) {
+        if (MessengerLinkService.isKnownChannel(draft.input.channel)) {
+            draft.request.channel = draft.input.channel;
+        }
+        Contact person = draft.input.contactId == null ? null : contacts.get(draft.input.contactId);
+        if (person != null && person.AccountId == draft.input.accountId) {
+            draft.placedBy = person;
+            draft.request.placedByContactId = person.Id;
+            draft.request.placedByName = String.isBlank(person.FirstName)
+                ? person.LastName
+                : person.FirstName + ' ' + person.LastName;
+        }
+    }
+
+    @TestVisible
+    private static Task taskFor(Draft draft, OrderOutcome outcome) {
+        String via = String.isBlank(draft.request.channel) ? 'the partner service agent' : draft.request.channel;
+        List<String> lines = new List<String>();
+        for (SummaryLine line : outcome.lines) {
+            lines.add(
+                line.quantity +
+                    ' x ' +
+                    line.productCode +
+                    ' ' +
+                    ErpMessages.money(line.lineAmount, outcome.currencyCode)
+            );
+        }
+        return new Task(
+            WhatId = draft.input.accountId,
+            WhoId = draft.placedBy == null ? null : draft.placedBy.Id,
+            Subject = ('ERP order ' + outcome.orderNumber + ' via ' + via).left(255),
+            Description = ('Placed ' +
+                (draft.placedBy == null ? '' : 'by ' + draft.request.placedByName + ' ') +
+                'through the partner service agent' +
+                (String.isBlank(draft.request.channel) ? '' : ' in ' + draft.request.channel) +
+                '. Purchase order ' +
+                outcome.purchaseOrder +
+                ', total ' +
+                ErpMessages.money(outcome.totalAmount, outcome.currencyCode) +
+                '. Lines: ' +
+                String.join(lines, '; ') +
+                '.')
+                .left(32000),
+            Status = 'Completed',
+            Priority = 'Normal',
+            ActivityDate = Date.today()
+        );
+    }
+
+    /**
+     * The orders are in the ERP already, so a task that cannot be written must not turn them into failures: it is
+     * logged, and the partner still gets the order number.
+     */
+    private static void recordInSalesforce(List<Task> tasks) {
+        if (tasks.isEmpty()) {
+            return;
+        }
+        try {
+            dml.insertAll(tasks, DstDmlMode.USER);
+        } catch (DmlException e) {
+            System.debug(LoggingLevel.ERROR, 'ERP order tasks were not recorded: ' + e.getMessage());
+        }
     }
 
     private static Draft check(OrderInput input) {

@@ -89,6 +89,100 @@ private class ErpOrderServiceTest {
     }
 
     @IsTest
+    static void tellsTheErpWhoPlacedItAndLeavesATask() {
+        Id borealis = DistributorTestData.partnerId('BOR-001');
+        Id olena = DistributorTestData.contactId('olena.hrytsenko@borealis.example.com');
+        ErpCalloutMock mock = new ErpCalloutMock()
+            .order(
+                '/sales-orders',
+                201,
+                'SO-261218-AAAAA',
+                new List<List<Object>>{ new List<Object>{ 'DST-1001', 2, 129.00 } },
+                null
+            );
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        ErpOrderService.OrderOutcome outcome = place(
+            new List<ErpOrderService.OrderInput>{ borealis('PO-7', '2 x DST-1001', true).placedBy(olena, 'Telegram') }
+        )[0];
+
+        Assert.areEqual(ErpOrderService.CREATED, outcome.status, outcome.message);
+        Map<String, Object> body = (Map<String, Object>) JSON.deserializeUntyped(mock.requests[0].getBody());
+        Assert.areEqual('Telegram', body.get('channel'));
+        Map<String, Object> placedBy = (Map<String, Object>) body.get('placedBy');
+        Assert.areEqual(String.valueOf(olena), placedBy.get('contactId'));
+        Assert.areEqual('Olena Hrytsenko', placedBy.get('name'));
+
+        Task task = [SELECT WhoId, WhatId, Subject, Description, Status FROM Task];
+        Assert.areEqual(olena, task.WhoId);
+        Assert.areEqual(borealis, task.WhatId);
+        Assert.areEqual('ERP order SO-261218-AAAAA via Telegram', task.Subject);
+        Assert.areEqual('Completed', task.Status);
+        Assert.isTrue(
+            task.Description.startsWith('Placed by Olena Hrytsenko through the partner service agent in Telegram.'),
+            task.Description
+        );
+        Assert.isTrue(task.Description.contains('PO-7'), task.Description);
+    }
+
+    @IsTest
+    static void leavesOutAContactOfAnotherPartnerAndAChannelThatIsNoMessenger() {
+        Id iryna = DistributorTestData.contactId('iryna.savchuk@kestrel.example.com');
+        ErpCalloutMock mock = new ErpCalloutMock()
+            .order(
+                '/sales-orders',
+                201,
+                'SO-261218-BBBBB',
+                new List<List<Object>>{ new List<Object>{ 'DST-1001', 1, 129.00 } },
+                null
+            );
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        place(new List<ErpOrderService.OrderInput>{ borealis('PO-8', '1 x DST-1001', true).placedBy(iryna, 'Fax') });
+
+        Map<String, Object> body = (Map<String, Object>) JSON.deserializeUntyped(mock.requests[0].getBody());
+        Assert.isFalse(body.containsKey('channel'), 'Fax is no messenger');
+        Assert.isFalse(body.containsKey('placedBy'), 'Iryna works for another partner');
+        Task task = [SELECT WhoId, Subject FROM Task];
+        Assert.isNull(task.WhoId);
+        Assert.areEqual('ERP order SO-261218-BBBBB via the partner service agent', task.Subject);
+    }
+
+    @IsTest
+    static void leavesNoTaskForASimulationOrAReplay() {
+        Id olena = DistributorTestData.contactId('olena.hrytsenko@borealis.example.com');
+        Test.setMock(
+            HttpCalloutMock.class,
+            new ErpCalloutMock()
+                .order(
+                    '/sales-orders/simulate',
+                    200,
+                    null,
+                    new List<List<Object>>{ new List<Object>{ 'DST-1001', 2, 129.00 } },
+                    36000
+                )
+                .order(
+                    '/sales-orders',
+                    200,
+                    'SO-261218-AAAAA',
+                    new List<List<Object>>{ new List<Object>{ 'DST-1001', 2, 129.00 } },
+                    null
+                )
+        );
+
+        List<ErpOrderService.OrderOutcome> outcomes = place(
+            new List<ErpOrderService.OrderInput>{
+                borealis('PO-7', '2 x DST-1001', false).placedBy(olena, 'Telegram'),
+                borealis('PO-7', '2 x DST-1001', true).placedBy(olena, 'Telegram')
+            }
+        );
+
+        Assert.areEqual(ErpOrderService.SIMULATED, outcomes[0].status);
+        Assert.areEqual(ErpOrderService.ALREADY_CREATED, outcomes[1].status);
+        Assert.areEqual(0, [SELECT COUNT() FROM Task]);
+    }
+
+    @IsTest
     static void saysWhenThePurchaseOrderWasAlreadyPlaced() {
         Test.setMock(
             HttpCalloutMock.class,

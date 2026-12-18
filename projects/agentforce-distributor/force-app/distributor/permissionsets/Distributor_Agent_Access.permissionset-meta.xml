@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
     <label>Distributor Agent Access</label>
-    <description>Least access the partner service agent user needs: action classes and flow, read orders, products, stock, contact title, e-mail and phone and partner tier (D-78), create return requests. Record access comes from the Partner Service Agent role.</description>
+    <description>Least access the partner service agent user needs: action classes and flow, read orders, products, stock, contact title, e-mail, phone and partner tier, create return requests and order tasks (D-78, D-80). Record access comes from the role.</description>
     <hasActivationRequired>false</hasActivationRequired>
     <license>Einstein Agent</license>
     <classAccesses>
@@ -177,6 +177,16 @@
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
+        <editable>true</editable>
+        <field>Task.ActivityDate</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Task.Description</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
         <editable>false</editable>
         <field>Warehouse__c.City__c</field>
         <readable>true</readable>
@@ -265,5 +275,9 @@
     <userPermissions>
         <enabled>true</enabled>
         <name>AccessGeniePlatform</name>
+    </userPermissions>
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>EditTask</name>
     </userPermissions>
 </PermissionSet>

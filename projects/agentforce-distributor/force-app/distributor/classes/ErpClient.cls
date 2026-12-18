@@ -48,6 +48,11 @@ public with sharing class ErpClient {
         /** The partner's purchase order number; the ERP keeps it as the customer reference. */
         public String customerReference;
         public List<OrderLine> lines = new List<OrderLine>();
+        /** Where the order came from, for example Telegram (D-80); left out of the body when empty. */
+        public String channel;
+        /** The partner's person who placed it (D-80); left out of the body when empty. */
+        public String placedByContactId;
+        public String placedByName;
     }
 
     public class OrderResult {
@@ -140,15 +145,22 @@ public with sharing class ErpClient {
         if (idempotencyKey != null) {
             request.setHeader('Idempotency-Key', idempotencyKey);
         }
-        request.setBody(
-            JSON.serialize(
-                new Map<String, Object>{
-                    'partnerCode' => order.partnerCode,
-                    'customerReference' => order.customerReference,
-                    'lines' => lines
-                }
-            )
-        );
+        Map<String, Object> payload = new Map<String, Object>{
+            'partnerCode' => order.partnerCode,
+            'customerReference' => order.customerReference,
+            'lines' => lines
+        };
+        // Absent rather than null, so a request without them keeps the body, and the ERP's hash, it always had.
+        if (String.isNotBlank(order.channel)) {
+            payload.put('channel', order.channel);
+        }
+        if (String.isNotBlank(order.placedByContactId)) {
+            payload.put(
+                'placedBy',
+                new Map<String, Object>{ 'contactId' => order.placedByContactId, 'name' => order.placedByName }
+            );
+        }
+        request.setBody(JSON.serialize(payload));
 
         HttpResponse response = send(request);
         if (response == null) {

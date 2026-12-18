@@ -32,6 +32,18 @@ public with sharing class CreateErpOrderAction {
             required=true
         )
         public Boolean confirmed;
+
+        @InvocableVariable(
+            label='Partner Contact ID'
+            description='Salesforce ID of the partner\'s contact the session acts as, empty when the session has none. Comes from the session, never from the partner.'
+        )
+        public String contactId;
+
+        @InvocableVariable(
+            label='Channel'
+            description='The messenger the session comes from, for example Telegram; empty when there is none. Comes from the session, never from the partner.'
+        )
+        public String channel;
     }
 
     public class Response {
@@ -83,11 +95,12 @@ public with sharing class CreateErpOrderAction {
         for (Request request : requests) {
             inputs.add(
                 new ErpOrderService.OrderInput(
-                    request.accountId,
-                    request.purchaseOrder,
-                    request.lines,
-                    request.confirmed
-                )
+                        request.accountId,
+                        request.purchaseOrder,
+                        request.lines,
+                        request.confirmed
+                    )
+                    .placedBy(asId(request.contactId), request.channel)
             );
         }
 
@@ -129,5 +142,18 @@ public with sharing class CreateErpOrderAction {
             );
         }
         return String.join(lines, '\n');
+    }
+
+    /** The session's contact as an Id; an empty or malformed value means no contact. */
+    @TestVisible
+    private static Id asId(String value) {
+        if (String.isBlank(value)) {
+            return null;
+        }
+        try {
+            return Id.valueOf(value);
+        } catch (StringException e) {
+            return null;
+        }
     }
 }

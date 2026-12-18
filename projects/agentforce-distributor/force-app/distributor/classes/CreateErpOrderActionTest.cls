@@ -46,4 +46,14 @@ private class CreateErpOrderActionTest {
         Assert.areEqual('PURCHASE_ORDER_REQUIRED', responses[1].errorCode);
         Assert.isNull(responses[1].orderSummary);
     }
+
+    @IsTest
+    static void readsTheSessionsContactAsAnIdOrNothing() {
+        Id olena = DistributorTestData.contactId('olena.hrytsenko@borealis.example.com');
+
+        Assert.areEqual(olena, CreateErpOrderAction.asId(String.valueOf(olena)));
+        Assert.isNull(CreateErpOrderAction.asId(''));
+        Assert.isNull(CreateErpOrderAction.asId(null));
+        Assert.isNull(CreateErpOrderAction.asId('not an id'));
+    }
 }
