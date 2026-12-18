@@ -104,8 +104,10 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
 - [ ] Calculated insights ([research](investigation/05-calculated-insights.md), D-64):
   - [x] SQL and request body for `ERP_Stock_By_Product__cio`, checked as a plain query
   - [x] Created in the org through the Connect API, run once by hand; its 8 rows equal the query
-  - [ ] Keep it fresh: insights do not run by themselves in this org (OQ-6)
-  - [ ] Let the agent read it ("which products are running out?"): `list_low_stock` deployed (89 tests) and previewed from the script; not published yet (D-65)
+  - [x] Keep it fresh: scheduled Apex `RefreshCalculatedInsightsJob` runs it hourly, since this org ignores insight
+    schedules; the deployment setting it needs is in the repository (OQ-6, D-70)
+  - [x] Let the agent read it ("which products are running out?"): `list_low_stock` in agent version 8, active since
+    2026-12-18 (D-65, D-69)
   - [ ] Partner insight from orders and returns; needs new CRM data streams first
 - [ ] Identity resolution
 - [ ] Segments

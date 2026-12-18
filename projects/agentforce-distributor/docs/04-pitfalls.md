@@ -364,3 +364,14 @@ only shape the wording, and a model may not follow "do not call the action". An 
 AGENT_USER": the script in Git holds the placeholder. `tools/agent-user.sh run sf agent preview start …` fills it for
 the start and strips it again; the later `preview send` and `preview end` calls need no file. The CLI's `--json`
 output of a preview can hold raw control characters that `jq` refuses; Python's `json.loads(..., strict=False)` reads it.
+
+## A scheduled Apex job blocks every deployment of its class (2026-12-18)
+
+After `RefreshCalculatedInsightsJob` was scheduled, a validate of the whole classes folder failed with "This
+schedulable class has jobs pending or in progress", reported on an unrelated class, and the job class alone with
+"This Apex class has asynchronous Apex jobs ... pending or in progress". A deployment of the whole build always
+carries the class, changed or not, so `tools/deploy-build.sh` would fail for everyone working in the org. The org had
+`DeploymentSettings.doesSkipAsyncApexValidation` set to `false`, although the Metadata API reference gives `true` as
+the default. Way out: set it to `true` (Setup → Deployment Settings, "Allow deployments of components when
+corresponding Apex jobs are pending or in progress"), here kept in `force-app/distributor/settings/` and un-ignored
+in `.forceignore` (D-70). The risk left: a deployment of a class that a running job is using at that moment.
