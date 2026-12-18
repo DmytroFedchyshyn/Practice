@@ -1,0 +1,9 @@
+{
+  "apiName": "Partner_Return_Summary__cio",
+  "displayName": "Partner Return Summary",
+  "description": "Return requests of each partner account: count, returned quantity, and how many are approved, rejected or still open.",
+  "definitionType": "CALCULATED_METRIC",
+  "dataSpaceName": "default",
+  "publishScheduleInterval": "NotScheduled",
+  "expression": "SELECT\n  Return_Request__dlm.account_id__c AS account_id__c,\n  COUNT(Return_Request__dlm.return_request_id__c) AS return_count__c,\n  SUM(Return_Request__dlm.quantity__c) AS returned_quantity__c,\n  SUM(CASE WHEN Return_Request__dlm.status__c = 'Approved' THEN 1 ELSE 0 END) AS approved_count__c,\n  SUM(CASE WHEN Return_Request__dlm.status__c = 'Rejected' THEN 1 ELSE 0 END) AS rejected_count__c,\n  SUM(CASE WHEN Return_Request__dlm.status__c NOT IN ('Approved', 'Rejected') THEN 1 ELSE 0 END) AS open_count__c\nFROM Return_Request__dlm\nGROUP BY Return_Request__dlm.account_id__c"
+}

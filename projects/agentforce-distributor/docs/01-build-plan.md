@@ -114,7 +114,10 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
       equal to the CRM
     - [x] Seed data with a different profile per partner (D-77), reseeded; the streams carried the deletes, the DMOs
       hold 33 orders, 66 lines and 6 returns, equal to the CRM
-    - [ ] The insight, its refresh and an agent action
+    - [x] Two insights (D-78), `Partner_Order_Summary__cio` (activated orders: count, amount, average, days since
+      the last order) and `Partner_Return_Summary__cio` (returns: count, quantity, approved, rejected, open); first
+      run equal to the CRM
+    - [ ] Their refresh in `RefreshCalculatedInsightsJob` and an agent action
 - [ ] Identity resolution
 - [ ] Segments
 

@@ -1,0 +1,9 @@
+{
+  "apiName": "Partner_Order_Summary__cio",
+  "displayName": "Partner Order Summary",
+  "description": "Activated orders of each partner account: count, amount, average order and days since the last order.",
+  "definitionType": "CALCULATED_METRIC",
+  "dataSpaceName": "default",
+  "publishScheduleInterval": "NotScheduled",
+  "expression": "SELECT\n  ssot__SalesOrder__dlm.ssot__BillToAccountId__c AS account_id__c,\n  COUNT(ssot__SalesOrder__dlm.ssot__Id__c) AS order_count__c,\n  SUM(ssot__SalesOrder__dlm.ssot__TotalAmount__c) AS order_amount__c,\n  AVG(ssot__SalesOrder__dlm.ssot__TotalAmount__c) AS average_order_amount__c,\n  MIN(DATEDIFF(CURRENT_DATE(), ssot__SalesOrder__dlm.ssot__OrderStartDate__c)) AS days_since_last_order__c\nFROM ssot__SalesOrder__dlm\nWHERE ssot__SalesOrder__dlm.ssot__SalesOrderStatusId__c = 'Activated'\nGROUP BY ssot__SalesOrder__dlm.ssot__BillToAccountId__c"
+}

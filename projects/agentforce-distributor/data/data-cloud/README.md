@@ -53,6 +53,13 @@ one row per product with the ERP stock of all warehouses added up. `POST
 /ssot/calculated-insights/ERP_Stock_By_Product__cio/actions/run` runs it; with the CLI give it a body file holding
 `{}`, as `sf api request rest` sends no `POST` without one.
 
+## `calculated-insight-partner-order-summary.json`, `calculated-insight-partner-return-summary.json`
+
+The request bodies of the partner insights `Partner_Order_Summary__cio` and `Partner_Return_Summary__cio` (D-78), for
+`POST /ssot/calculated-insights`: one row per partner account (`account_id__c`), from the activated orders and from the
+return requests. They read the DMOs of `crm-streams/`, so create those first. A created insight is `ACTIVE` with no run;
+start it with `POST /ssot/calculated-insights/{apiName}/actions/run` and `{}`.
+
 ## `erp-stock-ingestion-schema.yaml`
 
 The OpenAPI 3.0 schema uploaded to the Ingestion API connector (D-58): one object, `erp_stock_level`, with the same

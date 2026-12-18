@@ -138,9 +138,36 @@ The partner insight needs orders, order lines and return requests, which were on
   dated the day before the seed. The seed deletes and recreates every order and return; after one run of the three
   streams the DMOs held exactly the new 33 orders, 66 lines and 6 returns: the CRM connector carries deletes.
 
+## Partner insights (D-78, 2026-12-18)
+
+- **First design:** one insight with the returns grouped per order in a subquery and joined to the activated orders,
+  `MIN(DATEDIFF('day', OrderStartDate, CURRENT_DATE))` for the days since the last order. Run as a plain query
+  (`POST /ssot/query-sql`) it gave exactly the CRM's numbers.
+- **Refused on create:** `POST /ssot/calculated-insights` answered `ENTITY_SAVE_ERROR` with "no viable alternative at
+  input 'MIN(DATEDIFF('day', ...", "Invalid Attribute name return_count, name must be ended with __c" and "Remaining
+  text are not considered the same sql query". Nothing was created. The API's `expression` is the ANSI SQL of the
+  legacy dialect, not Data 360 SQL that `/ssot/query-sql` speaks: a plain query passing proves nothing about an
+  insight. Legacy SQL allows `FROM <DMO> JOIN <DMO>`, no subquery, and Spark functions: `DATEDIFF(end, start)`,
+  `CURRENT_DATE()`.
+- **Two insights:** a direct join of returns to orders would count an order with two returns twice, amount included,
+  so returns got their own insight. Both were accepted at once; every measure is `Number`, the dimension
+  `account_id__c` is `Text`. They were `ACTIVE` with no run until `.../actions/run`; both runs took about 2 minutes.
+- **Result, read with `GET /ssot/insight/calculated-insights/{name}`, equal to the CRM:**
+
+  | Partner | Orders | Amount | Average | Returns | Approved / rejected / open |
+  |---|---|---|---|---|---|
+  | Borealis Hardware | 13 | 16 093.05 | 1 237.93 | 2 | 1 / 0 / 1 |
+  | Kestrel Supply Co | 7 | 6 940.75 | 991.54 | 3 | 1 / 1 / 1 |
+  | Marlow and Finch Trading | 10 | 38 851.15 | 3 885.12 | 1 | 0 / 1 / 0 |
+
+- **Open:** `days_since_last_order__c` is 2 for every partner, run at 21:21 UTC on 2026-12-18 with the last orders
+  dated 2026-12-17; the plain query gave 1. The insight's `CURRENT_DATE()` may be later than the UTC date; to be
+  checked on a run earlier in the UTC day before an agent relies on the exact number.
+
 ## Sources
 
-- Salesforce Help: SQL Rules for Calculated Insights; Data Types for Insights SQL; Create a Calculated Insight with
+- Salesforce Help: SQL Rules for Calculated Insights; Use SQL to Create Insights (legacy); Legacy SQL Functions for
+  Insights; Data Types for Insights SQL; Create a Calculated Insight with
   SQL; Developer Edition Limits and Guidelines for Data 360; Data 360 Limits and Guidelines
 - Data 360 Connect API spec, `cdp-connect-api-Swagger.yaml` (paths `/ssot/calculated-insights*`, `/ssot/data-streams*`,
   `/ssot/data-model-objects*`, `/ssot/data-model-object-mappings*`, `/ssot/connections/{id}/objects/{object}/fields`)
