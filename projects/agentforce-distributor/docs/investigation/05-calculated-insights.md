@@ -95,6 +95,14 @@ Chosen by the owner: a scheduled Apex job instead of the insight's own schedule,
   the query. The insight ran although its source had not changed since the last run.
 - The job's `AsyncApexJob` row stays `Queued` between runs: a scheduled job keeps one row for its next run; read
   `CronTrigger.PreviousFireTime` and `TimesTriggered` to see that it fired.
+- **A scheduled class blocks every deploy that includes it.** A validate of the whole classes folder failed with
+  "This schedulable class has jobs pending or in progress" (reported on another class), and the job class alone with
+  "This Apex class has asynchronous Apex jobs ... pending or in progress". `tools/deploy-build.sh` deploys the whole
+  build folder, so every full deploy would fail. The org had `DeploymentSettings.doesSkipAsyncApexValidation` set to
+  `false`; the Metadata API reference gives `true` as the default. Set to `true` on 2026-12-18 by deploying the
+  settings file from a scratch project (the Setup page is Deployment Settings, "Allow deployments of components when
+  corresponding Apex jobs are pending or in progress"). After that the whole folder validated with the job scheduled:
+  66 classes, 102 tests. The risk the reference names: a deploy of a class that a running job is using.
 - Considered and not chosen: a run at the end of `tools/ingest-erp-stock.sh` (covers only that script), and a Data
   Cloud-triggered flow on the DMO (fires once per changed row; Developer Edition support unchecked).
 
