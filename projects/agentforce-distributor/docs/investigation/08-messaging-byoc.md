@@ -283,6 +283,15 @@ Rough effort: Salesforce setup 1–2 days (much of it first-time clicking), gate
 7. Does the agent's welcome message arrive as an outbound event before the user's first question is answered, and how
    should Telegram show it?
 
+## Phase A result (2026-12-19)
+
+Setup → Messaging Settings, looked at without saving anything: the *Messaging* switch is off; *New Channel* opens
+"Add a Channel" with one native tile, **Enhanced Chat**, and a **Bring Your Own Channel** section ("Don't see the
+Bring Your Own Channel messaging channel you need? … install the managed package … then return to this screen"). No
+WhatsApp, SMS or Facebook tiles. So the BYOC part of the wizard is there, and a tile should appear once a
+`ConversationChannelDefinition` exists in the org; the native social channels are not provisioned. Still unproven:
+whether our own definition (not a managed package's) gets a tile, and whether the channel activates.
+
 ## Proposed phases
 
 | Phase | What | Changes the org? |
