@@ -1,6 +1,7 @@
 // The gateway's one Salesforce connection (D-74, D-75): a client credentials token as the API-only gateway user, the
 // messenger link REST resource, and the Agentforce Agent API. The same for every messenger.
 import type { ChannelName } from './channel';
+import type { Partner } from './rules';
 import type { SalesforceSettings as Secrets } from './secrets';
 
 const AGENT_API = 'https://api.salesforce.com/einstein/ai-agent/v1';
@@ -54,7 +55,12 @@ async function call(secrets: Secrets, url: string, init: RequestInit, timeoutMs 
     throw new SalesforceError(401, 'Salesforce refused the token twice');
 }
 
-export type LinkAnswer = { accountId: string } | { errorCode: string };
+export type LinkAnswer = Partner | { errorCode: string };
+
+/** True when the link resource named a contact: the chat is linked (or was, for an unlink). */
+export function isLinked(answer: LinkAnswer): answer is Partner {
+    return 'contactId' in answer && Boolean(answer.contactId);
+}
 
 /** GET or POST /services/apexrest/messenger-links/v1. */
 export async function linkResource(secrets: Secrets, request: { action: 'find' | 'redeem' | 'unlink'; channel: ChannelName; userHash: string; code?: string }): Promise<LinkAnswer> {
@@ -73,8 +79,11 @@ export async function linkResource(secrets: Secrets, request: { action: 'find' |
     throw new SalesforceError(response.status, `Link resource answered ${response.status}: ${await response.text()}`);
 }
 
-/** Starts an agent session for one partner account; the account comes from the link, never from the chat. */
-export async function startSession(secrets: Secrets, accountId: string, externalSessionKey: string): Promise<{ sessionId: string; welcome: unknown }> {
+/**
+ * Starts an agent session for one partner; the contact and account come from the link, never from the chat. The agent
+ * gets the account only until it declares a variable for the contact.
+ */
+export async function startSession(secrets: Secrets, partner: Partner, externalSessionKey: string): Promise<{ sessionId: string; welcome: unknown }> {
     const response = await call(
         secrets,
         `${AGENT_API}/agents/${secrets.agentId}/sessions`,
@@ -86,7 +95,7 @@ export async function startSession(secrets: Secrets, accountId: string, external
                 instanceConfig: { endpoint: secrets.myDomainUrl },
                 streamingCapabilities: { chunkTypes: ['Text'] },
                 bypassUser: true,
-                variables: [{ name: 'partner_account_id', type: 'Text', value: accountId }]
+                variables: [{ name: 'partner_account_id', type: 'Text', value: partner.accountId }]
             })
         },
         AGENT_TIMEOUT_MS

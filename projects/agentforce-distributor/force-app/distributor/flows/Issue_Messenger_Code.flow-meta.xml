@@ -14,14 +14,14 @@
         </connector>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
-            <name>accountId</name>
+            <name>contactId</name>
             <value>
                 <elementReference>recordId</elementReference>
             </value>
         </inputParameters>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
-    <description>Quick action on Account: issues a one-time code the partner sends from a messenger (Telegram: @dst_partner_practice_bot) to tie it to this account (D-74, D-75). The code is shown once.</description>
+    <description>Quick action on Contact: issues a one-time code the contact sends from a messenger (Telegram: @dst_partner_practice_bot) to tie it to this contact and the contact's partner account (D-74, D-75, D-78). The code is shown once.</description>
     <environments>Default</environments>
     <interviewLabel>Issue Messenger Code {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Issue Messenger Code</label>
@@ -52,7 +52,7 @@
     </start>
     <status>Active</status>
     <variables>
-        <description>The account the quick action runs on.</description>
+        <description>The contact the quick action runs on.</description>
         <name>recordId</name>
         <dataType>String</dataType>
         <isCollection>false</isCollection>

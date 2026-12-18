@@ -66,18 +66,26 @@ export function splitText(text: string, max: number): string[] {
     return pieces.length ? pieces : [''];
 }
 
+/** Who a linked chat acts as (D-78): a partner's contact, and the contact's account at the time of the message. */
+export interface Partner {
+    contactId: string;
+    accountId: string;
+}
+
 export interface ChatState {
     sessionId?: string;
+    contactId?: string;
     accountId?: string;
     lastActivity?: number;
     sequenceId?: number;
 }
 
-/** A session is reused only for the same account and while it is fresh. */
-export function canReuseSession(state: ChatState, accountId: string, now: number): boolean {
+/** A session is reused only for the same contact in the same account and while it is fresh. */
+export function canReuseSession(state: ChatState, partner: Partner, now: number): boolean {
     return Boolean(
         state.sessionId &&
-            state.accountId === accountId &&
+            state.contactId === partner.contactId &&
+            state.accountId === partner.accountId &&
             state.lastActivity !== undefined &&
             now - state.lastActivity < SESSION_IDLE_MS
     );

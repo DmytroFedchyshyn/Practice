@@ -1,11 +1,16 @@
 /**
- * Flow action behind the account's "Issue Messenger Code" button (D-74, D-75): issues a one-time code the partner sends
- * from a messenger to tie it to the account. Thin wrapper over MessengerLinkService.
+ * Flow action behind the contact's "Issue Messenger Code" button (D-74, D-75, D-78): issues a one-time code the contact
+ * sends from a messenger to tie it to the contact and the contact's partner account. Thin wrapper over
+ * MessengerLinkService.
  */
 public with sharing class IssueMessengerCodeAction {
     public class Request {
-        @InvocableVariable(label='Account ID' description='The partner account the chat will act for.' required=true)
-        public Id accountId;
+        @InvocableVariable(
+            label='Contact ID'
+            description='The partner\'s contact the chat will act as, for the contact\'s account.'
+            required=true
+        )
+        public Id contactId;
     }
 
     public class Response {
@@ -24,16 +29,16 @@ public with sharing class IssueMessengerCodeAction {
 
     @InvocableMethod(
         label='Issue Messenger Code'
-        description='Issues a one-time code that ties a partner\'s messenger to the account.'
+        description='Issues a one-time code that ties a messenger to a partner\'s contact.'
         category='Distributor'
     )
     public static List<Response> run(List<Request> requests) {
-        List<Id> accountIds = new List<Id>();
+        List<Id> contactIds = new List<Id>();
         for (Request request : requests) {
-            accountIds.add(request.accountId);
+            contactIds.add(request.contactId);
         }
         List<Response> responses = new List<Response>();
-        for (MessengerLinkService.IssuedCode issued : MessengerLinkService.issueCodes(accountIds)) {
+        for (MessengerLinkService.IssuedCode issued : MessengerLinkService.issueCodes(contactIds)) {
             Response response = new Response();
             response.success = issued.success;
             response.code = issued.code;

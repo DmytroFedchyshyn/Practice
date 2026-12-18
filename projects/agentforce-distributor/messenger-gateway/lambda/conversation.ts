@@ -8,8 +8,8 @@ import type { SQSBatchResponse, SQSEvent } from 'aws-lambda';
 import { adaptersByName } from './channels';
 import type { ChannelName, InboundMessage } from './core/channel';
 import { readSalesforce, type SalesforceSettings } from './core/secrets';
-import { endSession, linkResource, SalesforceError, sendMessage, startSession } from './core/salesforce';
-import { agentText, asLinkCode, botText, canReuseSession, commandOf, MAX_CODE_ATTEMPTS_PER_HOUR, type ChatState } from './core/rules';
+import { endSession, isLinked, linkResource, SalesforceError, sendMessage, startSession } from './core/salesforce';
+import { agentText, asLinkCode, botText, canReuseSession, commandOf, MAX_CODE_ATTEMPTS_PER_HOUR, type ChatState, type Partner } from './core/rules';
 
 const db = DynamoDBDocumentClient.from(new DynamoDBClient({}));
 const TABLE = process.env.TABLE_NAME as string;
@@ -46,7 +46,7 @@ async function handle(message: InboundMessage): Promise<void> {
         if (command === 'unlink') {
             await forgetSession(salesforce, channel, userHash);
             const answer = await linkResource(salesforce, { action: 'unlink', channel, userHash });
-            await reply(botText('accountId' in answer ? 'unlinked' : 'notLinkedYet', lang));
+            await reply(botText(isLinked(answer) ? 'unlinked' : 'notLinkedYet', lang));
             outcome = 'unlink';
             return;
         }
@@ -58,9 +58,9 @@ async function handle(message: InboundMessage): Promise<void> {
         }
 
         // A linked user talks to the agent; only an unlinked user's message is read as a code, so a word that looks
-        // like one never relinks anybody (/unlink first to move to another account).
+        // like one never relinks anybody (/unlink first to move to another contact).
         const link = await linkResource(salesforce, { action: 'find', channel, userHash });
-        if (!('accountId' in link)) {
+        if (!isLinked(link)) {
             const code = asLinkCode(message.text);
             if (code) {
                 outcome = await redeem(salesforce, channel, userHash, code, reply, lang);
@@ -72,7 +72,7 @@ async function handle(message: InboundMessage): Promise<void> {
         }
 
         await adapter.showTyping(message.replyTo);
-        const answer = await converse(salesforce, channel, userHash, link.accountId, message.text);
+        const answer = await converse(salesforce, channel, userHash, { contactId: link.contactId, accountId: link.accountId }, message.text);
         await reply(answer || botText('error', lang));
     } catch (error) {
         outcome = 'error';
@@ -103,7 +103,7 @@ async function redeem(
         return 'code-throttled';
     }
     const answer = await linkResource(salesforce, { action: 'redeem', channel, userHash, code });
-    if ('accountId' in answer) {
+    if (isLinked(answer)) {
         await db.send(new DeleteCommand({ TableName: TABLE, Key: key }));
         await forgetSession(salesforce, channel, userHash);
         await reply(botText('linked', lang));
@@ -121,19 +121,19 @@ async function redeem(
     return 'bad-code';
 }
 
-/** Sends the text in the user's session, starting one when there is none, it is stale, or the account changed. */
-async function converse(salesforce: SalesforceSettings, channel: ChannelName, userHash: string, accountId: string, text: string): Promise<string> {
+/** Sends the text in the user's session, starting one when there is none, it is stale, or the contact or account changed. */
+async function converse(salesforce: SalesforceSettings, channel: ChannelName, userHash: string, partner: Partner, text: string): Promise<string> {
     const key = chatKey(channel, userHash);
     const { Item } = await db.send(new GetCommand({ TableName: TABLE, Key: key }));
     let state = (Item ?? {}) as ChatState;
 
     for (let attempt = 0; attempt < 2; attempt++) {
-        if (!canReuseSession(state, accountId, Date.now())) {
+        if (!canReuseSession(state, partner, Date.now())) {
             if (state.sessionId) {
                 await endSession(salesforce, state.sessionId);
             }
-            const session = await startSession(salesforce, accountId, randomUUID());
-            state = { sessionId: session.sessionId, accountId, sequenceId: 0 };
+            const session = await startSession(salesforce, partner, randomUUID());
+            state = { sessionId: session.sessionId, contactId: partner.contactId, accountId: partner.accountId, sequenceId: 0 };
         }
         const sequenceId = (state.sequenceId ?? 0) + 1;
         try {

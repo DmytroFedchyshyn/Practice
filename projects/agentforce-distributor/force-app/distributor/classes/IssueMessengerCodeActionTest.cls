@@ -8,7 +8,7 @@ private class IssueMessengerCodeActionTest {
     @IsTest
     static void issuesACodePerRequestInOrder() {
         IssueMessengerCodeAction.Request known = new IssueMessengerCodeAction.Request();
-        known.accountId = DistributorTestData.partnerId('BOR-001');
+        known.contactId = DistributorTestData.contactId('olena.hrytsenko@borealis.example.com');
         IssueMessengerCodeAction.Request empty = new IssueMessengerCodeAction.Request();
 
         List<IssueMessengerCodeAction.Response> responses;

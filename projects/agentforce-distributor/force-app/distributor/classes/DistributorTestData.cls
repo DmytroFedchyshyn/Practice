@@ -26,6 +26,11 @@ public class DistributorTestData {
         return [SELECT Id FROM Account WHERE Partner_Code__c = :partnerCode].Id;
     }
 
+    /** A partner's contact from the seed data, by e-mail. */
+    public static Id contactId(String email) {
+        return [SELECT Id FROM Contact WHERE Email = :email].Id;
+    }
+
     /** The most recently delivered order of a partner (inside the return window in seed data). */
     public static Order recentDeliveredOrder(String partnerCode) {
         return deliveredOrder(partnerCode, 'DESC');

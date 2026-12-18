@@ -2,19 +2,19 @@
  * REST entry point for the messenger gateway (D-74, D-75): /services/apexrest/messenger-links/v1. The channel is a
  * value of Messenger_Link__c.Channel__c, for example Telegram.
  *
- *   GET  ?channel=Telegram&userHash=<sha256 of the chat id>           which account the chat acts for
+ *   GET  ?channel=Telegram&userHash=<sha256 of the chat id>           which contact and account the chat acts for
  *   POST {"action":"redeem","channel":"Telegram","userHash":"…","code":"…"}   link the chat with a one-time code
  *   POST {"action":"unlink","channel":"Telegram","userHash":"…"}              revoke the chat's link
  *
- * Answers {"accountId":"…"} with 200, or {"errorCode":"…"} with 400 (INVALID_REQUEST, INVALID_OR_EXPIRED_CODE) or
- * 404 (NOT_LINKED). Called by the gateway's API-only user only.
+ * Answers {"contactId":"…","accountId":"…"} with 200 (D-78), or {"errorCode":"…"} with 400 (INVALID_REQUEST,
+ * INVALID_OR_EXPIRED_CODE) or 404 (NOT_LINKED). Called by the gateway's API-only user only.
  */
 @RestResource(urlMapping='/messenger-links/v1')
 global with sharing class MessengerLinkResource {
     @HttpGet
     global static void lookUp() {
         RestRequest request = RestContext.request;
-        respond(MessengerLinkService.findAccount(request.params.get('channel'), request.params.get('userHash')));
+        respond(MessengerLinkService.findLink(request.params.get('channel'), request.params.get('userHash')));
     }
 
     @HttpPost
@@ -54,7 +54,9 @@ global with sharing class MessengerLinkResource {
         if (result.success) {
             response.statusCode = 200;
             response.responseBody = Blob.valueOf(
-                JSON.serialize(new Map<String, Object>{ 'accountId' => result.accountId })
+                JSON.serialize(
+                    new Map<String, Object>{ 'contactId' => result.contactId, 'accountId' => result.accountId }
+                )
             );
             return;
         }

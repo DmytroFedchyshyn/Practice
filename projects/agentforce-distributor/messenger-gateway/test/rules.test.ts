@@ -80,13 +80,17 @@ describe('splitText', () => {
 
 describe('canReuseSession', () => {
     const now = 1_000_000_000;
-    it('reuses a fresh session of the same account', () => {
-        assert.equal(canReuseSession({ sessionId: 's', accountId: 'A', lastActivity: now - 1000 }, 'A', now), true);
+    const olena = { contactId: 'C1', accountId: 'A' };
+    it('reuses a fresh session of the same contact in the same account', () => {
+        assert.equal(canReuseSession({ sessionId: 's', contactId: 'C1', accountId: 'A', lastActivity: now - 1000 }, olena, now), true);
     });
-    it('starts again for another account, a stale session or none', () => {
-        assert.equal(canReuseSession({ sessionId: 's', accountId: 'A', lastActivity: now }, 'B', now), false);
-        assert.equal(canReuseSession({ sessionId: 's', accountId: 'A', lastActivity: now - SESSION_IDLE_MS }, 'A', now), false);
-        assert.equal(canReuseSession({}, 'A', now), false);
+    it('starts again for another contact, another account, a stale session or none', () => {
+        const fresh = { sessionId: 's', contactId: 'C1', accountId: 'A', lastActivity: now };
+        assert.equal(canReuseSession(fresh, { contactId: 'C2', accountId: 'A' }, now), false);
+        assert.equal(canReuseSession(fresh, { contactId: 'C1', accountId: 'B' }, now), false);
+        assert.equal(canReuseSession({ ...fresh, lastActivity: now - SESSION_IDLE_MS }, olena, now), false);
+        assert.equal(canReuseSession({ sessionId: 's', accountId: 'A', lastActivity: now }, olena, now), false, 'a session from before contacts');
+        assert.equal(canReuseSession({}, olena, now), false);
     });
 });
 

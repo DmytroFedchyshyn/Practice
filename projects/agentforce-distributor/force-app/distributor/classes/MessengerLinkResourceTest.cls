@@ -26,11 +26,12 @@ private class MessengerLinkResourceTest {
     @IsTest
     static void redeemsLooksUpAndUnlinks() {
         Id borealis = DistributorTestData.partnerId('BOR-001');
+        Id olena = DistributorTestData.contactId('olena.hrytsenko@borealis.example.com');
         String chat = MessengerLinkRules.hash('1001');
         List<RestResponse> responses = new List<RestResponse>();
 
         System.runAs(DistributorTestData.dataAdmin()) {
-            String code = MessengerLinkService.issueCodes(new List<Id>{ borealis })[0].code;
+            String code = MessengerLinkService.issueCodes(new List<Id>{ olena })[0].code;
             responses.add(
                 call(
                     'POST',
@@ -62,6 +63,7 @@ private class MessengerLinkResourceTest {
         Map<String, Object> linked = (Map<String, Object>) JSON.deserializeUntyped(
             responses[1].responseBody.toString()
         );
+        Assert.areEqual(String.valueOf(olena), linked.get('contactId'));
         Assert.areEqual(String.valueOf(borealis), linked.get('accountId'));
         Assert.areEqual(200, responses[2].statusCode);
         Assert.areEqual(404, responses[3].statusCode);

@@ -2,6 +2,8 @@
 private class MessengerLinkServiceTest {
     private static final String TELEGRAM = 'Telegram';
     private static final String BRIDGE_USER_LAST_NAME = 'Messenger Gateway Test';
+    private static final String OLENA = 'olena.hrytsenko@borealis.example.com';
+    private static final String IRYNA = 'iryna.savchuk@kestrel.example.com';
 
     @TestSetup
     static void setUp() {
@@ -30,31 +32,34 @@ private class MessengerLinkServiceTest {
         return [SELECT Id FROM User WHERE LastName = :BRIDGE_USER_LAST_NAME LIMIT 1];
     }
 
-    private static String issueAs(User manager, Id accountId) {
+    private static String issueAs(User manager, Id contactId) {
         MessengerLinkService.IssuedCode issued;
         System.runAs(manager) {
-            issued = MessengerLinkService.issueCodes(new List<Id>{ accountId })[0];
+            issued = MessengerLinkService.issueCodes(new List<Id>{ contactId })[0];
         }
         Assert.isTrue(issued.success, 'Message: ' + issued.message);
         return issued.code;
     }
 
     @IsTest
-    static void linksAChatWithTheCodeAndFindsItsAccount() {
+    static void linksAChatWithTheCodeAndFindsItsContactAndAccount() {
         Id borealis = DistributorTestData.partnerId('BOR-001');
-        String code = issueAs(DistributorTestData.dataAdmin(), borealis);
+        Id olena = DistributorTestData.contactId(OLENA);
+        String code = issueAs(DistributorTestData.dataAdmin(), olena);
         String chat = MessengerLinkRules.hash('1001');
 
         MessengerLinkService.LinkResult redeemed;
         MessengerLinkService.LinkResult found;
         System.runAs(bridgeUser()) {
             redeemed = MessengerLinkService.redeem(TELEGRAM, chat, code.toLowerCase());
-            found = MessengerLinkService.findAccount(TELEGRAM, chat);
+            found = MessengerLinkService.findLink(TELEGRAM, chat);
         }
 
         Assert.isTrue(redeemed.success, 'Error: ' + redeemed.errorCode);
+        Assert.areEqual(olena, redeemed.contactId);
         Assert.areEqual(borealis, redeemed.accountId);
-        Assert.areEqual(borealis, found.accountId);
+        Assert.areEqual(olena, found.contactId);
+        Assert.areEqual(borealis, found.accountId, 'The bridge reads the account without access to contacts');
         Messenger_Link__c link = [
             SELECT Status__c, Code_Hash__c, External_User_Hash__c, Linked_At__c
             FROM Messenger_Link__c
@@ -67,7 +72,7 @@ private class MessengerLinkServiceTest {
 
     @IsTest
     static void storesOnlyTheHashOfTheCode() {
-        String code = issueAs(DistributorTestData.dataAdmin(), DistributorTestData.partnerId('BOR-001'));
+        String code = issueAs(DistributorTestData.dataAdmin(), DistributorTestData.contactId(OLENA));
 
         Messenger_Link__c link = [SELECT Status__c, Code_Hash__c, Code_Expires_At__c FROM Messenger_Link__c];
         Assert.areEqual('Pending', link.Status__c);
@@ -77,8 +82,8 @@ private class MessengerLinkServiceTest {
 
     @IsTest
     static void refusesAUsedAWrongAndAnExpiredCodeAlike() {
-        String code = issueAs(DistributorTestData.dataAdmin(), DistributorTestData.partnerId('BOR-001'));
-        String expired = issueAs(DistributorTestData.dataAdmin(), DistributorTestData.partnerId('KES-002'));
+        String code = issueAs(DistributorTestData.dataAdmin(), DistributorTestData.contactId(OLENA));
+        String expired = issueAs(DistributorTestData.dataAdmin(), DistributorTestData.contactId(IRYNA));
         Messenger_Link__c old = [
             SELECT Id
             FROM Messenger_Link__c
@@ -103,25 +108,26 @@ private class MessengerLinkServiceTest {
     }
 
     @IsTest
-    static void movesAChatToTheAccountOfItsNewCode() {
-        String first = issueAs(DistributorTestData.dataAdmin(), DistributorTestData.partnerId('BOR-001'));
-        String second = issueAs(DistributorTestData.dataAdmin(), DistributorTestData.partnerId('KES-002'));
+    static void movesAChatToTheContactOfItsNewCode() {
+        String first = issueAs(DistributorTestData.dataAdmin(), DistributorTestData.contactId(OLENA));
+        String second = issueAs(DistributorTestData.dataAdmin(), DistributorTestData.contactId(IRYNA));
         String chat = MessengerLinkRules.hash('1001');
 
         MessengerLinkService.LinkResult found;
         System.runAs(bridgeUser()) {
             MessengerLinkService.redeem(TELEGRAM, chat, first);
             MessengerLinkService.redeem(TELEGRAM, chat, second);
-            found = MessengerLinkService.findAccount(TELEGRAM, chat);
+            found = MessengerLinkService.findLink(TELEGRAM, chat);
         }
 
+        Assert.areEqual(DistributorTestData.contactId(IRYNA), found.contactId);
         Assert.areEqual(DistributorTestData.partnerId('KES-002'), found.accountId);
         Assert.areEqual(1, [SELECT COUNT() FROM Messenger_Link__c WHERE Status__c = 'Revoked']);
     }
 
     @IsTest
     static void unlinksAChat() {
-        String code = issueAs(DistributorTestData.dataAdmin(), DistributorTestData.partnerId('BOR-001'));
+        String code = issueAs(DistributorTestData.dataAdmin(), DistributorTestData.contactId(OLENA));
         String chat = MessengerLinkRules.hash('1001');
 
         MessengerLinkService.LinkResult unlinked;
@@ -130,7 +136,7 @@ private class MessengerLinkServiceTest {
         System.runAs(bridgeUser()) {
             MessengerLinkService.redeem(TELEGRAM, chat, code);
             unlinked = MessengerLinkService.unlink(TELEGRAM, chat);
-            afterwards = MessengerLinkService.findAccount(TELEGRAM, chat);
+            afterwards = MessengerLinkService.findLink(TELEGRAM, chat);
             again = MessengerLinkService.unlink(TELEGRAM, chat);
         }
 
@@ -140,17 +146,61 @@ private class MessengerLinkServiceTest {
     }
 
     @IsTest
-    static void issuesNoCodeForAnAccountItCannotSee() {
-        Id missing = Account.SObjectType.getDescribe().getKeyPrefix() + '000000000000';
+    static void issuesNoCodeForAContactItCannotSeeOrOneOutsideAPartner() {
+        Id missing = Contact.SObjectType.getDescribe().getKeyPrefix() + '000000000000';
+        Contact loose = new Contact(LastName = 'Without Account', Email = 'loose@example.com');
+        insert loose;
 
         List<MessengerLinkService.IssuedCode> issued;
         System.runAs(DistributorTestData.dataAdmin()) {
-            issued = MessengerLinkService.issueCodes(new List<Id>{ missing, null });
+            issued = MessengerLinkService.issueCodes(new List<Id>{ missing, null, loose.Id });
         }
 
-        Assert.areEqual('ACCOUNT_NOT_FOUND', issued[0].errorCode);
-        Assert.areEqual('ACCOUNT_NOT_FOUND', issued[1].errorCode);
+        Assert.areEqual('CONTACT_NOT_FOUND', issued[0].errorCode);
+        Assert.areEqual('CONTACT_NOT_FOUND', issued[1].errorCode);
+        Assert.areEqual('NOT_A_PARTNER_CONTACT', issued[2].errorCode);
         Assert.areEqual(0, [SELECT COUNT() FROM Messenger_Link__c]);
+    }
+
+    @IsTest
+    static void followsTheContactToItsCurrentAccountAndStopsWithoutOne() {
+        Id olena = DistributorTestData.contactId(OLENA);
+        String code = issueAs(DistributorTestData.dataAdmin(), olena);
+        String chat = MessengerLinkRules.hash('1001');
+        System.runAs(bridgeUser()) {
+            MessengerLinkService.redeem(TELEGRAM, chat, code);
+        }
+
+        update new Contact(Id = olena, AccountId = DistributorTestData.partnerId('KES-002'));
+        MessengerLinkService.LinkResult moved;
+        System.runAs(bridgeUser()) {
+            moved = MessengerLinkService.findLink(TELEGRAM, chat);
+        }
+        update new Contact(Id = olena, AccountId = null);
+        MessengerLinkService.LinkResult orphaned;
+        MessengerLinkService.LinkResult unlinked;
+        System.runAs(bridgeUser()) {
+            orphaned = MessengerLinkService.findLink(TELEGRAM, chat);
+            unlinked = MessengerLinkService.unlink(TELEGRAM, chat);
+        }
+
+        Assert.areEqual(DistributorTestData.partnerId('KES-002'), moved.accountId);
+        Assert.areEqual('NOT_LINKED', orphaned.errorCode, 'A contact without an account acts for no one');
+        Assert.isTrue(unlinked.success, 'Such a chat can still be unlinked');
+    }
+
+    @IsTest
+    static void refusesTheCodeOfAContactThatLostItsAccount() {
+        Id olena = DistributorTestData.contactId(OLENA);
+        String code = issueAs(DistributorTestData.dataAdmin(), olena);
+        update new Contact(Id = olena, AccountId = null);
+
+        MessengerLinkService.LinkResult redeemed;
+        System.runAs(bridgeUser()) {
+            redeemed = MessengerLinkService.redeem(TELEGRAM, MessengerLinkRules.hash('1001'), code);
+        }
+
+        Assert.areEqual('INVALID_OR_EXPIRED_CODE', redeemed.errorCode);
     }
 
     @IsTest
@@ -159,7 +209,7 @@ private class MessengerLinkServiceTest {
         Assert.isFalse(MessengerLinkService.isKnownChannel('Fax'));
         Assert.isFalse(MessengerLinkService.isKnownChannel(null));
 
-        String code = issueAs(DistributorTestData.dataAdmin(), DistributorTestData.partnerId('BOR-001'));
+        String code = issueAs(DistributorTestData.dataAdmin(), DistributorTestData.contactId(OLENA));
         Assert.isNull([SELECT Channel__c FROM Messenger_Link__c].Channel__c, 'A code is not tied to a messenger');
         System.runAs(bridgeUser()) {
             Assert.areEqual(

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contact__c</fullName>
+    <label>Partner Contact</label>
+    <description>The person the chat belongs to (D-78). The partner account is always the contact's current account (Partner_Account_Id__c), never stored apart.</description>
+    <type>Lookup</type>
+    <referenceTo>Contact</referenceTo>
+    <relationshipLabel>Messenger Connections</relationshipLabel>
+    <relationshipName>Messenger_Connections</relationshipName>
+    <required>true</required>
+    <deleteConstraint>Restrict</deleteConstraint>
+</CustomField>

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
-    <label>Messenger Link</label>
-    <pluralLabel>Messenger Links</pluralLabel>
-    <description>Ties a messenger user (Telegram first) to a partner account (D-73, D-74, D-75). Created Pending with the hash of a one-time code; the bridge activates it with the hash of the chat id. Neither the code nor the chat id is stored in clear.</description>
+    <label>Messenger Connection</label>
+    <pluralLabel>Messenger Connections</pluralLabel>
+    <description>Ties a messenger user (Telegram first) to a partner contact, and through the contact to its account (D-73, D-74, D-75, D-78). Created Pending with the hash of a one-time code; the bridge activates it with the hash of the chat id. Neither the code nor the chat id is stored in clear.</description>
     <deploymentStatus>Deployed</deploymentStatus>
     <sharingModel>Private</sharingModel>
     <externalSharingModel>Private</externalSharingModel>
@@ -15,7 +15,7 @@
     <enableStreamingApi>true</enableStreamingApi>
     <startsWith>Consonant</startsWith>
     <nameField>
-        <label>Messenger Link Number</label>
+        <label>Messenger Connection Number</label>
         <type>AutoNumber</type>
         <displayFormat>ML-{00000}</displayFormat>
     </nameField>
