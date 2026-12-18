@@ -45,14 +45,31 @@ warehouse each.
 - Products with an empty warehouse, by what is left: DST-2002 (0, 40 incoming), DST-2003 (20), DST-3002 (35),
   DST-1002 (120).
 
-## The agent reads the insight (2026-12-18, not deployed yet)
+## The agent reads the insight (2026-12-18)
 
 - `ErpStockInsightSelector` reads the insight with `sfsqlquery`, like `ErpStockSelector` reads the DMO; `LowStockService`
   applies the rule of D-65 and takes the product names from `Product2`; `ListLowStockAction` gives the agent one line
   per product. Unit tests mock the insight's rows with `sfsqlquery.SqlTester` (`ErpStockInsightMocks`).
 - `sf project deploy validate` with all local tests: 89 passed; coverage 100 % for the selector and the action, 91 % for
   the service (its `catch` is not reachable from a unit test, as with the DMO).
-- Not known yet: whether the agent user's data space reaches an insight as it reaches a DMO.
+- Deployed the same day (7 classes, `Distributor_Agent_Access` changed, 89 tests). **The agent user reads the insight
+  through the same data space and permissions as the DMO**: nothing had to be added.
+
+Live preview of the script, as the agent user:
+
+| Question | First script | After the instruction fix |
+|---|---|---|
+| Which products are running out? | `list_low_stock`, 5 products, right | the same, now with the reason for each |
+| Running out, counting fewer than 10 (Ukrainian) | threshold 10; listed 20, 35 and 120 without saying why | threshold 9; says the three are listed for an empty warehouse |
+| When is the torque wrench back? | `check_erp_stock`: 40 to CEN on 18 December | – |
+| Anything below 200 units? | **`check_product_stock` with "200"**: matched the name "40-200 Nm", answer wrong | `list_low_stock` with 199: the 5 products under 200 |
+| Units of DST-1003 to order now | – | `check_product_stock`: 17 (2 + 15), unchanged |
+
+- The fix is in the Stock instructions: questions about "fewer than N units" go to `list_low_stock`, never to
+  `check_product_stock`; "fewer than 10" is 9 and "10 or fewer" is 10; each product is read out with its reason.
+- `check_product_stock` matches a name by substring, so a number can find a product whose name holds it.
+- After a Ukrainian question in the same session, the English question "Is anything below 200 units?" was answered
+  in Ukrainian. On 2026-12-16 a switch the other way worked; not looked into further.
 
 ## Sources
 
