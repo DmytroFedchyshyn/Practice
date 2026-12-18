@@ -35,6 +35,10 @@ variables:
         label: "Partner Language"
         description: "The language of the partner's messenger, as a code such as uk or en. Set by the session; empty when the channel does not know it."
         visibility: "External"
+    conversation_channel: mutable string = ""
+        label: "Conversation Channel"
+        description: "The messenger the session comes from, for example Telegram (D-80). Set by the session — the messenger gateway — never from the conversation."
+        visibility: "External"
     partner_first_name: mutable string = ""
         label: "Partner First Name"
         description: "First name of the partner's person, read once per session by Get Partner Profile, for the greeting."
@@ -575,6 +579,8 @@ subagent erp_account:
                 with purchaseOrder = ...
                 with lines = ...
                 with confirmed = ...
+                with contactId = @variables.partner_contact_id
+                with channel = @variables.conversation_channel
     actions:
         get_credit_position:
             description: "Reads the partner's credit limit, open balance and available credit live from the ERP, and whether the ERP blocks new orders."
@@ -639,6 +645,16 @@ subagent erp_account:
                     label: "Confirmed"
                     is_required: True
                     is_user_input: True
+                "contactId": string
+                    description: "ID of the partner's contact the session acts as; empty when the session has none."
+                    label: "Partner Contact ID"
+                    is_required: False
+                    is_user_input: False
+                "channel": string
+                    description: "The messenger the session comes from, for example Telegram; empty when there is none."
+                    label: "Channel"
+                    is_required: False
+                    is_user_input: False
             outputs:
                 "success": boolean
                     description: "True when the ERP priced the order (Status SIMULATED) or holds it (CREATED or ALREADY_CREATED)."
