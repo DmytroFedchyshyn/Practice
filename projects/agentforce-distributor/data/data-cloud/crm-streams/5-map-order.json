@@ -1,0 +1,38 @@
+{
+  "sourceEntityDeveloperName": "Order_Home__dll",
+  "targetEntityDeveloperName": "ssot__SalesOrder__dlm",
+  "fieldMapping": [
+    {
+      "sourceFieldDeveloperName": "Id__c",
+      "targetFieldDeveloperName": "ssot__Id__c"
+    },
+    {
+      "sourceFieldDeveloperName": "AccountId__c",
+      "targetFieldDeveloperName": "ssot__BillToAccountId__c"
+    },
+    {
+      "sourceFieldDeveloperName": "OrderNumber__c",
+      "targetFieldDeveloperName": "ssot__OrderNumber__c"
+    },
+    {
+      "sourceFieldDeveloperName": "Status__c",
+      "targetFieldDeveloperName": "ssot__SalesOrderStatusId__c"
+    },
+    {
+      "sourceFieldDeveloperName": "EffectiveDate__c",
+      "targetFieldDeveloperName": "ssot__OrderStartDate__c"
+    },
+    {
+      "sourceFieldDeveloperName": "TotalAmount__c",
+      "targetFieldDeveloperName": "ssot__TotalAmount__c"
+    },
+    {
+      "sourceFieldDeveloperName": "CreatedDate__c",
+      "targetFieldDeveloperName": "ssot__CreatedDate__c"
+    },
+    {
+      "sourceFieldDeveloperName": "LastModifiedDate__c",
+      "targetFieldDeveloperName": "ssot__LastModifiedDate__c"
+    }
+  ]
+}

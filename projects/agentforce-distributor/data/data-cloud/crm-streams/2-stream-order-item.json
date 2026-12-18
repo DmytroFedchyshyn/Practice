@@ -1,0 +1,126 @@
+{
+  "name": "OrderItem_Home",
+  "label": "OrderItem_Home",
+  "datastreamType": "SFDC",
+  "datasource": "Salesforce_Home",
+  "dataAccessMode": "Ingest",
+  "connectorInfo": {
+    "connectorType": "SalesforceDotCom",
+    "connectorDetails": {
+      "name": "SalesforceDotCom_Home",
+      "sourceObject": "OrderItem"
+    }
+  },
+  "refreshConfig": {
+    "refreshMode": "UPSERT",
+    "frequency": {
+      "frequencyType": "BATCH"
+    }
+  },
+  "sourceFields": [
+    {
+      "name": "Id",
+      "dataType": "Text"
+    },
+    {
+      "name": "OrderId",
+      "dataType": "Text"
+    },
+    {
+      "name": "Product2Id",
+      "dataType": "Text"
+    },
+    {
+      "name": "Quantity",
+      "dataType": "Number"
+    },
+    {
+      "name": "UnitPrice",
+      "dataType": "Number"
+    },
+    {
+      "name": "TotalPrice",
+      "dataType": "Number"
+    },
+    {
+      "name": "CreatedDate",
+      "dataType": "DateTime"
+    },
+    {
+      "name": "LastModifiedDate",
+      "dataType": "DateTime"
+    },
+    {
+      "name": "SystemModstamp",
+      "dataType": "DateTime"
+    }
+  ],
+  "dataLakeObjectInfo": {
+    "category": "Other",
+    "dataspaceInfo": [
+      {
+        "name": "default"
+      }
+    ],
+    "label": "OrderItem_Home",
+    "name": "OrderItem_Home__dll",
+    "recordModifiedFieldName": "SystemModstamp",
+    "dataLakeFieldInputRepresentations": [
+      {
+        "dataType": "Text",
+        "isPrimaryKey": true,
+        "label": "Id",
+        "name": "Id"
+      },
+      {
+        "dataType": "Text",
+        "isPrimaryKey": false,
+        "label": "OrderId",
+        "name": "OrderId"
+      },
+      {
+        "dataType": "Text",
+        "isPrimaryKey": false,
+        "label": "Product2Id",
+        "name": "Product2Id"
+      },
+      {
+        "dataType": "Number",
+        "isPrimaryKey": false,
+        "label": "Quantity",
+        "name": "Quantity"
+      },
+      {
+        "dataType": "Number",
+        "isPrimaryKey": false,
+        "label": "UnitPrice",
+        "name": "UnitPrice"
+      },
+      {
+        "dataType": "Number",
+        "isPrimaryKey": false,
+        "label": "TotalPrice",
+        "name": "TotalPrice"
+      },
+      {
+        "dataType": "DateTime",
+        "isPrimaryKey": false,
+        "label": "CreatedDate",
+        "name": "CreatedDate"
+      },
+      {
+        "dataType": "DateTime",
+        "isPrimaryKey": false,
+        "label": "LastModifiedDate",
+        "name": "LastModifiedDate"
+      },
+      {
+        "dataType": "DateTime",
+        "isPrimaryKey": false,
+        "label": "SystemModstamp",
+        "name": "SystemModstamp"
+      }
+    ]
+  },
+  "mappings": []
+}

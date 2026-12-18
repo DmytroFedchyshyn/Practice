@@ -1,0 +1,42 @@
+{
+  "sourceEntityDeveloperName": "Return_Request_Home__dll",
+  "targetEntityDeveloperName": "Return_Request__dlm",
+  "fieldMapping": [
+    {
+      "sourceFieldDeveloperName": "Id__c",
+      "targetFieldDeveloperName": "return_request_id__c"
+    },
+    {
+      "sourceFieldDeveloperName": "Name__c",
+      "targetFieldDeveloperName": "return_number__c"
+    },
+    {
+      "sourceFieldDeveloperName": "Account_c__c",
+      "targetFieldDeveloperName": "account_id__c"
+    },
+    {
+      "sourceFieldDeveloperName": "Order_c__c",
+      "targetFieldDeveloperName": "order_id__c"
+    },
+    {
+      "sourceFieldDeveloperName": "Product_c__c",
+      "targetFieldDeveloperName": "product_id__c"
+    },
+    {
+      "sourceFieldDeveloperName": "Quantity_c__c",
+      "targetFieldDeveloperName": "quantity__c"
+    },
+    {
+      "sourceFieldDeveloperName": "Status_c__c",
+      "targetFieldDeveloperName": "status__c"
+    },
+    {
+      "sourceFieldDeveloperName": "Reason_c__c",
+      "targetFieldDeveloperName": "reason__c"
+    },
+    {
+      "sourceFieldDeveloperName": "CreatedDate__c",
+      "targetFieldDeveloperName": "requested_date__c"
+    }
+  ]
+}

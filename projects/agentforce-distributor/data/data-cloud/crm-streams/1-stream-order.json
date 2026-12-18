@@ -1,0 +1,127 @@
+{
+  "name": "Order_Home",
+  "label": "Order_Home",
+  "datastreamType": "SFDC",
+  "datasource": "Salesforce_Home",
+  "dataAccessMode": "Ingest",
+  "connectorInfo": {
+    "connectorType": "SalesforceDotCom",
+    "connectorDetails": {
+      "name": "SalesforceDotCom_Home",
+      "sourceObject": "Order"
+    }
+  },
+  "refreshConfig": {
+    "refreshMode": "UPSERT",
+    "frequency": {
+      "frequencyType": "BATCH"
+    }
+  },
+  "sourceFields": [
+    {
+      "name": "Id",
+      "dataType": "Text"
+    },
+    {
+      "name": "AccountId",
+      "dataType": "Text"
+    },
+    {
+      "name": "OrderNumber",
+      "dataType": "Text"
+    },
+    {
+      "name": "Status",
+      "dataType": "Text"
+    },
+    {
+      "name": "EffectiveDate",
+      "dataType": "DateTime"
+    },
+    {
+      "name": "TotalAmount",
+      "dataType": "Number"
+    },
+    {
+      "name": "CreatedDate",
+      "dataType": "DateTime"
+    },
+    {
+      "name": "LastModifiedDate",
+      "dataType": "DateTime"
+    },
+    {
+      "name": "SystemModstamp",
+      "dataType": "DateTime"
+    }
+  ],
+  "dataLakeObjectInfo": {
+    "category": "Engagement",
+    "dataspaceInfo": [
+      {
+        "name": "default"
+      }
+    ],
+    "label": "Order_Home",
+    "name": "Order_Home__dll",
+    "recordModifiedFieldName": "SystemModstamp",
+    "dataLakeFieldInputRepresentations": [
+      {
+        "dataType": "Text",
+        "isPrimaryKey": true,
+        "label": "Id",
+        "name": "Id"
+      },
+      {
+        "dataType": "Text",
+        "isPrimaryKey": false,
+        "label": "AccountId",
+        "name": "AccountId"
+      },
+      {
+        "dataType": "Text",
+        "isPrimaryKey": false,
+        "label": "OrderNumber",
+        "name": "OrderNumber"
+      },
+      {
+        "dataType": "Text",
+        "isPrimaryKey": false,
+        "label": "Status",
+        "name": "Status"
+      },
+      {
+        "dataType": "DateTime",
+        "isPrimaryKey": false,
+        "label": "EffectiveDate",
+        "name": "EffectiveDate"
+      },
+      {
+        "dataType": "Number",
+        "isPrimaryKey": false,
+        "label": "TotalAmount",
+        "name": "TotalAmount"
+      },
+      {
+        "dataType": "DateTime",
+        "isPrimaryKey": false,
+        "label": "CreatedDate",
+        "name": "CreatedDate"
+      },
+      {
+        "dataType": "DateTime",
+        "isPrimaryKey": false,
+        "label": "LastModifiedDate",
+        "name": "LastModifiedDate"
+      },
+      {
+        "dataType": "DateTime",
+        "isPrimaryKey": false,
+        "label": "SystemModstamp",
+        "name": "SystemModstamp"
+      }
+    ],
+    "eventDateTimeFieldName": "EffectiveDate"
+  },
+  "mappings": []
+}

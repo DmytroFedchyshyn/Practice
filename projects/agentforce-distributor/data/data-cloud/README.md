@@ -68,3 +68,21 @@ Request bodies for `tools/ingestion-api-setup.sh` (`01`–`04`) and the payloads
   only source of `ERP_Stock_Level__dlm` (D-59). It is the CSV with two changes: `CEN:DST-1003` has 6 reserved and 2
   available (it agrees with the CRM again), and every delivery date is 16 days later (`CEN:DST-2002` due 2026-12-18).
 
+## `crm-streams/`
+
+Connect API request bodies that bring CRM orders, order lines and return requests into Data Cloud (D-75), sent in
+order:
+
+| File | Endpoint | Creates |
+|---|---|---|
+| `1-stream-order.json` | `POST /ssot/data-streams` | Stream `Order_Home`, DLO `Order_Home__dll` |
+| `2-stream-order-item.json` | `POST /ssot/data-streams` | Stream `OrderItem_Home`, DLO `OrderItem_Home__dll` |
+| `3-stream-return-request.json` | `POST /ssot/data-streams` | Stream `Return_Request_Home`, DLO `Return_Request_Home__dll` |
+| `4-dmo-return-request.json` | `POST /ssot/data-model-objects` | Custom DMO `Return_Request__dlm` |
+| `5-map-order.json` | `POST /ssot/data-model-object-mappings?dataspace=default` | `Order_Home__dll` → `ssot__SalesOrder__dlm` |
+| `6-map-order-item.json` | same | `OrderItem_Home__dll` → `ssot__SalesOrderProduct__dlm` |
+| `7-map-return-request.json` | same | `Return_Request_Home__dll` → `Return_Request__dlm` |
+
+The streams use the org's CRM connection `SalesforceDotCom_Home`. Then run each stream once with
+`POST /ssot/data-streams/{name}/actions/run` and the body `{}`.
+

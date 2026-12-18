@@ -1,0 +1,38 @@
+{
+  "sourceEntityDeveloperName": "OrderItem_Home__dll",
+  "targetEntityDeveloperName": "ssot__SalesOrderProduct__dlm",
+  "fieldMapping": [
+    {
+      "sourceFieldDeveloperName": "Id__c",
+      "targetFieldDeveloperName": "ssot__Id__c"
+    },
+    {
+      "sourceFieldDeveloperName": "OrderId__c",
+      "targetFieldDeveloperName": "ssot__SalesOrderId__c"
+    },
+    {
+      "sourceFieldDeveloperName": "Product2Id__c",
+      "targetFieldDeveloperName": "ssot__ProductId__c"
+    },
+    {
+      "sourceFieldDeveloperName": "Quantity__c",
+      "targetFieldDeveloperName": "ssot__OrderedQuantity__c"
+    },
+    {
+      "sourceFieldDeveloperName": "UnitPrice__c",
+      "targetFieldDeveloperName": "ssot__UnitPriceAmount__c"
+    },
+    {
+      "sourceFieldDeveloperName": "TotalPrice__c",
+      "targetFieldDeveloperName": "ssot__TotalPriceAmount__c"
+    },
+    {
+      "sourceFieldDeveloperName": "CreatedDate__c",
+      "targetFieldDeveloperName": "ssot__CreatedDate__c"
+    },
+    {
+      "sourceFieldDeveloperName": "LastModifiedDate__c",
+      "targetFieldDeveloperName": "ssot__LastModifiedDate__c"
+    }
+  ]
+}

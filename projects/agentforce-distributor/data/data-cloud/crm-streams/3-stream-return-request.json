@@ -1,0 +1,137 @@
+{
+  "name": "Return_Request_Home",
+  "label": "Return_Request_Home",
+  "datastreamType": "SFDC",
+  "datasource": "Salesforce_Home",
+  "dataAccessMode": "Ingest",
+  "connectorInfo": {
+    "connectorType": "SalesforceDotCom",
+    "connectorDetails": {
+      "name": "SalesforceDotCom_Home",
+      "sourceObject": "Return_Request__c"
+    }
+  },
+  "refreshConfig": {
+    "refreshMode": "UPSERT",
+    "frequency": {
+      "frequencyType": "BATCH"
+    }
+  },
+  "sourceFields": [
+    {
+      "name": "Id",
+      "dataType": "Text"
+    },
+    {
+      "name": "Name",
+      "dataType": "Text"
+    },
+    {
+      "name": "Account__c",
+      "dataType": "Text"
+    },
+    {
+      "name": "Order__c",
+      "dataType": "Text"
+    },
+    {
+      "name": "Product__c",
+      "dataType": "Text"
+    },
+    {
+      "name": "Quantity__c",
+      "dataType": "Number"
+    },
+    {
+      "name": "Status__c",
+      "dataType": "Text"
+    },
+    {
+      "name": "Reason__c",
+      "dataType": "Text"
+    },
+    {
+      "name": "CreatedDate",
+      "dataType": "DateTime"
+    },
+    {
+      "name": "SystemModstamp",
+      "dataType": "DateTime"
+    }
+  ],
+  "dataLakeObjectInfo": {
+    "category": "Engagement",
+    "dataspaceInfo": [
+      {
+        "name": "default"
+      }
+    ],
+    "label": "Return_Request_Home",
+    "name": "Return_Request_Home__dll",
+    "recordModifiedFieldName": "SystemModstamp",
+    "dataLakeFieldInputRepresentations": [
+      {
+        "dataType": "Text",
+        "isPrimaryKey": true,
+        "label": "Id",
+        "name": "Id"
+      },
+      {
+        "dataType": "Text",
+        "isPrimaryKey": false,
+        "label": "Name",
+        "name": "Name"
+      },
+      {
+        "dataType": "Text",
+        "isPrimaryKey": false,
+        "label": "Account__c",
+        "name": "Account_c"
+      },
+      {
+        "dataType": "Text",
+        "isPrimaryKey": false,
+        "label": "Order__c",
+        "name": "Order_c"
+      },
+      {
+        "dataType": "Text",
+        "isPrimaryKey": false,
+        "label": "Product__c",
+        "name": "Product_c"
+      },
+      {
+        "dataType": "Number",
+        "isPrimaryKey": false,
+        "label": "Quantity__c",
+        "name": "Quantity_c"
+      },
+      {
+        "dataType": "Text",
+        "isPrimaryKey": false,
+        "label": "Status__c",
+        "name": "Status_c"
+      },
+      {
+        "dataType": "Text",
+        "isPrimaryKey": false,
+        "label": "Reason__c",
+        "name": "Reason_c"
+      },
+      {
+        "dataType": "DateTime",
+        "isPrimaryKey": false,
+        "label": "CreatedDate",
+        "name": "CreatedDate"
+      },
+      {
+        "dataType": "DateTime",
+        "isPrimaryKey": false,
+        "label": "SystemModstamp",
+        "name": "SystemModstamp"
+      }
+    ],
+    "eventDateTimeFieldName": "CreatedDate"
+  },
+  "mappings": []
+}

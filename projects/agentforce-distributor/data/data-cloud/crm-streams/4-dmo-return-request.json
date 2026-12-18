@@ -1,0 +1,72 @@
+{
+  "name": "Return_Request",
+  "label": "Return Request",
+  "description": "Partner return requests from the CRM object Return_Request__c.",
+  "dataSpaceName": "default",
+  "category": "ENGAGEMENT",
+  "fields": [
+    {
+      "name": "return_request_id",
+      "label": "Return Request Id",
+      "isPrimaryKey": true,
+      "isDynamicLookup": false,
+      "dataType": "Text"
+    },
+    {
+      "name": "return_number",
+      "label": "Return Number",
+      "isPrimaryKey": false,
+      "isDynamicLookup": false,
+      "dataType": "Text"
+    },
+    {
+      "name": "account_id",
+      "label": "Account Id",
+      "isPrimaryKey": false,
+      "isDynamicLookup": false,
+      "dataType": "Text"
+    },
+    {
+      "name": "order_id",
+      "label": "Order Id",
+      "isPrimaryKey": false,
+      "isDynamicLookup": false,
+      "dataType": "Text"
+    },
+    {
+      "name": "product_id",
+      "label": "Product Id",
+      "isPrimaryKey": false,
+      "isDynamicLookup": false,
+      "dataType": "Text"
+    },
+    {
+      "name": "quantity",
+      "label": "Quantity",
+      "isPrimaryKey": false,
+      "isDynamicLookup": false,
+      "dataType": "Number"
+    },
+    {
+      "name": "status",
+      "label": "Status",
+      "isPrimaryKey": false,
+      "isDynamicLookup": false,
+      "dataType": "Text"
+    },
+    {
+      "name": "reason",
+      "label": "Reason",
+      "isPrimaryKey": false,
+      "isDynamicLookup": false,
+      "dataType": "Text"
+    },
+    {
+      "name": "requested_date",
+      "label": "Requested Date",
+      "isPrimaryKey": false,
+      "isDynamicLookup": false,
+      "dataType": "DateTime"
+    }
+  ]
+}
