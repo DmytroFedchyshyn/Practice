@@ -30,6 +30,21 @@ else
 fi
 [[ -n "$value" ]] || { echo "Nothing to store: the clipboard is empty." >&2; exit 2; }
 
+# Refuse a value of the wrong kind, so a key copied for one name never lands under another. The message names the
+# kind only, never the value.
+case "$name" in
+    */bot-token) pattern='^[0-9]{6,12}:[A-Za-z0-9_-]{30,40}$'; kind='a Telegram bot token (digits, a colon, then letters)' ;;
+    salesforce/client-id) pattern='^3MVG[A-Za-z0-9._]{50,}$'; kind='a Salesforce consumer key (starts with 3MVG)' ;;
+    salesforce/client-secret) pattern='^[A-Za-z0-9]{32,}$'; kind='a Salesforce consumer secret (letters and digits only)' ;;
+    salesforce/my-domain-url) pattern='^https://[a-z0-9.-]+\.my\.salesforce\.com$'; kind='a My Domain URL' ;;
+    *) pattern='.' ; kind='' ;;
+esac
+if ! [[ "$value" =~ $pattern ]] || { [[ "$name" == salesforce/client-secret ]] && [[ "$value" == 3MVG* ]]; }; then
+    unset value
+    echo "Not stored: the clipboard does not hold $kind. Copy the right value and run the command again." >&2
+    exit 2
+fi
+
 aws ssm put-parameter --profile "$PROFILE" --region "$REGION" --name "$PREFIX$name" --type SecureString \
     --overwrite --value "$value" --query Version --output text >/dev/null
 unset value
