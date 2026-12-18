@@ -1,7 +1,7 @@
 // The gateway's one Salesforce connection (D-74, D-75): a client credentials token as the API-only gateway user, the
 // messenger link REST resource, and the Agentforce Agent API. The same for every messenger.
 import type { ChannelName } from './channel';
-import type { Partner } from './rules';
+import { sessionVariables, type Partner } from './rules';
 import type { SalesforceSettings as Secrets } from './secrets';
 
 const AGENT_API = 'https://api.salesforce.com/einstein/ai-agent/v1';
@@ -80,10 +80,10 @@ export async function linkResource(secrets: Secrets, request: { action: 'find' |
 }
 
 /**
- * Starts an agent session for one partner; the contact and account come from the link, never from the chat. The agent
- * gets the account only until it declares a variable for the contact.
+ * Starts an agent session for one partner; the contact and account come from the link, never from the chat, and the
+ * language from the messenger.
  */
-export async function startSession(secrets: Secrets, partner: Partner, externalSessionKey: string): Promise<{ sessionId: string; welcome: unknown }> {
+export async function startSession(secrets: Secrets, partner: Partner, externalSessionKey: string, languageCode?: string): Promise<{ sessionId: string; welcome: unknown }> {
     const response = await call(
         secrets,
         `${AGENT_API}/agents/${secrets.agentId}/sessions`,
@@ -95,7 +95,7 @@ export async function startSession(secrets: Secrets, partner: Partner, externalS
                 instanceConfig: { endpoint: secrets.myDomainUrl },
                 streamingCapabilities: { chunkTypes: ['Text'] },
                 bypassUser: true,
-                variables: [{ name: 'partner_account_id', type: 'Text', value: partner.accountId }]
+                variables: sessionVariables(partner, languageCode)
             })
         },
         AGENT_TIMEOUT_MS

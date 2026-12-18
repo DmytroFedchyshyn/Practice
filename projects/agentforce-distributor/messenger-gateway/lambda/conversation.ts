@@ -72,7 +72,7 @@ async function handle(message: InboundMessage): Promise<void> {
         }
 
         await adapter.showTyping(message.replyTo);
-        const answer = await converse(salesforce, channel, userHash, { contactId: link.contactId, accountId: link.accountId }, message.text);
+        const answer = await converse(salesforce, channel, userHash, { contactId: link.contactId, accountId: link.accountId }, message.text, lang);
         await reply(answer || botText('error', lang));
     } catch (error) {
         outcome = 'error';
@@ -122,7 +122,7 @@ async function redeem(
 }
 
 /** Sends the text in the user's session, starting one when there is none, it is stale, or the contact or account changed. */
-async function converse(salesforce: SalesforceSettings, channel: ChannelName, userHash: string, partner: Partner, text: string): Promise<string> {
+async function converse(salesforce: SalesforceSettings, channel: ChannelName, userHash: string, partner: Partner, text: string, languageCode?: string): Promise<string> {
     const key = chatKey(channel, userHash);
     const { Item } = await db.send(new GetCommand({ TableName: TABLE, Key: key }));
     let state = (Item ?? {}) as ChatState;
@@ -132,7 +132,7 @@ async function converse(salesforce: SalesforceSettings, channel: ChannelName, us
             if (state.sessionId) {
                 await endSession(salesforce, state.sessionId);
             }
-            const session = await startSession(salesforce, partner, randomUUID());
+            const session = await startSession(salesforce, partner, randomUUID(), languageCode);
             state = { sessionId: session.sessionId, contactId: partner.contactId, accountId: partner.accountId, sequenceId: 0 };
         }
         const sequenceId = (state.sequenceId ?? 0) + 1;
