@@ -147,7 +147,7 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
 - [x] SSM: bot token (owner), consumer key (from `/apps/oauth/credentials`), consumer secret (owner, from Setup after a verification code); the gateway user gets a client credentials token with `api`, `chatbot_api`, `sfap_api`
 - [x] The Telegram webhook (`scripts/telegram-webhook.sh`), registered 2026-12-18
 - [x] Live test, first part: `/start`, a code issued on Borealis Hardware linked the chat, "account information" answered with the ERP credit position
-- [ ] Decide and build: a chat is tied to a partner's contact, not the account; the account is the contact's current one (D-78). Code ready and validated (22 tests); deploy waits for the owner's yes
+- [x] Decide and build: a chat is tied to a partner's contact, not the account; the account is the contact's current one (D-78). Deployed 2026-12-18 (26 components, 22 tests): the old link deleted, `Account__c` and the account's quick action deleted, "Issue Messenger Code" on the Contact Layout (by hand, out of the Account Layout); the gateway redeployed; the agent reads the contact's title, e-mail and phone and the partner tier
 - [ ] Live test, rest: link through a contact, an order with confirmation, an unlinked chat, `/new`, `/unlink`
 - [ ] Phase B: the agent knows the person (`partner_contact_id`, a partner profile action, greeting by name)
 - [ ] Phase C: where an order came from and who placed it (channel and person on the ERP order, a task on the contact)
