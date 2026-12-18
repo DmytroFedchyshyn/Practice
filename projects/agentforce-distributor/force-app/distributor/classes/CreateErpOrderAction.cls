@@ -44,6 +44,12 @@ public with sharing class CreateErpOrderAction {
             description='The messenger the session comes from, for example Telegram; empty when there is none. Comes from the session, never from the partner.'
         )
         public String channel;
+
+        @InvocableVariable(
+            label='Requested Delivery Date'
+            description='The delivery day the partner asked for, as YYYY-MM-DD, for example 2026-12-23; only when the partner named a calendar day. Leave empty when they did not ask for one; for a wish such as "next week" ask which day first.'
+        )
+        public String requestedDeliveryDate;
     }
 
     public class Response {
@@ -55,7 +61,7 @@ public with sharing class CreateErpOrderAction {
 
         @InvocableVariable(
             label='Error Code'
-            description='Set when Success is false, for example PURCHASE_ORDER_REQUIRED, INVALID_LINES, PRODUCT_NOT_FOUND, AMBIGUOUS_PRODUCT, CREDIT_LIMIT_EXCEEDED, PARTNER_BLOCKED, PURCHASE_ORDER_ALREADY_USED, ERP_BUSY or ERP_UNAVAILABLE.'
+            description='Set when Success is false, for example PURCHASE_ORDER_REQUIRED, INVALID_LINES, PRODUCT_NOT_FOUND, AMBIGUOUS_PRODUCT, CREDIT_LIMIT_EXCEEDED, PARTNER_BLOCKED, PURCHASE_ORDER_ALREADY_USED, INVALID_DELIVERY_DATE, ERP_BUSY or ERP_UNAVAILABLE.'
         )
         public String errorCode;
 
@@ -101,6 +107,7 @@ public with sharing class CreateErpOrderAction {
                         request.confirmed
                     )
                     .placedBy(asId(request.contactId), request.channel)
+                    .deliverOn(request.requestedDeliveryDate)
             );
         }
 

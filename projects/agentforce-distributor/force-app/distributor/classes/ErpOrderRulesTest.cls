@@ -61,4 +61,19 @@ private class ErpOrderRulesTest {
         Assert.areNotEqual(key, ErpOrderRules.idempotencyKey('KES-002', 'PO-7'), 'Two partners may use one number');
         Assert.isTrue(Pattern.matches('po-[0-9a-f]{40}', key), key);
     }
+
+    @IsTest
+    static void acceptsADeliveryDayFromTomorrowToNinetyDaysAhead() {
+        Date today = Date.newInstance(2026, 12, 19);
+
+        Assert.areEqual(Date.newInstance(2026, 12, 23), ErpOrderRules.deliveryDate('2026-12-23', today));
+        Assert.areEqual(Date.newInstance(2026, 12, 20), ErpOrderRules.deliveryDate(' 2026-12-20 ', today));
+        Assert.areEqual(Date.newInstance(2027, 3, 19), ErpOrderRules.deliveryDate('2027-03-19', today), '90 days');
+        Assert.isNull(ErpOrderRules.deliveryDate('2027-03-20', today), '91 days');
+        Assert.isNull(ErpOrderRules.deliveryDate('2026-12-19', today), 'Today');
+        Assert.isNull(ErpOrderRules.deliveryDate('2026-02-30', today), 'No such day');
+        Assert.isNull(ErpOrderRules.deliveryDate('next week', today));
+        Assert.isNull(ErpOrderRules.deliveryDate('23.12.2026', today));
+        Assert.isNull(ErpOrderRules.deliveryDate(null, today));
+    }
 }

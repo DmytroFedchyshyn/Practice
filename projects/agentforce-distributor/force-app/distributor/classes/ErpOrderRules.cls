@@ -6,6 +6,9 @@ public with sharing class ErpOrderRules {
     public static final Integer MAX_LINES = 20;
     public static final Integer MAX_QUANTITY = 10000;
     public static final Integer MAX_PURCHASE_ORDER_LENGTH = 40;
+    /** The ERP takes a requested delivery day from tomorrow to this many days ahead (D-81). */
+    public static final Integer MAX_DELIVERY_DAYS = 90;
+    private static final Pattern ISO_DATE = Pattern.compile('\\d{4}-\\d{2}-\\d{2}');
 
     /** "2 x DST-1001": a whole number, x (or ×, *), a space, then a product code or a word of its name. */
     private static final Pattern LINE = Pattern.compile('^(\\d{1,6})\\s*[xX×*]\\s+(\\S.*)$');
@@ -86,6 +89,27 @@ public with sharing class ErpOrderRules {
     public static String idempotencyKey(String partnerCode, String purchaseOrder) {
         Blob digest = Crypto.generateDigest('SHA-256', Blob.valueOf(partnerCode + '|' + purchaseOrder.toUpperCase()));
         return 'po-' + EncodingUtil.convertToHex(digest).left(40);
+    }
+
+    /**
+     * @return the requested delivery day of a YYYY-MM-DD text, or null when it is not a real day from tomorrow to
+     *         MAX_DELIVERY_DAYS after today. A relative wish such as "next week" is not a day: the agent asks for one.
+     */
+    public static Date deliveryDate(String value, Date today) {
+        if (String.isBlank(value) || !ISO_DATE.matcher(value.trim()).matches()) {
+            return null;
+        }
+        Date day;
+        try {
+            day = Date.valueOf(value.trim());
+        } catch (TypeException e) {
+            return null;
+        }
+        if (day == null || String.valueOf(day) != value.trim()) {
+            return null;
+        }
+        Integer ahead = today.daysBetween(day);
+        return ahead >= 1 && ahead <= MAX_DELIVERY_DAYS ? day : null;
     }
 
     private static ParsedLines refuse(ParsedLines parsed, String errorCode, String message) {

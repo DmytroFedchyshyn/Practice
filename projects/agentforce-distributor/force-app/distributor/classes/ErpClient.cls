@@ -53,6 +53,8 @@ public with sharing class ErpClient {
         /** The partner's person who placed it (D-80); left out of the body when empty. */
         public String placedByContactId;
         public String placedByName;
+        /** The delivery day the partner asked for (D-81); left out of the body when empty. */
+        public Date requestedDeliveryDate;
     }
 
     public class OrderResult {
@@ -159,6 +161,9 @@ public with sharing class ErpClient {
                 'placedBy',
                 new Map<String, Object>{ 'contactId' => order.placedByContactId, 'name' => order.placedByName }
             );
+        }
+        if (order.requestedDeliveryDate != null) {
+            payload.put('requestedDeliveryDate', String.valueOf(order.requestedDeliveryDate));
         }
         request.setBody(JSON.serialize(payload));
 

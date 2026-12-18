@@ -24,6 +24,8 @@ public with sharing class ErpOrderService {
         public Id contactId;
         /** The messenger of the session, a value of Messenger_Link__c.Channel__c, when known. */
         public String channel;
+        /** The delivery day the partner asked for, YYYY-MM-DD, when they named one (D-81). */
+        public String requestedDeliveryDate;
 
         public OrderInput(Id accountId, String purchaseOrder, String lines, Boolean confirmed) {
             this.accountId = accountId;
@@ -35,6 +37,11 @@ public with sharing class ErpOrderService {
         public OrderInput placedBy(Id contactId, String channel) {
             this.contactId = contactId;
             this.channel = channel;
+            return this;
+        }
+
+        public OrderInput deliverOn(String requestedDeliveryDate) {
+            this.requestedDeliveryDate = requestedDeliveryDate;
             return this;
         }
     }
@@ -50,6 +57,7 @@ public with sharing class ErpOrderService {
         public String currencyCode;
         public Decimal totalAmount;
         public Decimal availableAfterOrder;
+        public Date requestedDeliveryDate;
         public List<SummaryLine> lines = new List<SummaryLine>();
     }
 
@@ -69,6 +77,7 @@ public with sharing class ErpOrderService {
         ErpOrderRules.ParsedLines parsed;
         ErpClient.OrderRequest request;
         Contact placedBy;
+        Date deliveryDate;
     }
 
     private static DstDml dml = DstDmlProvider.get();
@@ -166,6 +175,9 @@ public with sharing class ErpOrderService {
                 outcome.purchaseOrder +
                 ', total ' +
                 ErpMessages.money(outcome.totalAmount, outcome.currencyCode) +
+                (outcome.requestedDeliveryDate == null
+                    ? ''
+                    : ', delivery requested for ' + String.valueOf(outcome.requestedDeliveryDate)) +
                 '. Lines: ' +
                 String.join(lines, '; ') +
                 '.')
@@ -207,6 +219,18 @@ public with sharing class ErpOrderService {
                     ' letters, digits, spaces, dots, slashes, dashes or underscores); it keeps the order from being placed twice.'
             );
             return draft;
+        }
+        if (String.isNotBlank(input.requestedDeliveryDate)) {
+            draft.deliveryDate = ErpOrderRules.deliveryDate(input.requestedDeliveryDate, Date.today());
+            if (draft.deliveryDate == null) {
+                draft.refusal = failure(
+                    'INVALID_DELIVERY_DATE',
+                    'Please name the delivery day as a date from tomorrow to ' +
+                        ErpOrderRules.MAX_DELIVERY_DAYS +
+                        ' days ahead.'
+                );
+                return draft;
+            }
         }
         draft.parsed = ErpOrderRules.parseLines(input.lines);
         if (draft.parsed.errorCode != null) {
@@ -262,6 +286,7 @@ public with sharing class ErpOrderService {
         draft.request = new ErpClient.OrderRequest();
         draft.request.partnerCode = account.Partner_Code__c;
         draft.request.customerReference = draft.purchaseOrder;
+        draft.request.requestedDeliveryDate = draft.deliveryDate;
         for (String code : quantityByCode.keySet()) {
             draft.request.lines.add(new ErpClient.OrderLine(code, quantityByCode.get(code)));
         }
@@ -286,6 +311,7 @@ public with sharing class ErpOrderService {
         outcome.currencyCode = result.currencyCode;
         outcome.totalAmount = result.totalAmount;
         outcome.availableAfterOrder = result.availableAfterOrder;
+        outcome.requestedDeliveryDate = draft.deliveryDate;
         for (ErpClient.OrderLine priced : result.lines) {
             SummaryLine line = new SummaryLine();
             line.productCode = priced.productCode;
@@ -297,6 +323,9 @@ public with sharing class ErpOrderService {
         }
 
         String total = ErpMessages.money(result.totalAmount, result.currencyCode);
+        String delivery = draft.deliveryDate == null
+            ? ''
+            : ', with delivery requested for ' + String.valueOf(draft.deliveryDate);
         if (!confirmed) {
             outcome.status = SIMULATED;
             outcome.message =
@@ -304,6 +333,7 @@ public with sharing class ErpOrderService {
                 draft.purchaseOrder +
                 ' would total ' +
                 total +
+                delivery +
                 ', leaving ' +
                 ErpMessages.money(result.availableAfterOrder, result.currencyCode) +
                 ' of credit. Nothing is ordered yet: shall I place it?';
@@ -326,6 +356,7 @@ public with sharing class ErpOrderService {
                 draft.purchaseOrder +
                 ', total ' +
                 total +
+                delivery +
                 '.';
         }
         return outcome;
@@ -346,6 +377,14 @@ public with sharing class ErpOrderService {
                 'Purchase order ' +
                     purchaseOrder +
                     ' was already used for a different order; please give a new purchase order number.'
+            );
+        }
+        if (code == 'INVALID_DELIVERY_DATE') {
+            return failure(
+                code,
+                'The ERP does not take that delivery day; please name a date from tomorrow to ' +
+                    ErpOrderRules.MAX_DELIVERY_DAYS +
+                    ' days ahead.'
             );
         }
         if (code == 'UNKNOWN_PRODUCT') {

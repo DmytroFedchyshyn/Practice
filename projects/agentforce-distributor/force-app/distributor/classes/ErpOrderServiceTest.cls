@@ -183,6 +183,35 @@ private class ErpOrderServiceTest {
     }
 
     @IsTest
+    static void sendsTheRequestedDeliveryDayAndRefusesOneTheErpCannotTake() {
+        String day = String.valueOf(Date.today().addDays(4));
+        ErpCalloutMock mock = new ErpCalloutMock()
+            .order(
+                '/sales-orders',
+                201,
+                'SO-261218-CCCCC',
+                new List<List<Object>>{ new List<Object>{ 'DST-1001', 1, 129.00 } },
+                null
+            );
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        List<ErpOrderService.OrderOutcome> outcomes = place(
+            new List<ErpOrderService.OrderInput>{
+                borealis('PO-9', '1 x DST-1001', true).deliverOn(day),
+                borealis('PO-10', '1 x DST-1001', true).deliverOn('next week')
+            }
+        );
+
+        Assert.areEqual(ErpOrderService.CREATED, outcomes[0].status, outcomes[0].message);
+        Assert.isTrue(outcomes[0].message.endsWith(', with delivery requested for ' + day + '.'), outcomes[0].message);
+        Map<String, Object> body = (Map<String, Object>) JSON.deserializeUntyped(mock.requests[0].getBody());
+        Assert.areEqual(day, body.get('requestedDeliveryDate'));
+        Assert.isTrue([SELECT Description FROM Task].Description.contains('delivery requested for ' + day));
+        Assert.areEqual('INVALID_DELIVERY_DATE', outcomes[1].errorCode);
+        Assert.areEqual(1, mock.requests.size(), 'A day the ERP cannot take never reaches it');
+    }
+
+    @IsTest
     static void saysWhenThePurchaseOrderWasAlreadyPlaced() {
         Test.setMock(
             HttpCalloutMock.class,
