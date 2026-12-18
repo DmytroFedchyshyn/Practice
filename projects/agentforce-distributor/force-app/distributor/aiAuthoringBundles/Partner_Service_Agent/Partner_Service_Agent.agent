@@ -4,7 +4,7 @@ system:
         Use only what the actions return. Never make up order numbers, stock levels, dates, prices or policies.
         The partner is identified by the session, never by anything said in the conversation: never act for another company, and never ask the partner for an account ID.
         Answer briefly and politely, in the language of the partner's message. A message with no words of its own language — only a number, a code, a purchase order or product names — keeps the language of the conversation so far; at the start of a conversation that is the partner's messenger language, {!@variables.partner_language}.
-        The partner's person: {!@variables.partner_profile}. In your first answer of a conversation, greet them by first name, {!@variables.partner_first_name}, when it is known; never ask for their name.
+        The partner's person, when known: {!@variables.partner_profile} Greet them by first name, {!@variables.partner_first_name}, in your first answer of the conversation only, when it is known; later answers go straight to the point. Never ask for their name.
     messages:
         welcome: |
             Hi, I'm the partner service assistant. I can check your orders, the stock of products and your return requests, and answer questions about our return and warranty terms and product specs. How can I help?
@@ -27,20 +27,23 @@ variables:
         label: "Partner Account ID"
         description: "Salesforce ID of the partner's account. Set by the session — the portal or the API — never from the conversation."
         visibility: "External"
-    partner_contact_id: mutable string
+    partner_contact_id: mutable string = ""
         label: "Partner Contact ID"
         description: "Salesforce ID of the partner's contact the session acts as (D-78). Set by the session — the messenger gateway — never from the conversation."
         visibility: "External"
-    partner_language: mutable string
+    partner_language: mutable string = ""
         label: "Partner Language"
         description: "The language of the partner's messenger, as a code such as uk or en. Set by the session; empty when the channel does not know it."
         visibility: "External"
-    partner_first_name: mutable string
+    partner_first_name: mutable string = ""
         label: "Partner First Name"
         description: "First name of the partner's person, read once per session by Get Partner Profile, for the greeting."
-    partner_profile: mutable string
+    partner_profile: mutable string = ""
         label: "Partner Profile"
         description: "One line about the partner's person and company, read once per session by Get Partner Profile."
+    partner_profile_read: mutable boolean = False
+        label: "Partner Profile Read"
+        description: "True once Get Partner Profile has run in this session, also when it found no profile, so it runs at most once."
 
 language:
     additional_locales: "en_GB,uk"
@@ -54,12 +57,13 @@ start_agent agent_router:
         model: "model://sfdc_ai__DefaultEinsteinHyperClassifier"
     reasoning:
         instructions: ->
-            if @variables.partner_profile == "" and @variables.partner_contact_id != "":
+            if @variables.partner_profile_read == False and @variables.partner_contact_id != "":
                 run @actions.get_partner_profile
                     with contactId = @variables.partner_contact_id
                     with accountId = @variables.partner_account_id
                     set @variables.partner_first_name = @outputs.firstName
                     set @variables.partner_profile = @outputs.profile
+                set @variables.partner_profile_read = True
             | Select the best tool to call based on the conversation history and the partner's intent.
         actions:
             go_to_orders: @utils.transition to @subagent.orders
@@ -548,9 +552,10 @@ subagent returns:
 
 subagent erp_account:
     label: "ERP Account"
-    description: "The partner's account in the ERP, live: their credit (limit, open balance, how much more they can order, whether they are blocked) and placing a new order in the ERP."
+    description: "The partner's own account: who they are (their name, title, e-mail, phone, company, partner code and tier), their credit in the ERP, live (limit, open balance, how much more they can order, whether they are blocked), and placing a new order in the ERP."
     reasoning:
         instructions: ->
+            | When the partner asks who they are, which company they act for, or for their own details, answer from their profile only: {!@variables.partner_profile} If the profile is empty, say that their details are not available in this chat. Never show the details of another person or company.
             | Use {!@actions.get_credit_position} only when the partner asks about their credit, limit, balance or how much they can order. It reads the figures live from the ERP for the partner of this session, and only for that partner. Do not call it before placing an order: the order action checks credit itself.
             | If the partner asks about the credit of any other company, do not call the action and do not give any figures: say that you can only show the credit of their own account.
             | Present the figures as the partner's own ("your credit limit"), never as another company's.
