@@ -22,6 +22,7 @@ All amounts in EUR, prices as in the Salesforce partner price book.
 |---|---|---|
 | `GET /partners/{partnerCode}/credit` | `erp/read` | 200 credit limit, open balance, available credit, blocked; 404 `PARTNER_NOT_FOUND` |
 | `POST /sales-orders` | `erp/write` | 201 the order; 200 with `Idempotent-Replay: true` for a repeated `Idempotency-Key`; 400 `INVALID_REQUEST`, `UNKNOWN_PRODUCT`, `INVALID_IDEMPOTENCY_KEY`; 404 `PARTNER_NOT_FOUND`; 409 `PARTNER_BLOCKED`, `CREDIT_LIMIT_EXCEEDED`; 422 `IDEMPOTENCY_KEY_REUSED` |
+| `POST /sales-orders/simulate` | `erp/read` | 200 priced lines, total, available credit before and after; the same 400, 404 and 409 answers as creating, and nothing written |
 | `GET /sales-orders/{orderNumber}` | `erp/read` | 200 the order; 404 `ORDER_NOT_FOUND` |
 
 `POST /sales-orders` body: `{ "partnerCode": "BOR-001", "customerReference": "PO-77", "lines": [{ "productCode":

@@ -57,6 +57,8 @@ async function route(event: APIGatewayProxyEventV2WithJWTAuthorizer) {
     switch (event.routeKey) {
         case 'GET /partners/{partnerCode}/credit':
             return getCredit(event.pathParameters?.partnerCode);
+        case 'POST /sales-orders/simulate':
+            return simulateOrder(event);
         case 'POST /sales-orders':
             return createOrder(event);
         case 'GET /sales-orders/{orderNumber}':
@@ -101,13 +103,8 @@ async function createOrder(event: APIGatewayProxyEventV2WithJWTAuthorizer) {
     }
 
     const partner = await loadPartner(request.partnerCode);
-    if (partner.blocked) {
-        throw new ErpError(409, 'PARTNER_BLOCKED', 'The partner is blocked for new orders in the ERP.');
-    }
     const { lines, totalAmount } = priceLines(request.lines);
-    if (totalAmount > partner.availableCredit) {
-        throw creditExceeded(totalAmount, partner.availableCredit);
-    }
+    checkOrderAllowed(partner, totalAmount);
 
     const order = {
         pk: '',
@@ -167,6 +164,35 @@ async function createOrder(event: APIGatewayProxyEventV2WithJWTAuthorizer) {
         throw error;
     }
     return json(201, publicOrder(order));
+}
+
+/**
+ * Prices an order and runs the same checks as creating it, without writing anything (like SAP's sales order
+ * simulation). The caller shows the result and creates the order only after the partner confirms.
+ */
+async function simulateOrder(event: APIGatewayProxyEventV2WithJWTAuthorizer) {
+    const request = parseOrderRequest(parseBody(event));
+    const partner = await loadPartner(request.partnerCode);
+    const { lines, totalAmount } = priceLines(request.lines);
+    checkOrderAllowed(partner, totalAmount);
+    return json(200, {
+        partnerCode: request.partnerCode,
+        customerReference: request.customerReference,
+        currency: CURRENCY,
+        lines,
+        totalAmount,
+        availableCredit: partner.availableCredit,
+        availableAfterOrder: roundCents(partner.availableCredit - totalAmount)
+    });
+}
+
+function checkOrderAllowed(partner: PartnerItem, totalAmount: number) {
+    if (partner.blocked) {
+        throw new ErpError(409, 'PARTNER_BLOCKED', 'The partner is blocked for new orders in the ERP.');
+    }
+    if (totalAmount > partner.availableCredit) {
+        throw creditExceeded(totalAmount, partner.availableCredit);
+    }
 }
 
 /** The first order for this key, or an error when the key came with a different request. */

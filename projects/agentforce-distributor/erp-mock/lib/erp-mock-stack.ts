@@ -133,6 +133,8 @@ export class ErpMockStack extends Stack {
 
         api.addRoutes({ path: '/partners/{partnerCode}/credit', methods: [HttpMethod.GET], integration, authorizer, authorizationScopes: read });
         api.addRoutes({ path: '/sales-orders', methods: [HttpMethod.POST], integration, authorizer, authorizationScopes: write });
+        // Simulation writes nothing, so reading is enough.
+        api.addRoutes({ path: '/sales-orders/simulate', methods: [HttpMethod.POST], integration, authorizer, authorizationScopes: read });
         api.addRoutes({ path: '/sales-orders/{orderNumber}', methods: [HttpMethod.GET], integration, authorizer, authorizationScopes: read });
 
         // --- What Salesforce needs. The client secret is not an output: read it in the console.
