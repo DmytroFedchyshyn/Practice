@@ -96,12 +96,13 @@ describe('canReuseSession', () => {
 
 describe('sessionVariables', () => {
     const olena = { contactId: 'C1', accountId: 'A' };
-    const value = (languageCode?: string) => sessionVariables(olena, languageCode).find((v) => v.name === 'partner_language')?.value;
-    it('gives the agent the account, the contact and the language', () => {
-        assert.deepEqual(sessionVariables(olena, 'uk'), [
+    const value = (languageCode?: string) => sessionVariables(olena, 'Telegram', languageCode).find((v) => v.name === 'partner_language')?.value;
+    it('gives the agent the account, the contact, the language and the channel', () => {
+        assert.deepEqual(sessionVariables(olena, 'Telegram', 'uk'), [
             { name: 'partner_account_id', type: 'Text', value: 'A' },
             { name: 'partner_contact_id', type: 'Text', value: 'C1' },
-            { name: 'partner_language', type: 'Text', value: 'uk' }
+            { name: 'partner_language', type: 'Text', value: 'uk' },
+            { name: 'conversation_channel', type: 'Text', value: 'Telegram' }
         ]);
     });
     it('keeps only a primary language code', () => {

@@ -132,7 +132,7 @@ async function converse(salesforce: SalesforceSettings, channel: ChannelName, us
             if (state.sessionId) {
                 await endSession(salesforce, state.sessionId);
             }
-            const session = await startSession(salesforce, partner, randomUUID(), languageCode);
+            const session = await startSession(salesforce, partner, channel, randomUUID(), languageCode);
             state = { sessionId: session.sessionId, contactId: partner.contactId, accountId: partner.accountId, sequenceId: 0 };
         }
         const sequenceId = (state.sequenceId ?? 0) + 1;

@@ -83,7 +83,7 @@ export async function linkResource(secrets: Secrets, request: { action: 'find' |
  * Starts an agent session for one partner; the contact and account come from the link, never from the chat, and the
  * language from the messenger.
  */
-export async function startSession(secrets: Secrets, partner: Partner, externalSessionKey: string, languageCode?: string): Promise<{ sessionId: string; welcome: unknown }> {
+export async function startSession(secrets: Secrets, partner: Partner, channel: ChannelName, externalSessionKey: string, languageCode?: string): Promise<{ sessionId: string; welcome: unknown }> {
     const response = await call(
         secrets,
         `${AGENT_API}/agents/${secrets.agentId}/sessions`,
@@ -95,7 +95,7 @@ export async function startSession(secrets: Secrets, partner: Partner, externalS
                 instanceConfig: { endpoint: secrets.myDomainUrl },
                 streamingCapabilities: { chunkTypes: ['Text'] },
                 bypassUser: true,
-                variables: sessionVariables(partner, languageCode)
+                variables: sessionVariables(partner, channel, languageCode)
             })
         },
         AGENT_TIMEOUT_MS

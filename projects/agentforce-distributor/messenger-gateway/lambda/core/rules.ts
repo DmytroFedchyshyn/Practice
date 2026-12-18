@@ -80,15 +80,16 @@ export interface SessionVariable {
 }
 
 /**
- * The variables a new agent session gets (D-78): the partner from the link, and the messenger's language as a
- * primary language code (uk, en), or empty when the messenger sends none or something else.
+ * The variables a new agent session gets (D-78, D-80): the partner from the link, the channel, and the messenger's
+ * language as a primary language code (uk, en), or empty when the messenger sends none or something else.
  */
-export function sessionVariables(partner: Partner, languageCode?: string): SessionVariable[] {
+export function sessionVariables(partner: Partner, channel: string, languageCode?: string): SessionVariable[] {
     const primary = (languageCode ?? '').toLowerCase().split(/[-_]/)[0];
     return [
         { name: 'partner_account_id', type: 'Text', value: partner.accountId },
         { name: 'partner_contact_id', type: 'Text', value: partner.contactId },
-        { name: 'partner_language', type: 'Text', value: /^[a-z]{2,3}$/.test(primary) ? primary : '' }
+        { name: 'partner_language', type: 'Text', value: /^[a-z]{2,3}$/.test(primary) ? primary : '' },
+        { name: 'conversation_channel', type: 'Text', value: channel }
     ];
 }
 
