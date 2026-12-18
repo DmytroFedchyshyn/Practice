@@ -88,6 +88,8 @@ Chosen by the owner: a scheduled Apex job instead of the insight's own schedule,
 - `scripts/apex/schedule-insight-refresh.apex` schedules it hourly at minute 5 and does nothing if it is scheduled
   already. ERP rows reach the DMO about 3 minutes after a send, so the insight lags the ERP by up to an hour.
 - Validated with all local tests (91); 86 % of the job is covered, the two lines that call ConnectApi are not.
+- Deployed on 2026-12-18 (2 classes, 91 tests) and scheduled by the script as the admin: job `Refresh calculated
+  insights`, `0 5 * * * ?`, state `WAITING`, first run due 13:05 UTC.
 - Considered and not chosen: a run at the end of `tools/ingest-erp-stock.sh` (covers only that script), and a Data
   Cloud-triggered flow on the DMO (fires once per changed row; Developer Edition support unchecked).
 
