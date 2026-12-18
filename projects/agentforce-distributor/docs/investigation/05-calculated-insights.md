@@ -90,6 +90,11 @@ Chosen by the owner: a scheduled Apex job instead of the insight's own schedule,
 - Validated with all local tests (91); 86 % of the job is covered, the two lines that call ConnectApi are not.
 - Deployed on 2026-12-18 (2 classes, 91 tests) and scheduled by the script as the admin: job `Refresh calculated
   insights`, `0 5 * * * ?`, state `WAITING`, first run due 13:05 UTC.
+- **First scheduled run:** the job fired at 13:17:58, 13 minutes late (Developer Edition queues scheduled Apex), and
+  started the insight 14 seconds later: `PENDING` 13:18:12, `PROCESSING` 13:19:12, `SUCCESS` 13:20:44, 8 rows equal to
+  the query. The insight ran although its source had not changed since the last run.
+- The job's `AsyncApexJob` row stays `Queued` between runs: a scheduled job keeps one row for its next run; read
+  `CronTrigger.PreviousFireTime` and `TimesTriggered` to see that it fired.
 - Considered and not chosen: a run at the end of `tools/ingest-erp-stock.sh` (covers only that script), and a Data
   Cloud-triggered flow on the DMO (fires once per changed row; Developer Edition support unchecked).
 
