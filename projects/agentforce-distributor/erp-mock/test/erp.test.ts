@@ -7,7 +7,8 @@ import {
     newOrderNumber,
     parseOrderRequest,
     priceLines,
-    requestHash
+    requestHash,
+    isDeliveryDate
 } from '../lambda/erp';
 
 function errorCode(fn: () => unknown): string {
@@ -57,6 +58,22 @@ describe('parseOrderRequest', () => {
         assert.equal(
             'INVALID_REQUEST',
             errorCode(() => parseOrderRequest({ ...order, placedBy: { contactId: '003bm00002CGSoPAAX', name: '' } }))
+        );
+    });
+
+    it('keeps a requested delivery date from tomorrow to 90 days ahead', () => {
+        const today = new Date('2026-12-19T10:00:00Z');
+        const order = { partnerCode: 'BOR-001', lines: [{ productCode: 'DST-1001', quantity: 1 }] };
+        assert.equal(parseOrderRequest({ ...order, requestedDeliveryDate: '2026-12-23' }, today).requestedDeliveryDate, '2026-12-23');
+        assert.equal(isDeliveryDate('2026-12-20', today), true);
+        assert.equal(isDeliveryDate('2027-03-19', today), true, '90 days ahead');
+        assert.equal(isDeliveryDate('2027-03-20', today), false, '91 days ahead');
+        assert.equal(isDeliveryDate('2026-12-19', today), false, 'today');
+        assert.equal(isDeliveryDate('2026-02-30', today), false, 'no such day');
+        assert.equal(isDeliveryDate('next week', today), false);
+        assert.equal(
+            'INVALID_DELIVERY_DATE',
+            errorCode(() => parseOrderRequest({ ...order, requestedDeliveryDate: '2026-12-18' }, today))
         );
     });
 

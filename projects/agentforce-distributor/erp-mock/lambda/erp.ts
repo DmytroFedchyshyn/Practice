@@ -47,7 +47,11 @@ export interface OrderRequest {
     /** Where the order came from, for example Telegram; absent, not null, when not sent, so old hashes still match. */
     channel?: string;
     placedBy?: PlacedBy;
+    /** The day the partner would like the delivery, YYYY-MM-DD, from tomorrow to MAX_DELIVERY_DAYS ahead; absent when not asked for. */
+    requestedDeliveryDate?: string;
 }
+
+export const MAX_DELIVERY_DAYS = 90;
 
 export interface PricedLine extends OrderLineRequest {
     unitPrice: number;
@@ -86,12 +90,12 @@ export function checkIdempotencyKey(value: string | undefined): string {
 }
 
 /** Checks the body of POST /sales-orders and returns it in a canonical shape. */
-export function parseOrderRequest(body: unknown): OrderRequest {
+export function parseOrderRequest(body: unknown, today: Date = new Date()): OrderRequest {
     const invalid = (message: string) => new ErpError(400, 'INVALID_REQUEST', message);
     if (typeof body !== 'object' || body === null) {
         throw invalid('The body must be a JSON object.');
     }
-    const { partnerCode, customerReference, lines, channel, placedBy } = body as Record<string, unknown>;
+    const { partnerCode, customerReference, lines, channel, placedBy, requestedDeliveryDate } = body as Record<string, unknown>;
     if (!isPartnerCode(partnerCode)) {
         throw invalid('partnerCode must look like BOR-001.');
     }
@@ -133,7 +137,31 @@ export function parseOrderRequest(body: unknown): OrderRequest {
         }
         request.placedBy = { contactId, name: name.trim() };
     }
+    if (requestedDeliveryDate != null) {
+        if (!isDeliveryDate(requestedDeliveryDate, today)) {
+            throw new ErpError(
+                400,
+                'INVALID_DELIVERY_DATE',
+                `requestedDeliveryDate must be a date (YYYY-MM-DD) from tomorrow to ${MAX_DELIVERY_DAYS} days ahead.`
+            );
+        }
+        request.requestedDeliveryDate = requestedDeliveryDate;
+    }
     return request;
+}
+
+/** A real calendar day, YYYY-MM-DD, from tomorrow to MAX_DELIVERY_DAYS ahead of today (UTC). */
+export function isDeliveryDate(value: unknown, today: Date): value is string {
+    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+        return false;
+    }
+    const day = new Date(`${value}T00:00:00Z`);
+    if (Number.isNaN(day.getTime()) || day.toISOString().slice(0, 10) !== value) {
+        return false;
+    }
+    const start = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate());
+    const days = (day.getTime() - start) / 86_400_000;
+    return days >= 1 && days <= MAX_DELIVERY_DAYS;
 }
 
 /** Prices the lines; amounts are rounded to cents. */
