@@ -429,3 +429,12 @@ with `actionSubtype` `ScreenFlow` failed to parse: a flow quick action needs onl
 In the next run the bridge user's queries failed with "No such column 'Account__c' on entity 'Messenger_Link__c'":
 in user mode a lookup field is hidden from a user who cannot read the object it points to, even a required one. The
 bridge's set got read on Account.
+
+## A CRM data stream created through the Connect API takes no `mappings` (2026-12-18)
+
+`POST /ssot/data-streams` for a Salesforce CRM object failed with "duplicate targetFieldName Id multiple mappings
+cannot share a targetFieldName" when the body listed source-to-DLO `mappings`, as the spec's examples for other
+connectors do. With `mappings` empty it worked: the CRM connector maps each source field to the DLO field of the same
+name. Custom fields are renamed in the DLO, `Account__c` → `Account_c` (`Account_c__c` in DMO mappings). A new stream
+is `ACTIVE` but does not run until `POST .../actions/run` (body `{}`) or its batch schedule.
+

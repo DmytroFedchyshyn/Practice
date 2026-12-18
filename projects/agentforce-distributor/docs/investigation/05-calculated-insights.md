@@ -109,8 +109,35 @@ Chosen by the owner: a scheduled Apex job instead of the insight's own schedule,
 - Considered and not chosen: a run at the end of `tools/ingest-erp-stock.sh` (covers only that script), and a Data
   Cloud-triggered flow on the DMO (fires once per changed row; Developer Edition support unchecked).
 
+## Orders and returns in Data Cloud (D-75, 2026-12-18)
+
+The partner insight needs orders, order lines and return requests, which were only in the CRM.
+
+- **Before:** none of the three had a data stream (the setup's 17 `<Object>_Home` streams do not include them); the
+  Data Cloud Salesforce Connector permission set already read `Order` and `Return_Request__c` with every field needed
+  (order lines follow the order). The standard DMOs `ssot__SalesOrder__dlm` and `ssot__SalesOrderProduct__dlm` existed,
+  empty and with no category yet.
+- **Fields:** `POST /ssot/connections/{id}/objects/{object}/fields` with the body `{}` lists what the CRM connector
+  offers (Order 61 fields, OrderItem 21, `Return_Request__c` 22), with types; read-only.
+- **Streams:** `POST /ssot/data-streams` with `datastreamType` `SFDC`, connector `SalesforceDotCom` /
+  `SalesforceDotCom_Home`, the source object and the fields, shaped after `GET /ssot/data-streams/Account_Home`. The
+  spec has no CRM example. The first try failed with "duplicate targetFieldName Id": for a CRM stream `mappings` must
+  stay empty, the connector maps source fields to DLO fields by itself. Custom fields become `Account_c` in the DLO
+  (`Account_c__c` in the mapping). Each stream added system fields (`KQ_Id`, `DataSource`, `SfdcOrganizationId`, ...).
+- **Mapping:** the field pairs are the documented standard ones (Order DLO Mappings, OrderItem DLO Mappings), for
+  example `AccountId` → `BillToAccountId`, `Status` → `SalesOrderStatusId`, `Quantity` → `OrderedQuantity`. The custom
+  DMO `Return_Request__dlm` came from `POST /ssot/data-model-objects`; the three mappings from
+  `POST /ssot/data-model-object-mappings?dataspace=default`, which again added the system fields.
+- **First run:** created streams are `ACTIVE` with no run; `POST /ssot/data-streams/{name}/actions/run` with `{}`
+  queued them. They stayed `PENDING` 6 to 10 minutes. The stream counters said 19 and 4 rows, the DMOs hold 18 orders,
+  36 lines and 3 returns, the same as the CRM, with the same totals per partner. A SQL join of lines to orders works.
+- **Data:** every partner has 5 activated orders, one draft and one return, and all last orders are dated 2026-11-23,
+  so a partner insight on this seed data gives three nearly equal rows.
+
 ## Sources
 
 - Salesforce Help: SQL Rules for Calculated Insights; Data Types for Insights SQL; Create a Calculated Insight with
   SQL; Developer Edition Limits and Guidelines for Data 360; Data 360 Limits and Guidelines
-- Data 360 Connect API spec, `cdp-connect-api-Swagger.yaml` (paths `/ssot/calculated-insights*`)
+- Data 360 Connect API spec, `cdp-connect-api-Swagger.yaml` (paths `/ssot/calculated-insights*`, `/ssot/data-streams*`,
+  `/ssot/data-model-objects*`, `/ssot/data-model-object-mappings*`, `/ssot/connections/{id}/objects/{object}/fields`)
+- Data 360 DMO and Mapping Guide: Order DLO Mappings, OrderItem DLO Mappings, Sales Order DMO
