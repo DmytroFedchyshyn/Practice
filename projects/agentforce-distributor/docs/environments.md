@@ -49,7 +49,7 @@ never go here: the repository is public.
   `Answer_From_Documents`, and Ukrainian answers; published from the repository's script. Active from 2026-12-16
   until version 8 (D-62).
 - Version 8 (2026-12-18) adds `list_low_stock` on `ListLowStockAction`, which reads the calculated insight
-  `ERP_Stock_By_Product__cio` (D-65); published from the repository's script. **Active since 2026-12-18**.
+  `ERP_Stock_By_Product__cio` (D-65); published from the repository's script. Active on 2026-12-18 until version 9 (D-72).
 - Version 9 (2026-12-18) adds the `erp_account` subagent with `get_credit_position` and `create_erp_order`, which call
   the mock ERP on AWS through the `Distributor_ERP` Named Credential. Published with `--skip-retrieve`; active from
   2026-12-18 (D-72).
