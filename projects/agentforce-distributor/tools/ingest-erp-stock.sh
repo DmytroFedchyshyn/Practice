@@ -6,13 +6,15 @@
 #   tools/ingest-erp-stock.sh test <payload.json>   # validate the rows against the schema; ingests nothing
 #   tools/ingest-erp-stock.sh send <payload.json>   # upsert the rows (202 Accepted; processed in about 3 minutes)
 #
+# The same connection takes the ERP's contacts (D-83): OBJECT=erp_contact tools/ingest-erp-stock.sh send <payload.json>
+#
 # Needs in .env (never committed): INGEST_USER (username) and INGEST_CONSUMER_KEY (the app's consumer key); the
 # private key is .secrets/erp-stock-feed.key. LOGIN_URL defaults to https://login.salesforce.com.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 SOURCE=ERP_Stock_Feed
-OBJECT=erp_stock_level
+OBJECT="${OBJECT:-erp_stock_level}"
 KEY=.secrets/erp-stock-feed.key
 LOGIN_URL="${LOGIN_URL:-https://login.salesforce.com}"
 

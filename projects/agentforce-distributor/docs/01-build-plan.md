@@ -121,7 +121,11 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
       in the `orders` subagent, deployed; live preview of the local script passed
     - [ ] Publish and activate the agent version with `get_partner_summary`, together with the partner profile work
       of the messenger gateway, which changes the same script
-- [ ] Identity resolution
+- [ ] Identity resolution (D-83, [research](investigation/09-identity-resolution.md)):
+  - [x] Second source: object `erp_contact` on the ERP connection, stream and mappings to Individual, Contact Point
+    Email and Contact Point Phone; 8 invented ERP contacts sent
+  - [ ] Activate `Contact_Home` (owner, in the UI) and run it: the 6 CRM contacts
+  - [ ] Ruleset (match and reconciliation rules), run by hand, check the unified profiles
 - [ ] Segments
 
 ## Phase 3b: The agent calls the ERP

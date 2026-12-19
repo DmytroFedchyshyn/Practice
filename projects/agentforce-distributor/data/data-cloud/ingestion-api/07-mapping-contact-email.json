@@ -1,0 +1,22 @@
+{
+  "sourceEntityDeveloperName": "set by the script from the data stream",
+  "targetEntityDeveloperName": "ssot__ContactPointEmail__dlm",
+  "fieldMapping": [
+    {
+      "sourceFieldDeveloperName": "contact_key__c",
+      "targetFieldDeveloperName": "ssot__Id__c"
+    },
+    {
+      "sourceFieldDeveloperName": "contact_key__c",
+      "targetFieldDeveloperName": "ssot__PartyId__c"
+    },
+    {
+      "sourceFieldDeveloperName": "email__c",
+      "targetFieldDeveloperName": "ssot__EmailAddress__c"
+    },
+    {
+      "sourceFieldDeveloperName": "updated_at__c",
+      "targetFieldDeveloperName": "ssot__LastModifiedDate__c"
+    }
+  ]
+}

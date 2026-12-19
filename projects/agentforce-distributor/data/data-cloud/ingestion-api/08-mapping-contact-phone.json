@@ -1,0 +1,22 @@
+{
+  "sourceEntityDeveloperName": "set by the script from the data stream",
+  "targetEntityDeveloperName": "ssot__ContactPointPhone__dlm",
+  "fieldMapping": [
+    {
+      "sourceFieldDeveloperName": "contact_key__c",
+      "targetFieldDeveloperName": "ssot__Id__c"
+    },
+    {
+      "sourceFieldDeveloperName": "contact_key__c",
+      "targetFieldDeveloperName": "ssot__PartyId__c"
+    },
+    {
+      "sourceFieldDeveloperName": "phone__c",
+      "targetFieldDeveloperName": "ssot__TelephoneNumber__c"
+    },
+    {
+      "sourceFieldDeveloperName": "updated_at__c",
+      "targetFieldDeveloperName": "ssot__LastModifiedDate__c"
+    }
+  ]
+}

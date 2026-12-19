@@ -1,0 +1,38 @@
+{
+  "name": "ERP_Stock_Feed_erp_contact",
+  "label": "ERP Stock Feed - erp_contact",
+  "datastreamType": "INGEST_API",
+  "connectorInfo": {
+    "connectorType": "IngestApi",
+    "connectorDetails": {
+      "name": "ERP_Stock_Feed",
+      "events": [
+        "erp_contact"
+      ]
+    }
+  },
+  "dataLakeObjectInfo": {
+    "name": "ERP_Stock_Feed_erp_contact",
+    "label": "ERP Stock Feed - erp_contact",
+    "category": "Profile",
+    "recordModifiedFieldName": "updated_at",
+    "dataspaceInfo": [
+      {
+        "name": "default"
+      }
+    ],
+    "dataLakeFieldInputRepresentations": [
+      {
+        "name": "contact_key",
+        "label": "contact_key",
+        "dataType": "Text",
+        "isPrimaryKey": true
+      }
+    ]
+  },
+  "refreshConfig": {
+    "refreshMode": "UPSERT"
+  },
+  "sourceFields": [],
+  "mappings": []
+}

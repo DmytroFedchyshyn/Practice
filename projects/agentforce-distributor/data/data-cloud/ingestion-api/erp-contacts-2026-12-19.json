@@ -1,0 +1,84 @@
+{
+  "data": [
+    {
+      "contact_key": "ERP-C-1001",
+      "partner_code": "BOR-001",
+      "first_name": "Olena",
+      "last_name": "Hrytsenko",
+      "job_title": "Purchasing Manager",
+      "email": "Olena.Hrytsenko@Borealis.example.com",
+      "phone": "+44 20 7946 0101",
+      "updated_at": "2026-12-19T08:00:00.000Z"
+    },
+    {
+      "contact_key": "ERP-C-1002",
+      "partner_code": "BOR-001",
+      "first_name": "Taras",
+      "last_name": "Melnyk",
+      "job_title": "Warehouse Lead",
+      "email": "taras.melnyk@borealis.example.com",
+      "phone": "+44 20 7946 0102",
+      "updated_at": "2026-12-19T08:00:00.000Z"
+    },
+    {
+      "contact_key": "ERP-C-1003",
+      "partner_code": "BOR-001",
+      "first_name": "Petro",
+      "last_name": "Shevchuk",
+      "job_title": "Accounts Payable",
+      "email": "orders@borealis.example.com",
+      "phone": "+44 20 7946 0100",
+      "updated_at": "2026-12-19T08:00:00.000Z"
+    },
+    {
+      "contact_key": "ERP-C-1004",
+      "partner_code": "BOR-001",
+      "first_name": "Halyna",
+      "last_name": "Shevchuk",
+      "job_title": "Accounts Payable",
+      "email": "orders@borealis.example.com",
+      "phone": "+44 20 7946 0100",
+      "updated_at": "2026-12-19T08:00:00.000Z"
+    },
+    {
+      "contact_key": "ERP-C-2001",
+      "partner_code": "KES-002",
+      "first_name": "Irina",
+      "last_name": "Savchuk",
+      "job_title": "Owner",
+      "email": "IRYNA.SAVCHUK@KESTREL.EXAMPLE.COM",
+      "phone": "+44 161 496 0201",
+      "updated_at": "2026-12-19T08:00:00.000Z"
+    },
+    {
+      "contact_key": "ERP-C-2002",
+      "partner_code": "KES-002",
+      "first_name": "Andrii",
+      "last_name": "Bondar",
+      "job_title": "Buyer",
+      "email": "andrii.b@kestrel.example.com",
+      "phone": "+44 161 496 0202",
+      "updated_at": "2026-12-19T08:00:00.000Z"
+    },
+    {
+      "contact_key": "ERP-C-3001",
+      "partner_code": "MAR-003",
+      "first_name": "Sofia",
+      "last_name": "Kovalenko",
+      "job_title": "Procurement Director",
+      "email": "sofiia.kovalenko@marlowfinch.example.com",
+      "phone": "+44 117 496 0301",
+      "updated_at": "2026-12-19T08:00:00.000Z"
+    },
+    {
+      "contact_key": "ERP-C-3002",
+      "partner_code": "MAR-003",
+      "first_name": "Oksana",
+      "last_name": "Lysenko",
+      "job_title": "Logistics Coordinator",
+      "email": "oksana.lysenko@marlowfinch.example.com",
+      "phone": "+44 117 496 0302",
+      "updated_at": "2026-12-19T08:00:00.000Z"
+    }
+  ]
+}

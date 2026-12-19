@@ -1,0 +1,53 @@
+# Identity resolution
+
+Research for D-83, 2026-12-19.
+
+## What the org had
+
+- No identity resolution ruleset. Developer Edition allows **2 rulesets per org** and never runs them on a schedule:
+  every run is started by hand (Run Ruleset) (Developer Edition Limits and Guidelines for Data 360).
+- `Contact_Home`, the CRM Contact stream, existed with its mappings to Individual (21 fields), Contact Point Email
+  and Contact Point Phone, but `INACTIVE` and never run, so Individual was empty. Contact Point Phone held the 4
+  account phones of `Account_Home`.
+- CRM: 6 contacts, two per partner, with e-mail and no phone.
+
+## Second source: ERP contacts
+
+- Object `erp_contact` added to the ERP connection's schema (`02-schema.json`; `schema-test` first, then `PUT`):
+  `contact_key` (primary key), `partner_code`, `first_name`, `last_name`, `job_title`, `email`, `phone`,
+  `updated_at`. The connection keeps its label "ERP Stock Feed" although it now carries contacts too.
+- Stream from `05-data-stream-contact.json`, category **Profile**, modified field `updated_at`; Data Cloud appended a
+  suffix to its name. Mappings `06`–`08`: `contact_key` is the Individual's Id, Party Id and external record Id, and the
+  Id and Party Id of both contact points, as the CRM mapping does with the contact Id.
+- `tools/ingestion-api-setup.sh` and `tools/ingest-erp-stock.sh` take `OBJECT=erp_contact`.
+- **The first send was lost:** rows sent about two minutes after the stream was created, while its mappings were
+  still `CREATING`, were accepted (202) and never reached the DLO; after 9 minutes it was empty. The same payload sent
+  again reached the DLO and the DMOs within 4 minutes: 8 Individuals, 8 e-mails, 12 phones with the account phones.
+  Wait until a new stream and its mappings are ready before the first send.
+
+## The invented ERP export (`erp-contacts-2026-12-19.json`)
+
+| ERP contact | Against the CRM | Expected |
+|---|---|---|
+| Olena Hrytsenko | e-mail in another case | merged |
+| Taras Melnyk | same e-mail | merged |
+| Petro and Halyna Shevchuk | one office mailbox and phone, one surname | **not** merged: over-matching test |
+| Irina Savchuk | Iryna in the CRM, e-mail in capitals | merged by normalized e-mail and fuzzy first name |
+| Andrii Bondar | another e-mail, no phone in the CRM | stays apart: the data, not the rules |
+| Sofia Kovalenko | Sofiia in the CRM, same e-mail | merged |
+| Oksana Lysenko | not in the CRM | a profile of her own |
+
+6 CRM and 8 ERP records should give **10 unified profiles**.
+
+## Activating `Contact_Home`
+
+- `POST /ssot/data-streams/Contact_Home/actions/run` answered "Data Stream status must be ACTIVE";
+  `PATCH /ssot/data-streams/Contact_Home` with `isEnabled` answered "Unrecognized field". Activation is a UI step:
+  Data Streams page, select the inactive stream, **Activate** (Salesforce Help, Activate Data Stream Sync for Data 360).
+  A known issue says the Activate button can be missing for streams created by Easy Setup.
+
+## Sources
+
+- Salesforce Help: Developer Edition Limits and Guidelines for Data 360; Activate Data Stream Sync for Data 360;
+  Create a Salesforce CRM Data Stream
+- Knowledge base: `salesforce/sf-data-360-identity-resolution.md`, `salesforce/sf-data-360-data-model.md`

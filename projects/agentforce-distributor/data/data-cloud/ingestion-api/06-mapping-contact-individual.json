@@ -1,0 +1,34 @@
+{
+  "sourceEntityDeveloperName": "set by the script from the data stream",
+  "targetEntityDeveloperName": "ssot__Individual__dlm",
+  "fieldMapping": [
+    {
+      "sourceFieldDeveloperName": "contact_key__c",
+      "targetFieldDeveloperName": "ssot__Id__c"
+    },
+    {
+      "sourceFieldDeveloperName": "contact_key__c",
+      "targetFieldDeveloperName": "ssot__PartyId__c"
+    },
+    {
+      "sourceFieldDeveloperName": "contact_key__c",
+      "targetFieldDeveloperName": "ssot__ExternalRecordId__c"
+    },
+    {
+      "sourceFieldDeveloperName": "first_name__c",
+      "targetFieldDeveloperName": "ssot__FirstName__c"
+    },
+    {
+      "sourceFieldDeveloperName": "last_name__c",
+      "targetFieldDeveloperName": "ssot__LastName__c"
+    },
+    {
+      "sourceFieldDeveloperName": "job_title__c",
+      "targetFieldDeveloperName": "ssot__TitleName__c"
+    },
+    {
+      "sourceFieldDeveloperName": "updated_at__c",
+      "targetFieldDeveloperName": "ssot__LastModifiedDate__c"
+    }
+  ]
+}
