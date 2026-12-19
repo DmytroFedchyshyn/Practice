@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { parseUpdate } from '../lambda/channels/telegram';
 import { userHash } from '../lambda/core/channel';
-import { agentText, asLinkCode, botText, canReuseSession, commandOf, isSameSecret, SESSION_IDLE_MS, sessionVariables, splitText } from '../lambda/core/rules';
+import { agentText, asLinkCode, botText, canReuseSession, commandOf, deliveryCalendar, isSameSecret, SESSION_IDLE_MS, sessionVariables, splitText } from '../lambda/core/rules';
 
 describe('userHash', () => {
     it('is the lower-case hex SHA-256 of channel and user, the same for number and text', () => {
@@ -97,12 +97,14 @@ describe('canReuseSession', () => {
 describe('sessionVariables', () => {
     const olena = { contactId: 'C1', accountId: 'A' };
     const value = (languageCode?: string) => sessionVariables(olena, 'Telegram', languageCode).find((v) => v.name === 'partner_language')?.value;
-    it('gives the agent the account, the contact, the language and the channel', () => {
-        assert.deepEqual(sessionVariables(olena, 'Telegram', 'uk'), [
+    it('gives the agent the account, the contact, the language, the channel and the calendar', () => {
+        const now = new Date('2026-12-19T13:00:00Z');
+        assert.deepEqual(sessionVariables(olena, 'Telegram', 'uk', now), [
             { name: 'partner_account_id', type: 'Text', value: 'A' },
             { name: 'partner_contact_id', type: 'Text', value: 'C1' },
             { name: 'partner_language', type: 'Text', value: 'uk' },
-            { name: 'conversation_channel', type: 'Text', value: 'Telegram' }
+            { name: 'conversation_channel', type: 'Text', value: 'Telegram' },
+            { name: 'delivery_calendar', type: 'Text', value: deliveryCalendar(now) }
         ]);
     });
     it('keeps only a primary language code', () => {
@@ -120,10 +122,27 @@ describe('agentText', () => {
     });
 });
 
+describe('deliveryCalendar', () => {
+    it('names today and the next two weeks with their weekdays, in UTC', () => {
+        const calendar = deliveryCalendar(new Date('2026-12-19T23:30:00Z'));
+        assert.match(calendar, /^Today is Saturday 2026-12-19\. The next days: Sunday 2026-12-20, Monday 2026-12-21, Tuesday 2026-12-22,/);
+        assert.match(calendar, /Saturday 2027-01-02\.$/);
+        assert.equal(calendar.split(', ').length, 14);
+    });
+});
+
 describe('botText', () => {
-    it('answers in Ukrainian for a Ukrainian Telegram and in English otherwise', () => {
-        assert.match(botText('notLinked', 'uk'), /код/);
+    it('answers in Ukrainian for Ukrainian, in English for another language, and in both when none is known', () => {
+        assert.match(botText('notLinked', 'uk-UA'), /код/);
+        assert.doesNotMatch(botText('notLinked', 'uk'), /code/);
         assert.match(botText('notLinked', 'en'), /code/);
-        assert.match(botText('notLinked'), /code/);
+        assert.doesNotMatch(botText('notLinked', 'pl'), /код/);
+        assert.match(botText('notLinked'), /^Цей чат.*\n\nThis chat/s);
+    });
+    it('names the person in the linked message when the link gives a first name', () => {
+        assert.match(botText('linked', 'uk', 'Olena'), /^Готово, Olena: цей чат тепер прив'язано до вас/);
+        assert.match(botText('linked', 'en', 'Olena'), /^Done, Olena: this chat is now linked to you/);
+        assert.match(botText('linked', 'en', null), /^Done: this chat/);
+        assert.match(botText('linked', undefined, ' '), /^Готово: .*\n\nDone: /s);
     });
 });

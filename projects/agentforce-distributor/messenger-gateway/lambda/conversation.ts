@@ -106,7 +106,7 @@ async function redeem(
     if (isLinked(answer)) {
         await db.send(new DeleteCommand({ TableName: TABLE, Key: key }));
         await forgetSession(salesforce, channel, userHash);
-        await reply(botText('linked', lang));
+        await reply(botText('linked', lang, answer.firstName));
         return 'linked';
     }
     await db.send(

@@ -70,6 +70,8 @@ export function splitText(text: string, max: number): string[] {
 export interface Partner {
     contactId: string;
     accountId: string;
+    /** The contact's first name, for the gateway's own messages (D-85); absent when the contact has none. */
+    firstName?: string | null;
 }
 
 /** An agent session variable as the Agent API takes it. */
@@ -79,18 +81,42 @@ export interface SessionVariable {
     value: string;
 }
 
+/** Days the delivery calendar lists after today: two weeks cover "next week" and every weekday name. */
+export const CALENDAR_DAYS = 14;
+const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
 /**
- * The variables a new agent session gets (D-78, D-80): the partner from the link, the channel, and the messenger's
- * language as a primary language code (uk, en), or empty when the messenger sends none or something else.
+ * Today and the next CALENDAR_DAYS days with their weekdays, in UTC like the ERP's delivery check (D-85), so the agent
+ * can offer the calendar day a partner means by "next Tuesday" instead of working dates out itself.
  */
-export function sessionVariables(partner: Partner, channel: string, languageCode?: string): SessionVariable[] {
-    const primary = (languageCode ?? '').toLowerCase().split(/[-_]/)[0];
+export function deliveryCalendar(now: Date): string {
+    const day = (offset: number) => {
+        const date = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + offset));
+        return `${WEEKDAYS[date.getUTCDay()]} ${date.toISOString().slice(0, 10)}`;
+    };
+    const next = Array.from({ length: CALENDAR_DAYS }, (_, i) => day(i + 1));
+    return `Today is ${day(0)}. The next days: ${next.join(', ')}.`;
+}
+
+/**
+ * The variables a new agent session gets (D-78, D-80, D-85): the partner from the link, the channel, the messenger's
+ * language as a primary language code (uk, en), or empty when the messenger sends none or something else, and the
+ * delivery calendar.
+ */
+export function sessionVariables(partner: Partner, channel: string, languageCode?: string, now: Date = new Date()): SessionVariable[] {
     return [
         { name: 'partner_account_id', type: 'Text', value: partner.accountId },
         { name: 'partner_contact_id', type: 'Text', value: partner.contactId },
-        { name: 'partner_language', type: 'Text', value: /^[a-z]{2,3}$/.test(primary) ? primary : '' },
-        { name: 'conversation_channel', type: 'Text', value: channel }
+        { name: 'partner_language', type: 'Text', value: primaryLanguage(languageCode) },
+        { name: 'conversation_channel', type: 'Text', value: channel },
+        { name: 'delivery_calendar', type: 'Text', value: deliveryCalendar(now) }
     ];
+}
+
+/** The primary language code of a messenger's language (uk-UA gives uk), or empty when there is none. */
+export function primaryLanguage(languageCode?: string): string {
+    const primary = (languageCode ?? '').toLowerCase().split(/[-_]/)[0];
+    return /^[a-z]{2,3}$/.test(primary) ? primary : '';
 }
 
 export interface ChatState {
@@ -121,21 +147,24 @@ export function agentText(response: unknown): string {
         .join('\n\n');
 }
 
-/** Short texts of the gateway itself, in Ukrainian or English by the user's messenger language. */
-export function botText(key: 'welcome' | 'notLinked' | 'linked' | 'badCode' | 'tooManyCodes' | 'unlinked' | 'notLinkedYet' | 'newSession' | 'help' | 'error', lang?: string): string {
-    const uk = (lang ?? '').startsWith('uk');
+/**
+ * Short texts of the gateway itself (D-85): Ukrainian or English by the messenger's language, and both, Ukrainian
+ * first, when the messenger sends none (Slack). The linked message names the contact when the link gives a first name.
+ */
+export function botText(key: 'welcome' | 'notLinked' | 'linked' | 'badCode' | 'tooManyCodes' | 'unlinked' | 'notLinkedYet' | 'newSession' | 'help' | 'error', lang?: string, firstName?: string | null): string {
+    const name = firstName?.trim();
     const texts: Record<typeof key, [string, string]> = {
         welcome: [
             'Hi! I am the distributor\'s partner assistant. To start, send me the one-time code your account manager gave you.',
             'Вітаю! Я помічник дистриб\'ютора для партнерів. Щоб почати, надішліть одноразовий код від вашого менеджера.'
         ],
         notLinked: [
-            'This chat is not linked to a partner account yet. Ask your account manager for a one-time code and send it here.',
-            'Цей чат ще не прив\'язаний до акаунта партнера. Попросіть у менеджера одноразовий код і надішліть його сюди.'
+            'This chat is not linked to you yet. Ask your account manager for a one-time code and send it here.',
+            'Цей чат ще не прив\'язаний до вас. Попросіть у менеджера одноразовий код і надішліть його сюди.'
         ],
         linked: [
-            'Done: this chat now acts for your partner account. How can I help? You can ask about orders, stock, returns, your credit or place an order.',
-            'Готово: цей чат прив\'язано до вашого акаунта. Чим допомогти? Питайте про замовлення, склад, повернення, кредит або зробіть замовлення.'
+            `${name ? `Done, ${name}` : 'Done'}: this chat is now linked to you. How can I help? You can ask about orders, stock, returns, your credit or place an order.`,
+            `${name ? `Готово, ${name}` : 'Готово'}: цей чат тепер прив\'язано до вас. Чим допомогти? Питайте про замовлення, склад, повернення, кредит або зробіть замовлення.`
         ],
         badCode: [
             'That code is not valid or has expired. Ask your account manager for a new one.',
@@ -145,8 +174,8 @@ export function botText(key: 'welcome' | 'notLinked' | 'linked' | 'badCode' | 't
             'Too many attempts. Please try again in an hour.',
             'Забагато спроб. Спробуйте, будь ласка, за годину.'
         ],
-        unlinked: ['This chat is no longer linked to your account.', 'Цей чат більше не прив\'язаний до вашого акаунта.'],
-        notLinkedYet: ['This chat is not linked to any account.', 'Цей чат не прив\'язаний до жодного акаунта.'],
+        unlinked: ['This chat is no longer linked to you.', 'Цей чат більше не прив\'язаний до вас.'],
+        notLinkedYet: ['This chat is not linked to anyone.', 'Цей чат ні до кого не прив\'язаний.'],
         newSession: ['Starting a new conversation.', 'Починаємо нову розмову.'],
         help: [
             'Commands: /new starts a new conversation, /unlink unlinks this chat. Otherwise just write your question.',
@@ -154,5 +183,10 @@ export function botText(key: 'welcome' | 'notLinked' | 'linked' | 'badCode' | 't
         ],
         error: ['Sorry, something went wrong. Please try again in a moment.', 'Вибачте, щось пішло не так. Спробуйте за хвилину.']
     };
-    return texts[key][uk ? 1 : 0];
+    const [english, ukrainian] = texts[key];
+    const language = primaryLanguage(lang);
+    if (!language) {
+        return `${ukrainian}\n\n${english}`;
+    }
+    return language === 'uk' ? ukrainian : english;
 }
