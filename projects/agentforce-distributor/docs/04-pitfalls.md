@@ -541,3 +541,28 @@ either. Mapping the phone a second time to Formatted E164 Phone Number made it w
 it is (spaces included) and "exact normalized" ignores spaces without adding a missing country code: `0161 496 0202` did
 not match `+44 161 496 0202`, the same number with the code did. Map the field the rule reads, and turn national numbers
 into E.164 before Data Cloud (D-83, [research](investigation/09-identity-resolution.md#making-the-phone-rule-work)).
+
+## Agent tests: the router's action counts, "no actions" never passes (2026-12-19)
+
+The router runs `get_partner_profile` at the start of every session, deterministically, and the legacy Testing Center
+lists it among the actions of every test case. An expected `[]` ("the agent calls nothing") failed in all four tests
+that had it, while `[get_credit_position]` passed against `['get_partner_profile', 'get_credit_position']`: the action
+check asks whether the expected actions are among the ones called, in order, not for the exact list. So the absence of
+an action cannot be asserted there; a test where nothing else should run expects `[get_partner_profile]` and checks
+the rest in the answer (D-86).
+
+## A string check on the agent's answer errors and the test still passes (2026-12-19)
+
+To check the greeting, which the LLM judge ignored (three answers without "Олено" scored PASS), each test got a
+`string_comparison` with `contains` on `$.generatedData.outcome`, the answer's text in `sf agent test results
+--verbose`. The legacy Testing Center turned the path into `…planner_response.lastExecution.outcome` and answered
+"Error parsing JSONPath", status ERROR, result null, and the CLI counted those cases as passing ("Passing 1, Failing 0"
+for eleven cases). Salesforce's examples of custom evaluations reach only action inputs and outputs
+(`$.generatedData.invokedActions[...]`). The greeting is now checked by `tools/agent-tests.sh` on the results' JSON.
+
+## `sf agent test create` writes the test with org IDs into force-app/main (2026-12-19)
+
+Besides deploying the test, `sf agent test create` writes its `AiEvaluationDefinition` to
+`force-app/main/default/aiEvaluationDefinitions/`, outside this project's package folder, with the context variables'
+record IDs in it. The repository is public, so the script deletes the folder after each create, and the spec in Git is
+a template with placeholders (D-86).
