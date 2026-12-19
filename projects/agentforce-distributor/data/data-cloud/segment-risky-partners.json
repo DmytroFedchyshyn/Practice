@@ -1,0 +1,10 @@
+{
+  "developerName": "Risky_Partners",
+  "displayName": "Risky Partners",
+  "description": "Partner accounts with three or more return requests, or no activated order for more than 30 days.",
+  "segmentOnApiName": "ssot__Account__dlm",
+  "segmentType": "UI",
+  "publishSchedule": "NoRefresh",
+  "lookbackPeriod": "P90D",
+  "includeCriteria": "{\"type\":\"LogicalComparison\",\"operator\":\"or\",\"filters\":[{\"type\":\"CalculatedInsight\",\"subject\":{\"objectApiName\":\"Partner_Order_Summary__cio\",\"fieldApiName\":\"account_id__c\"},\"path\":[[{\"objectApiName\":\"ssot__Account__dlm\",\"fieldApiName\":\"ssot__Id__c\"},{\"objectApiName\":\"Partner_Order_Summary__cio\",\"fieldApiName\":\"account_id__c\"}]],\"comparison\":{\"type\":\"NumberComparison\",\"path\":null,\"joinPath\":null,\"subject\":{\"objectApiName\":\"Partner_Order_Summary__cio\",\"fieldApiName\":\"days_since_last_order__c\"},\"selfReference\":false,\"operator\":\"greater than\",\"businessTypeArgument\":null,\"subjectFieldDataType\":\"NUMBER\",\"subjectFieldBusinessType\":\"NUMBER\",\"subjectFieldSourceType\":null,\"value\":30},\"measureRollupable\":true},{\"type\":\"CalculatedInsight\",\"subject\":{\"objectApiName\":\"Partner_Return_Summary__cio\",\"fieldApiName\":\"account_id__c\"},\"path\":[[{\"objectApiName\":\"ssot__Account__dlm\",\"fieldApiName\":\"ssot__Id__c\"},{\"objectApiName\":\"Partner_Return_Summary__cio\",\"fieldApiName\":\"account_id__c\"}]],\"comparison\":{\"type\":\"NumberComparison\",\"path\":null,\"joinPath\":null,\"subject\":{\"objectApiName\":\"Partner_Return_Summary__cio\",\"fieldApiName\":\"return_count__c\"},\"selfReference\":false,\"operator\":\"greater than or equal\",\"businessTypeArgument\":null,\"subjectFieldDataType\":\"NUMBER\",\"subjectFieldBusinessType\":\"NUMBER\",\"subjectFieldSourceType\":null,\"value\":3},\"measureRollupable\":true}]}"
+}
