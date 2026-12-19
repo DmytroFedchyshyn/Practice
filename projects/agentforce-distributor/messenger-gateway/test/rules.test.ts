@@ -123,11 +123,18 @@ describe('agentText', () => {
 });
 
 describe('deliveryCalendar', () => {
-    it('names today and the next two weeks with their weekdays, in UTC', () => {
+    it('names the rest of this week and the next two weeks, Monday to Sunday, in UTC', () => {
         const calendar = deliveryCalendar(new Date('2026-12-19T23:30:00Z'));
-        assert.match(calendar, /^Today is Saturday 2026-12-19\. The next days: Sunday 2026-12-20, Monday 2026-12-21, Tuesday 2026-12-22,/);
-        assert.match(calendar, /Saturday 2027-01-02\.$/);
-        assert.equal(calendar.split(', ').length, 14);
+        assert.equal(
+            calendar,
+            'Today is Saturday 2026-12-19. Rest of this week: Sunday 2026-12-20.' +
+                ' Next week: Monday 2026-12-21, Tuesday 2026-12-22, Wednesday 2026-12-23, Thursday 2026-12-24, Friday 2026-12-25, Saturday 2026-12-26, Sunday 2026-12-27.' +
+                ' The week after: Monday 2026-12-28, Tuesday 2026-12-29, Wednesday 2026-12-30, Thursday 2026-12-31, Friday 2027-01-01, Saturday 2027-01-02, Sunday 2027-01-03.'
+        );
+    });
+    it('starts next week on the coming Monday on any day, also a Sunday or a Monday', () => {
+        assert.match(deliveryCalendar(new Date('2026-12-20T10:00:00Z')), /Today is Sunday 2026-12-20\. Today is the last day of this week\. Next week: Monday 2026-12-21,/);
+        assert.match(deliveryCalendar(new Date('2026-12-21T10:00:00Z')), /Rest of this week: Tuesday 2026-12-22, .*Sunday 2026-12-27\. Next week: Monday 2026-12-28,/);
     });
 });
 

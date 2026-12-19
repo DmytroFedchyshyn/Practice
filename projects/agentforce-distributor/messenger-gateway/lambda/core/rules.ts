@@ -81,21 +81,28 @@ export interface SessionVariable {
     value: string;
 }
 
-/** Days the delivery calendar lists after today: two weeks cover "next week" and every weekday name. */
-export const CALENDAR_DAYS = 14;
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
 /**
- * Today and the next CALENDAR_DAYS days with their weekdays, in UTC like the ERP's delivery check (D-85), so the agent
- * can offer the calendar day a partner means by "next Tuesday" instead of working dates out itself.
+ * Today, the rest of this week and the next two weeks, Monday to Sunday, with their weekdays, in UTC like the ERP's
+ * delivery check (D-85). The weeks are named, so the agent looks "next Tuesday" up instead of working dates out: a
+ * model counted "next week" from the wrong Monday when it had only a list of days.
  */
 export function deliveryCalendar(now: Date): string {
+    const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
     const day = (offset: number) => {
-        const date = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + offset));
+        const date = new Date(today + offset * 86_400_000);
         return `${WEEKDAYS[date.getUTCDay()]} ${date.toISOString().slice(0, 10)}`;
     };
-    const next = Array.from({ length: CALENDAR_DAYS }, (_, i) => day(i + 1));
-    return `Today is ${day(0)}. The next days: ${next.join(', ')}.`;
+    const days = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => day(from + i)).join(', ');
+    // Days until Sunday: 0 on a Sunday, 6 on a Monday.
+    const restOfWeek = (7 - new Date(today).getUTCDay()) % 7;
+    const thisWeek = restOfWeek ? ` Rest of this week: ${days(1, restOfWeek)}.` : ' Today is the last day of this week.';
+    return (
+        `Today is ${day(0)}.${thisWeek}` +
+        ` Next week: ${days(restOfWeek + 1, restOfWeek + 7)}.` +
+        ` The week after: ${days(restOfWeek + 8, restOfWeek + 14)}.`
+    );
 }
 
 /**
