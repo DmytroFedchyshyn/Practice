@@ -32,14 +32,21 @@ public with sharing class SeedData {
         new List<String>{ 'MAR-003', 'Marlow and Finch Trading', 'Platinum', 'Odesa' }
     };
 
-    // Partner code, first name, last name, email
+    // Partner code, first name, last name, email, phone. The phones match the ERP's contacts (D-83), except
+    // Andrii Bondar's, written without the country code to test how identity resolution normalizes phones.
     private static final List<List<String>> CONTACT_ROWS = new List<List<String>>{
-        new List<String>{ 'BOR-001', 'Olena', 'Hrytsenko', 'olena.hrytsenko@borealis.example.com' },
-        new List<String>{ 'BOR-001', 'Taras', 'Melnyk', 'taras.melnyk@borealis.example.com' },
-        new List<String>{ 'KES-002', 'Iryna', 'Savchuk', 'iryna.savchuk@kestrel.example.com' },
-        new List<String>{ 'KES-002', 'Andrii', 'Bondar', 'andrii.bondar@kestrel.example.com' },
-        new List<String>{ 'MAR-003', 'Sofiia', 'Kovalenko', 'sofiia.kovalenko@marlowfinch.example.com' },
-        new List<String>{ 'MAR-003', 'Maksym', 'Tkachuk', 'maksym.tkachuk@marlowfinch.example.com' }
+        new List<String>{ 'BOR-001', 'Olena', 'Hrytsenko', 'olena.hrytsenko@borealis.example.com', '+44 20 7946 0101' },
+        new List<String>{ 'BOR-001', 'Taras', 'Melnyk', 'taras.melnyk@borealis.example.com', '+44 20 7946 0102' },
+        new List<String>{ 'KES-002', 'Iryna', 'Savchuk', 'iryna.savchuk@kestrel.example.com', '+44 161 496 0201' },
+        new List<String>{ 'KES-002', 'Andrii', 'Bondar', 'andrii.bondar@kestrel.example.com', '0161 496 0202' },
+        new List<String>{
+            'MAR-003',
+            'Sofiia',
+            'Kovalenko',
+            'sofiia.kovalenko@marlowfinch.example.com',
+            '+44 117 496 0301'
+        },
+        new List<String>{ 'MAR-003', 'Maksym', 'Tkachuk', 'maksym.tkachuk@marlowfinch.example.com', '+44 117 496 0303' }
     };
 
     // Warehouse code, name, city
@@ -198,6 +205,7 @@ public with sharing class SeedData {
             record.AccountId = accounts.get(row[0]).Id;
             record.FirstName = row[1];
             record.LastName = row[2];
+            record.Phone = row[4];
             records.add(record);
             if (!primaryByCode.containsKey(row[0])) {
                 primaryByCode.put(row[0], record);

@@ -120,6 +120,19 @@ private class SeedDataTest {
     }
 
     @IsTest
+    static void contactsCarryAPhoneForIdentityResolution() {
+        SeedData.run();
+
+        Assert.areEqual(
+            0,
+            [SELECT COUNT() FROM Contact WHERE Account.Partner_Code__c != NULL AND Phone = NULL],
+            'Every partner contact has a phone'
+        );
+        Contact andrii = [SELECT Phone FROM Contact WHERE Email = 'andrii.bondar@kestrel.example.com'];
+        Assert.areEqual('0161 496 0202', andrii.Phone, 'Kept without the country code to test normalization');
+    }
+
+    @IsTest
     static void runIsRepeatable() {
         SeedData.run();
         Set<Id> firstRunOrders = new Map<Id, Order>([SELECT Id FROM Order]).keySet();
