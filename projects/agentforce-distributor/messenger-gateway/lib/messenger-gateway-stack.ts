@@ -70,7 +70,12 @@ export class MessengerGatewayStack extends Stack {
         });
         queue.grantSendMessages(ingress);
         // The public entry may read each channel's webhook secret and nothing else.
-        ingress.addToRolePolicy(new PolicyStatement({ actions: ['ssm:GetParameters'], resources: [parameter('*/webhook-secret')] }));
+        ingress.addToRolePolicy(
+            new PolicyStatement({
+                actions: ['ssm:GetParameters'],
+                resources: [parameter('*/webhook-secret'), parameter('whatsapp/app-secret'), parameter('whatsapp/verify-token')]
+            })
+        );
 
         // Public URL for the messengers; each adapter checks its messenger's secret or signature.
         const url = ingress.addFunctionUrl({ authType: FunctionUrlAuthType.NONE });

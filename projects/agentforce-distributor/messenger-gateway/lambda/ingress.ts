@@ -16,8 +16,13 @@ export async function handler(event: LambdaFunctionURLEvent): Promise<LambdaFunc
     const request = {
         method: event.requestContext.http.method,
         headers: event.headers,
+        query: event.queryStringParameters ?? {},
         body: event.isBase64Encoded ? Buffer.from(event.body ?? '', 'base64').toString('utf8') : event.body ?? ''
     };
+    const handshake = adapter.handshake ? await adapter.handshake(request) : undefined;
+    if (handshake) {
+        return { statusCode: handshake.statusCode, headers: { 'content-type': 'text/plain' }, body: handshake.body ?? '' };
+    }
     if (!(await adapter.verify(request))) {
         return { statusCode: 401 };
     }

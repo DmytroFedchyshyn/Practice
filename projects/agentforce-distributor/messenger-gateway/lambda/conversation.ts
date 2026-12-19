@@ -71,7 +71,7 @@ async function handle(message: InboundMessage): Promise<void> {
             return;
         }
 
-        await adapter.showTyping(message.replyTo);
+        await adapter.showTyping(message);
         const answer = await converse(salesforce, channel, userHash, { contactId: link.contactId, accountId: link.accountId }, message.text, lang);
         await reply(answer || botText('error', lang));
     } catch (error) {

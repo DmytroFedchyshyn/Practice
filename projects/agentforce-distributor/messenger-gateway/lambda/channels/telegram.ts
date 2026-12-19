@@ -74,7 +74,7 @@ export const telegram: ChannelAdapter = {
         }
     },
 
-    async showTyping(replyTo: string): Promise<void> {
-        await botCall('sendChatAction', { chat_id: Number(replyTo), action: 'typing' }).catch(() => undefined);
+    async showTyping(message: InboundMessage): Promise<void> {
+        await botCall('sendChatAction', { chat_id: Number(message.replyTo), action: 'typing' }).catch(() => undefined);
     }
 };
