@@ -51,8 +51,36 @@ Research for D-83, 2026-12-19.
 - **Before the ruleset:** 14 Individuals (6 `Contact`, 8 ERP), 14 Contact Point Emails, 18 Contact Point Phones (8
   ERP, 4 account phones, and 6 for the CRM contacts, whose phone fields are empty).
 
+## Ruleset `Partner People` (2026-12-19)
+
+- Created in the UI (Data Cloud → Identity Resolution → New → Create New Ruleset): data space `default`, primary
+  object Individual, ruleset ID `PPL1`. Its output objects are `UnifiedssotIndividualPpl1__dlm` and the unified link
+  and contact point objects with the same suffix. "Run jobs automatically" is on, which Developer Edition ignores.
+  `GET /ssot/identity-resolutions/{id}` gives the whole configuration, kept without ids in
+  `data/data-cloud/identity-resolution-partner-people.json`.
+- **Match rules:** the default rules "Fuzzy Name and Normalized Email" (first name fuzzy Medium Precision, last name
+  exact, e-mail exact normalized) and "Fuzzy Name and Normalized Phone" (the same with the phone). The default phone
+  rule compares `ssot__FormattedE164PhoneNumber__c`, which neither the CRM nor the ERP mapping fills, so it cannot
+  match anything yet.
+- **Reconciliation:** first and last name by Source Priority, `Contact_Home` before the ERP; everything else Last
+  Updated, the default.
+- **Runs:** publishing started a job by itself. It took about 25 minutes and was already running when the
+  reconciliation was saved, so the unified Savchuk profile took the ERP's "Irina". A second run (Run Ruleset, about 10
+  minutes) gave "Iryna" from the CRM: reconciliation saved during a run applies from the next run.
+- **Result, 14 source records → 11 unified profiles (21 %):**
+
+  | Expected | Result |
+  |---|---|
+  | Olena, Taras: merged | merged |
+  | Iryna / Irina Savchuk: merged | merged, name from the CRM after the second run |
+  | Petro and Halyna Shevchuk: apart | apart: the fuzzy first name kept the shared mailbox from merging them |
+  | Andrii Bondar: apart | apart |
+  | Sofiia / Sofia Kovalenko: merged | **apart**: fuzzy Medium Precision does not take "Sofia" for "Sofiia", although it takes "Irina" for "Iryna" |
+  | Maksym, Oksana: their own | their own |
+
 ## Sources
 
 - Salesforce Help: Developer Edition Limits and Guidelines for Data 360; Activate Data Stream Sync for Data 360;
   Create a Salesforce CRM Data Stream
+- Salesforce Data Cloud UI: New Ruleset wizard, Add Match Rules (default rules), Update Reconciliation Rule
 - Knowledge base: `salesforce/sf-data-360-identity-resolution.md`, `salesforce/sf-data-360-data-model.md`

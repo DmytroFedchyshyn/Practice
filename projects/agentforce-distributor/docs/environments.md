@@ -84,6 +84,8 @@ never go here: the repository is public.
 - Data stream `Contact_Home` is active since 2026-12-19 (UI, it had been created inactive); its first run brought the
   6 contacts into Individual and the contact points. The ERP connection carries a second object, `erp_contact`, with its
   own stream since 2026-12-19: 8 invented ERP contacts (D-83).
+- Identity resolution ruleset `Partner People` (`PPL1`, Individual, 2026-12-19, UI): 1 of the 2 rulesets of Developer
+  Edition; runs only by hand (Run Ruleset). Last run 2026-12-19: 14 records, 11 unified profiles.
 - CRM data streams `Order_Home` (Engagement, event date `EffectiveDate`), `OrderItem_Home` (Other) and
   `Return_Request_Home` (Engagement, event date `CreatedDate`) are active since 2026-12-18 (Connect API, from
   `data/data-cloud/crm-streams/`, D-76). They map to `ssot__SalesOrder__dlm`, `ssot__SalesOrderProduct__dlm` and the

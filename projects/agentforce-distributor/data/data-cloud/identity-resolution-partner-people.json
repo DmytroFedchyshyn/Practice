@@ -1,0 +1,131 @@
+{
+  "configurationType": "individual",
+  "dataSpaceName": "default",
+  "description": "Unifies partner contacts from the CRM and the ERP (D-83).",
+  "doesRunAutomatically": true,
+  "isCaseSensitive": true,
+  "label": "Partner People",
+  "lastJobCompleted": "2026-12-19T00:57:51.000Z",
+  "matchRules": [
+    {
+      "criteria": [
+        {
+          "caseSensitiveMatch": false,
+          "entityName": "ssot__Individual__dlm",
+          "fieldName": "ssot__FirstName__c",
+          "matchMethodType": "fuzzy",
+          "shouldMatchOnBlank": false
+        },
+        {
+          "caseSensitiveMatch": false,
+          "entityName": "ssot__Individual__dlm",
+          "fieldName": "ssot__LastName__c",
+          "matchMethodType": "exact",
+          "shouldMatchOnBlank": false
+        },
+        {
+          "caseSensitiveMatch": false,
+          "entityName": "ssot__ContactPointEmail__dlm",
+          "fieldName": "ssot__EmailAddress__c",
+          "matchMethodType": "exactnormalized",
+          "shouldMatchOnBlank": false
+        }
+      ],
+      "label": "Fuzzy Name and Normalized Email"
+    },
+    {
+      "criteria": [
+        {
+          "caseSensitiveMatch": false,
+          "entityName": "ssot__Individual__dlm",
+          "fieldName": "ssot__FirstName__c",
+          "matchMethodType": "fuzzy",
+          "shouldMatchOnBlank": false
+        },
+        {
+          "caseSensitiveMatch": false,
+          "entityName": "ssot__Individual__dlm",
+          "fieldName": "ssot__LastName__c",
+          "matchMethodType": "exact",
+          "shouldMatchOnBlank": false
+        },
+        {
+          "caseSensitiveMatch": false,
+          "entityName": "ssot__ContactPointPhone__dlm",
+          "fieldName": "ssot__FormattedE164PhoneNumber__c",
+          "matchMethodType": "exactnormalized",
+          "shouldMatchOnBlank": false
+        }
+      ],
+      "label": "Fuzzy Name and Normalized Phone"
+    }
+  ],
+  "objectApiName": "Individual_PPL1",
+  "reconciliationRules": [
+    {
+      "entityName": "ssot__Individual__dlm",
+      "fields": [
+        {
+          "fieldName": "ssot__LastName__c",
+          "ruleType": "sourcesequence",
+          "shouldIgnoreEmptyValue": true,
+          "sources": [
+            {
+              "name": "Contact_Home__dll"
+            },
+            {
+              "name": "ERP_Stock_Feed_erp_contact_63B0C376__dll"
+            }
+          ]
+        },
+        {
+          "fieldName": "ssot__FirstName__c",
+          "ruleType": "sourcesequence",
+          "shouldIgnoreEmptyValue": true,
+          "sources": [
+            {
+              "name": "Contact_Home__dll"
+            },
+            {
+              "name": "ERP_Stock_Feed_erp_contact_63B0C376__dll"
+            }
+          ]
+        }
+      ],
+      "linkDmoName": "UnifiedLinkssotIndividualPpl1__dlm",
+      "ruleType": "lastupdated",
+      "shouldIgnoreEmptyValue": true,
+      "sources": [],
+      "unifiedDmoName": "UnifiedssotIndividualPpl1__dlm"
+    },
+    {
+      "entityName": "ssot__ContactPointEmail__dlm",
+      "fields": [],
+      "linkDmoName": "UnifiedLinkssotContactPointEmailPpl1__dlm",
+      "ruleType": "lastupdated",
+      "shouldIgnoreEmptyValue": true,
+      "sources": [],
+      "unifiedDmoName": "UnifiedssotContactPointEmailPpl1__dlm"
+    },
+    {
+      "entityName": "ssot__ContactPointPhone__dlm",
+      "fields": [],
+      "linkDmoName": "UnifiedLinkssotContactPointPhonePpl1__dlm",
+      "ruleType": "lastupdated",
+      "shouldIgnoreEmptyValue": true,
+      "sources": [],
+      "unifiedDmoName": "UnifiedssotContactPointPhonePpl1__dlm"
+    },
+    {
+      "entityName": "ssot__ContactPointAddress__dlm",
+      "fields": [],
+      "linkDmoName": "UnifiedLinkssotContactPointAddressPpl1__dlm",
+      "ruleType": "lastupdated",
+      "shouldIgnoreEmptyValue": true,
+      "sources": [],
+      "unifiedDmoName": "UnifiedssotContactPointAddressPpl1__dlm"
+    }
+  ],
+  "rulesetId": "PPL1",
+  "secondaryDmo": "ssot__Individual__dlm"
+}
