@@ -57,4 +57,28 @@ echo "Spec for $AGENT v$version written to $SPEC."
 sf agent test create -o "$ORG" --spec "$SPEC" --api-name "$TEST" --test-runner testing-center --force-overwrite
 # The CLI also writes the test's metadata to force-app/main/default with the org's IDs in it: not for the repository.
 rm -rf force-app/main
-sf agent test run -o "$ORG" --api-name "$TEST" --test-runner testing-center --wait 30 --result-format human --output-dir "$OUT"
+job=$(sf agent test run -o "$ORG" --api-name "$TEST" --test-runner testing-center --wait 30 --json | jq -r '.result.runId // .result.jobId // empty')
+[[ -n "$job" ]] || { echo "The test run gave no job id." >&2; exit 1; }
+sf agent test results -o "$ORG" --job-id "$job" --result-format human --output-dir "$OUT" | tail -8
+sf agent test results -o "$ORG" --job-id "$job" --json > "$OUT/test-result-$job.json"
+
+# What Testing Center cannot check: the first answer of a session greets by first name (D-79, D-85). The results hold
+# no history, so the first answers are the test cases without conversationHistory in the spec, in the same order.
+python3 - "$SPEC" "$OUT/test-result-$job.json" <<'PY'
+import json, re, sys
+cases = open(sys.argv[1], encoding="utf-8").read().split("\n  - utterance: ")[1:]
+first = {i + 1 for i, case in enumerate(cases) if "conversationHistory:" not in case}
+results = json.load(open(sys.argv[2], encoding="utf-8"))["result"]["testCases"]
+failed = 0
+for case in results:
+    expectations = [r for r in case["testResults"] if r.get("result") in ("PASS", "FAILURE")]
+    failures = [r["name"] for r in expectations if r["result"] == "FAILURE"]
+    answer = (case.get("generatedData") or {}).get("outcome") or ""
+    if case["testNumber"] in first and not re.match(r"\s*Олено\b", answer):
+        failures.append("greeting")
+    if failures:
+        failed += 1
+        print(f"FAIL #{case['testNumber']} {case['inputs']['utterance'][:60]!r}: {', '.join(failures)} | {answer[:80]!r}")
+print(f"{len(results) - failed} of {len(results)} test cases pass, the greeting included.")
+sys.exit(1 if failed else 0)
+PY
