@@ -12,16 +12,17 @@ WhatsApp ─┼─▶ IngressFunction ─▶ FIFO queue ─▶ ConversationFunct
 
 ## Adding a messenger
 
-1. `lambda/channels/<name>.ts`: an adapter (`verify`, `parse`, `send`, `showTyping`), see `core/channel.ts`.
+1. `lambda/channels/<name>.ts`: an adapter (`verify`, `parse`, `send`, `showTyping`, and `handshake` when the messenger checks the webhook URL first), see `core/channel.ts`. Telegram and WhatsApp are the examples.
 2. One entry in `lambda/channels/index.ts` (path and name) and the name in `ChannelName`.
 3. One picklist value in `Messenger_Link__c.Channel__c`. Nothing else in Salesforce changes.
 4. Its secrets under `/distributor/messenger-gateway/<name>/`, and its webhook pointed at `<IngressUrl>/<name>`.
 
 ## How a user is identified
 
-A manager opens the partner's account and runs **Issue Messenger Code**. The partner sends the eight-character code
+A manager opens the partner's contact and runs **Issue Messenger Code**. The contact sends the eight-character code
 from a messenger within 30 minutes; the gateway redeems it with the channel and the SHA-256 of channel and user id,
-and from then on every agent session of that user starts with `partner_account_id` from the link. Salesforce stores
+and from then on every agent session of that user starts with the contact and the contact's account from the link
+(D-78), the channel and the messenger's language. WhatsApp sends no language, so +380 numbers get Ukrainian. Salesforce stores
 only hashes. Five wrong codes an hour per user are allowed; codes are read only from users who are not linked.
 
 Commands in any messenger: `/start`, `/help`, `/new` (a new conversation), `/unlink`.
@@ -34,6 +35,10 @@ Commands in any messenger: `/start`, `/help`, `/new` (a new conversation), `/unl
 | `salesforce/my-domain-url`, `salesforce/agent-id` | My Domain URL, the agent's `BotDefinition` id | `scripts/put-secret.sh <name> <value>` |
 | `telegram/bot-token` | from BotFather | the owner, from the clipboard |
 | `telegram/webhook-secret` | random | `scripts/put-secret.sh telegram/webhook-secret --generate` |
+| `whatsapp/app-secret` | Meta app secret (App settings → Basic), checks `X-Hub-Signature-256` | the owner, from the clipboard |
+| `whatsapp/access-token` | WhatsApp access token (WhatsApp → API Setup; a system user token for longer use) | the owner, from the clipboard |
+| `whatsapp/verify-token` | random, answered to Meta's `hub.challenge` | `scripts/put-secret.sh whatsapp/verify-token --generate` |
+| `whatsapp/phone-number-id`, `whatsapp/app-id`, `whatsapp/business-account-id` | Meta ids, not secret | `scripts/put-secret.sh <name> <value>` |
 
 None of them is in Git, in the CDK template or in a log. The public entry may read only the webhook secrets; logs hold
 a channel, an outcome and a duration per message, never a text or a user id.
@@ -49,6 +54,8 @@ npm run synth
 npm run deploy -- --outputs-file cdk.out/outputs.json   # only after the owner's yes
 scripts/telegram-webhook.sh            # point the Telegram bot at <IngressUrl>/telegram
 scripts/telegram-webhook.sh --info
+scripts/whatsapp-webhook.sh            # register <IngressUrl>/whatsapp in the Meta app and subscribe the account
+scripts/whatsapp-webhook.sh --info
 npm run destroy
 ```
 
