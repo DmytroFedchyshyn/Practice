@@ -15,6 +15,10 @@
       "targetFieldDeveloperName": "ssot__TelephoneNumber__c"
     },
     {
+      "sourceFieldDeveloperName": "phone__c",
+      "targetFieldDeveloperName": "ssot__FormattedE164PhoneNumber__c"
+    },
+    {
       "sourceFieldDeveloperName": "updated_at__c",
       "targetFieldDeveloperName": "ssot__LastModifiedDate__c"
     }

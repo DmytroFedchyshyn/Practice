@@ -128,7 +128,8 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
   - [x] Ruleset `Partner People` (`PPL1`, UI): fuzzy name with normalized e-mail or phone, CRM names first; 14
     records gave 11 unified profiles (21 %); configuration in `data/data-cloud/identity-resolution-partner-people.json`
   - [x] Decide about Sofiia / Sofia, which fuzzy Medium Precision keeps apart: left apart on purpose (D-83)
-  - [ ] Make the phone rule work: it reads `FormattedE164PhoneNumber`, which the mappings leave empty
+  - [x] Make the phone rule work: CRM contacts got phones, the phone also mapped to `FormattedE164PhoneNumber`; Andrii
+    Bondar now merges by phone, 10 profiles. A number without the country code does not match
 - [ ] Segments
 
 ## Phase 3b: The agent calls the ERP

@@ -60,8 +60,8 @@ Research for D-83, 2026-12-19.
   `data/data-cloud/identity-resolution-partner-people.json`.
 - **Match rules:** the default rules "Fuzzy Name and Normalized Email" (first name fuzzy Medium Precision, last name
   exact, e-mail exact normalized) and "Fuzzy Name and Normalized Phone" (the same with the phone). The default phone
-  rule compares `ssot__FormattedE164PhoneNumber__c`, which neither the CRM nor the ERP mapping fills, so it cannot
-  match anything yet.
+  rule compares `ssot__FormattedE164PhoneNumber__c`, which neither the CRM nor the ERP mapping filled at first, so it
+  could not match anything (see "Making the phone rule work" below).
 - **Reconciliation:** first and last name by Source Priority, `Contact_Home` before the ERP; everything else Last
   Updated, the default.
 - **Runs:** publishing started a job by itself. It took about 25 minutes and was already running when the
@@ -82,9 +82,33 @@ Research for D-83, 2026-12-19.
   Precision would most likely merge them, but a looser name also makes a wrong merge of two people with one shared
   mailbox more likely; for B2B contacts a duplicate profile is the cheaper mistake. Recorded as a known limit in D-83.
 
+## Making the phone rule work
+
+- **Before:** CRM contacts had no phone at all (the seed did not set `Contact.Phone`), and both mappings wrote the
+  phone only to `TelephoneNumber`. So the phone rule had nothing to compare, and even with E.164 filled it could only
+  have compared ERP records with each other.
+- **Change (2026-12-19):** `SeedData` gives every demo contact a phone, the same as the ERP's, except Andrii Bondar's,
+  written `0161 496 0202` without the country code to test normalization. In the UI (Data Stream → Data Mapping →
+  Review) the phone was mapped a second time, to **Formatted E164 Phone Number**: `Phone` in `Contact_Home` and `phone`
+  in `erp_contact` (body `08` updated). One source field may feed several DMO fields; `Contact_Home` already mapped
+  `Phone` to `TelephoneNumber` and `ForBusinessUse`. Then `Contact_Home` was run and the 8 ERP contacts resent.
+- **Data Cloud copies the value as it is:** `FormattedE164PhoneNumber` held `+44 161 496 0202`, spaces included; the
+  mapping does not turn a number into E.164.
+- **Run 1, Andrii `0161 496 0202` in the CRM, `+44 161 496 0202` in the ERP:** still 11 profiles, Andrii apart.
+- **Run 2, control:** Andrii's CRM phone set by hand to `+44 161 496 0202` (`sf data update record`), `Contact_Home`
+  run, Run Ruleset again (started with `POST /ssot/identity-resolutions/{record id}/actions/run-now`; the ruleset ID
+  `PPL1` is refused with ITEM_NOT_FOUND). Result: **10 profiles**, Andrii's CRM and ERP records merged although their
+  e-mails differ.
+- **Conclusion:** the phone rule works once E.164 is mapped, and "exact normalized" ignores spaces, but it does not add
+  a missing country code: `0161 496 0202` and `+44 161 496 0202` are different numbers to it. A source with national
+  numbers needs them turned into E.164 before Data Cloud (in the source or a data transform). Each run took about 20
+  minutes.
+
 ## Sources
 
 - Salesforce Help: Developer Edition Limits and Guidelines for Data 360; Activate Data Stream Sync for Data 360;
   Create a Salesforce CRM Data Stream
 - Salesforce Data Cloud UI: New Ruleset wizard, Add Match Rules (default rules), Update Reconciliation Rule
+- Trailhead: Explore Data Cloud Core Functionality, Unify Your Data (maps Phone to Formatted E164 Phone Number);
+  Select Identity Resolution Match Rules (normalized matching for e-mail, phone and address)
 - Knowledge base: `salesforce/sf-data-360-identity-resolution.md`, `salesforce/sf-data-360-data-model.md`
