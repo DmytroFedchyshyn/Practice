@@ -12,7 +12,7 @@ WhatsApp ─┼─▶ IngressFunction ─▶ FIFO queue ─▶ ConversationFunct
 
 ## Adding a messenger
 
-1. `lambda/channels/<name>.ts`: an adapter (`verify`, `parse`, `send`, `showTyping`, and `handshake` when the messenger checks the webhook URL first), see `core/channel.ts`. Telegram and WhatsApp are the examples.
+1. `lambda/channels/<name>.ts`: an adapter (`verify`, `parse`, `send`, `showTyping`, and `handshake` when the messenger checks the webhook URL first), see `core/channel.ts`. Telegram, WhatsApp and Slack are the examples.
 2. One entry in `lambda/channels/index.ts` (path and name) and the name in `ChannelName`.
 3. One picklist value in `Messenger_Link__c.Channel__c`. Nothing else in Salesforce changes.
 4. Its secrets under `/distributor/messenger-gateway/<name>/`, and its webhook pointed at `<IngressUrl>/<name>`.
@@ -25,7 +25,7 @@ and from then on every agent session of that user starts with the contact and th
 (D-78), the channel and the messenger's language. WhatsApp sends no language, so +380 numbers get Ukrainian. Salesforce stores
 only hashes. Five wrong codes an hour per user are allowed; codes are read only from users who are not linked.
 
-Commands in any messenger: `/start`, `/help`, `/new` (a new conversation), `/unlink`.
+Commands in any messenger: `/start`, `/help`, `/new` (a new conversation), `/unlink`. In Slack, whose slash belongs to its own commands, the same words work without it: `new`, `unlink`, `help`, `start`.
 
 ## Settings (SSM Parameter Store, `/distributor/messenger-gateway/`)
 
@@ -39,6 +39,8 @@ Commands in any messenger: `/start`, `/help`, `/new` (a new conversation), `/unl
 | `whatsapp/access-token` | WhatsApp access token (WhatsApp → API Setup; a system user token for longer use) | the owner, from the clipboard |
 | `whatsapp/verify-token` | random, answered to Meta's `hub.challenge` | `scripts/put-secret.sh whatsapp/verify-token --generate` |
 | `whatsapp/phone-number-id`, `whatsapp/app-id`, `whatsapp/business-account-id` | Meta ids, not secret | `scripts/put-secret.sh <name> <value>` |
+| `slack/signing-secret` | Slack app → Basic Information → Signing Secret; checks `X-Slack-Signature` | the owner, from the clipboard |
+| `slack/bot-token` | Slack app → OAuth & Permissions → Bot User OAuth Token (`xoxb-…`) | the owner, from the clipboard |
 
 None of them is in Git, in the CDK template or in a log. The public entry may read only the webhook secrets; logs hold
 a channel, an outcome and a duration per message, never a text or a user id.
@@ -56,6 +58,7 @@ scripts/telegram-webhook.sh            # point the Telegram bot at <IngressUrl>/
 scripts/telegram-webhook.sh --info
 scripts/whatsapp-webhook.sh            # register <IngressUrl>/whatsapp in the Meta app and subscribe the account
 scripts/whatsapp-webhook.sh --info
+scripts/slack-manifest.sh              # the Slack app manifest with <IngressUrl>/slack, to paste at api.slack.com/apps
 npm run destroy
 ```
 
