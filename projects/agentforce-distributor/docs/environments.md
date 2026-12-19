@@ -153,3 +153,5 @@ never go here: the repository is public.
 - [Data 360 Limits and Guidelines](https://help.salesforce.com/s/articleView?language=en_US&id=sf.c360_a_limits_and_guidelines.htm)
 - [Agent Metadata](https://developer.salesforce.com/docs/ai/agentforce/guide/agent-dx-metadata.html)
 - [The New Agentforce Metadata and Development Lifecycle](https://developer.salesforce.com/blogs/2026/05/new-agentforce-metadata-and-development-lifecycle)
+
+- 2026-12-19: Setup → Messaging Settings → *Messaging* switched on (owner's yes); no channel created yet.

@@ -292,6 +292,14 @@ WhatsApp, SMS or Facebook tiles. So the BYOC part of the wizard is there, and a 
 `ConversationChannelDefinition` exists in the org; the native social channels are not provisioned. Still unproven:
 whether our own definition (not a managed package's) gets a tile, and whether the channel activates.
 
+With *Messaging* switched on (2026-12-19, owner's yes; no terms dialog), the wizard lists five native tiles:
+**WhatsApp**, Enhanced Chat, Facebook Messenger, Apple Messages for Business and LINE, and still the empty Bring Your
+Own Channel section ("No Bring Your Own Channel managed packages are installed"). The WhatsApp step, looked at without
+saving, is Meta's embedded sign-up: "Connect to WhatsApp" → Facebook login → choose a Meta Business Account and
+Business Profile → verify the business phone number; it names Twilio and WhatsApp as non-Salesforce applications whose
+terms the admin accepts. So native WhatsApp is offered in this Developer Edition; it needs a Meta Business Account and
+a phone number of its own.
+
 ## Proposed phases
 
 | Phase | What | Changes the org? |
