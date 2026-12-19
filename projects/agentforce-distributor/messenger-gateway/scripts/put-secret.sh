@@ -12,6 +12,8 @@
 #   scripts/put-secret.sh whatsapp/phone-number-id 1234...   # ids that are not secret, on the command line:
 #   scripts/put-secret.sh whatsapp/app-id 1234...            #   phone number id, app id and
 #   scripts/put-secret.sh whatsapp/business-account-id 12... #   WhatsApp Business Account id
+#   scripts/put-secret.sh slack/signing-secret               # Slack app: Basic Information > Signing Secret
+#   scripts/put-secret.sh slack/bot-token                    # Slack app: OAuth & Permissions > Bot User OAuth Token
 #
 # Values never show in the terminal, Git or a log; the clipboard is cleared after reading.
 set -euo pipefail
@@ -24,6 +26,7 @@ case "$name" in
     salesforce/client-id|salesforce/client-secret|salesforce/my-domain-url|salesforce/agent-id) ;;
     */bot-token|*/webhook-secret) ;;
     whatsapp/app-secret|whatsapp/access-token|whatsapp/verify-token|whatsapp/phone-number-id|whatsapp/app-id|whatsapp/business-account-id) ;;
+    slack/signing-secret|slack/bot-token) ;;
     *) echo "Unknown name: $name" >&2; exit 2 ;;
 esac
 
@@ -46,6 +49,8 @@ fi
 # Refuse a value of the wrong kind, so a key copied for one name never lands under another. The message names the
 # kind only, never the value.
 case "$name" in
+    slack/bot-token) pattern='^xoxb-[0-9A-Za-z-]{20,}$'; kind='a Slack bot token (starts with xoxb-)' ;;
+    slack/signing-secret) pattern='^[a-f0-9]{32}$'; kind='a Slack signing secret (32 hex characters)' ;;
     */bot-token) pattern='^[0-9]{6,12}:[A-Za-z0-9_-]{30,40}$'; kind='a Telegram bot token (digits, a colon, then letters)' ;;
     salesforce/client-id) pattern='^3MVG[A-Za-z0-9._]{50,}$'; kind='a Salesforce consumer key (starts with 3MVG)' ;;
     salesforce/client-secret) pattern='^[A-Za-z0-9]{32,}$'; kind='a Salesforce consumer secret (letters and digits only)' ;;

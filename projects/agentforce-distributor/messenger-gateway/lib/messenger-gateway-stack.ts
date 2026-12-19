@@ -73,7 +73,12 @@ export class MessengerGatewayStack extends Stack {
         ingress.addToRolePolicy(
             new PolicyStatement({
                 actions: ['ssm:GetParameters'],
-                resources: [parameter('*/webhook-secret'), parameter('whatsapp/app-secret'), parameter('whatsapp/verify-token')]
+                resources: [
+                    parameter('*/webhook-secret'),
+                    parameter('whatsapp/app-secret'),
+                    parameter('whatsapp/verify-token'),
+                    parameter('slack/signing-secret')
+                ]
             })
         );
 

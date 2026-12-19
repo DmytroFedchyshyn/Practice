@@ -3,7 +3,7 @@
 import { createHash } from 'node:crypto';
 
 /** Values of Messenger_Link__c.Channel__c in Salesforce. */
-export type ChannelName = 'Telegram' | 'WhatsApp';
+export type ChannelName = 'Telegram' | 'WhatsApp' | 'Slack';
 
 /** One inbound message in the gateway's own shape, whatever messenger it came from. */
 export interface InboundMessage {
@@ -33,7 +33,7 @@ export interface HttpAnswer {
 
 export interface ChannelAdapter {
     readonly name: ChannelName;
-    /** A messenger's setup check, such as WhatsApp's GET with hub.challenge; undefined when the request is not one. */
+    /** A messenger's setup check, such as WhatsApp's GET with hub.challenge or Slack's url_verification; undefined when the request is not one. */
     handshake?(request: HttpRequest): Promise<HttpAnswer | undefined>;
     /** True when the request really comes from the messenger (a secret header, a signature). */
     verify(request: HttpRequest): Promise<boolean>;
