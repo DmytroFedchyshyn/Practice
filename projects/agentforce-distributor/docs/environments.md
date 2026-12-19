@@ -136,6 +136,11 @@ never go here: the repository is public.
   quick action and app were deleted. AWS: stack `DistributorMessengerGateway` in `portfolio-old`, settings under
   `/distributor/messenger-gateway/` in SSM.
 
+- Slack app "Distributor Partner Service" (2026-12-19, D-84), made from `messenger-gateway/scripts/slack-manifest.sh` in the
+  owner's Trailhead Slack workspace and installed there (scopes `chat:write`, `im:history`; bot event `message.im`). Its
+  signing secret and bot token are the owner's, stored in SSM as `slack/signing-secret` and `slack/bot-token`, and kept out
+  of Git and chat.
+
 ## Findings at the start (phase 0)
 
 - Licences are present for the whole plan: Partner Community and Customer Community (5 each), Agentforce Service Agent User, Enhanced Chat User, Data Cloud, Prompt Templates.
