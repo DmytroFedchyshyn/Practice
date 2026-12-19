@@ -55,4 +55,6 @@ echo "Spec for $AGENT v$version written to $SPEC."
 [[ "${1:-}" == "--render-only" ]] && exit 0
 
 sf agent test create -o "$ORG" --spec "$SPEC" --api-name "$TEST" --test-runner testing-center --force-overwrite
+# The CLI also writes the test's metadata to force-app/main/default with the org's IDs in it: not for the repository.
+rm -rf force-app/main
 sf agent test run -o "$ORG" --api-name "$TEST" --test-runner testing-center --wait 30 --result-format human --output-dir "$OUT"

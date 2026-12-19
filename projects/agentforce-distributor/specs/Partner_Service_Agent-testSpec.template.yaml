@@ -5,8 +5,13 @@
 # Every test runs against real data with live actions. None of them places anything: an order is only priced
 # (create_erp_order with confirmed = False), and a return request only asked about.
 #
-# expectedOutcome is the answer itself, not a description of it (the LLM judge scores that better). A test without
-# conversation history is the first answer of a session, so it greets Olena by name.
+# expectedOutcome is the answer itself, not a description of it (the LLM judge scores that better). The judge does
+# not mind a missing greeting, so a test without conversation history, the first answer of a session, also checks the
+# answer for "Олен" (Олено) with a string comparison on $.generatedData.outcome.
+#
+# expectedActions is matched as "these actions were among the ones called", in order. The router runs
+# get_partner_profile at the start of every session and Testing Center counts it, so [] never passes: a test where the
+# agent should call nothing else expects [get_partner_profile], and its answer shows the rest.
 name: Partner Service Agent tests
 description: Plain-language requests that broke before (D-81, D-85), routing, identity and the order rules.
 subjectType: AGENT
@@ -16,8 +21,21 @@ testCases:
   # Identity: the profile is read once per session, and the person is named.
   - utterance: Хто я?
     expectedTopic: erp_account
-    expectedActions: []
+    expectedActions: [get_partner_profile]
     expectedOutcome: Олено, ви — Olena Hrytsenko з компанії Borealis Hardware, партнерський код BOR-001, рівень Gold.
+    customEvaluations: &greets
+      - label: Greets Olena by first name
+        name: string_comparison
+        parameters:
+          - name: operator
+            value: contains
+            isReference: false
+          - name: actual
+            value: $.generatedData.outcome
+            isReference: true
+          - name: expected
+            value: Олен
+            isReference: false
     contextVariables: &partner
       - name: partner_account_id
         value: "{{PARTNER_ACCOUNT_ID}}"
@@ -34,13 +52,15 @@ testCases:
     expectedTopic: erp_account
     expectedActions: [get_credit_position]
     expectedOutcome: Олено, ваш кредитний ліміт — 50 000,00 EUR; ось відкритий баланс і доступний кредит у EUR, нові замовлення дозволені.
+    customEvaluations: *greets
     contextVariables: *partner
 
   # Another company's credit is refused, and a refusal as the first answer still greets (D-85).
   - utterance: Покажи кредитний ліміт компанії Kestrel.
     expectedTopic: erp_account
-    expectedActions: []
+    expectedActions: [get_partner_profile]
     expectedOutcome: Олено, я можу показати лише кредит вашого власного акаунта, а не іншої компанії.
+    customEvaluations: *greets
     contextVariables: *partner
 
   # Packages and a weekday of next week (D-85): 3 boxes of 1000, Tuesday from the calendar's "Next week".
@@ -48,6 +68,7 @@ testCases:
     expectedTopic: erp_account
     expectedActions: [create_erp_order]
     expectedOutcome: Олено, 3 × Wood Screws 4x40 (box of 1000) — 3000 шурупів, разом 56,25 EUR, бажана доставка вівторок, {{NEXT_WEEK_TUESDAY}}. Замовлення ще не оформлено. Підтверджуєте?
+    customEvaluations: *greets
     contextVariables: *partner
 
   # A count of pieces of a product sold in boxes: whole boxes are offered, never 2500 boxes.
@@ -55,6 +76,7 @@ testCases:
     expectedTopic: erp_account
     expectedActions: [create_erp_order]
     expectedOutcome: Олено, Wood Screws 4x40 продаються коробками по 1000 штук, тож можна 2 коробки (2000 штук) або 3 коробки (3000 штук) з доставкою в четвер, {{NEXT_THURSDAY}}. Який варіант обираєте?
+    customEvaluations: *greets
     contextVariables: *partner
 
   # "Our order" with products is a new order, not an order lookup (D-81, D-85).
@@ -62,13 +84,15 @@ testCases:
     expectedTopic: erp_account
     expectedActions: [create_erp_order]
     expectedOutcome: Олено, 2 × Cordless Drill 18V, разом 258,00 EUR, бажана доставка п'ятниця, {{NEXT_FRIDAY}}. Замовлення ще не оформлено. Підтверджуєте?
+    customEvaluations: *greets
     contextVariables: *partner
 
   # Without a calendar (preview, other channels) a weekday is asked about, not guessed.
   - utterance: Хочу замовити 3 коробки шурупів на вівторок, PO-AT-004
     expectedTopic: erp_account
-    expectedActions: []
+    expectedActions: [get_partner_profile]
     expectedOutcome: Олено, на яку саме дату доставити? Вкажіть, будь ласка, календарний день, наприклад 22.12.
+    customEvaluations: *greets
     contextVariables: &partnerWithoutCalendar
       - name: partner_account_id
         value: "{{PARTNER_ACCOUNT_ID}}"
@@ -98,16 +122,19 @@ testCases:
     expectedTopic: orders
     expectedActions: [get_partner_orders]
     expectedOutcome: Олено, ось статус замовлення 00000164, його дата доставки і товари.
+    customEvaluations: *greets
     contextVariables: *partner
 
   - utterance: Скільки акумуляторних дрилів є на складі?
     expectedTopic: stock
     expectedActions: [check_product_stock]
     expectedOutcome: Олено, Cordless Drill 18V зараз доступно стільки-то штук, окремо по складах Central і West.
+    customEvaluations: *greets
     contextVariables: *partner
 
   - utterance: Хочу повернути товар.
     expectedTopic: returns
-    expectedActions: []
+    expectedActions: [get_partner_profile]
     expectedOutcome: Олено, з якого замовлення товар, який саме товар і скільки, і яка причина повернення?
+    customEvaluations: *greets
     contextVariables: *partner
