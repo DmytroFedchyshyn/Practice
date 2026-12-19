@@ -22,8 +22,10 @@ WhatsApp ─┼─▶ IngressFunction ─▶ FIFO queue ─▶ ConversationFunct
 A manager opens the partner's contact and runs **Issue Messenger Code**. The contact sends the eight-character code
 from a messenger within 30 minutes; the gateway redeems it with the channel and the SHA-256 of channel and user id,
 and from then on every agent session of that user starts with the contact and the contact's account from the link
-(D-78), the channel and the messenger's language. WhatsApp sends no language, so +380 numbers get Ukrainian. Salesforce stores
-only hashes. Five wrong codes an hour per user are allowed; codes are read only from users who are not linked.
+(D-78), the channel, the messenger's language and a delivery calendar of today and the next two weeks (D-85).
+WhatsApp sends no language, so +380 numbers get Ukrainian. The gateway's own messages follow the messenger's language,
+and come in Ukrainian and English together when it sends none (Slack); the "linked" message names the contact by first
+name. Salesforce stores only hashes. Five wrong codes an hour per user are allowed; codes are read only from users who are not linked.
 
 Commands in any messenger: `/start`, `/help`, `/new` (a new conversation), `/unlink`. In Slack, whose slash belongs to its own commands, the same words work without it: `new`, `unlink`, `help`, `start`.
 
@@ -56,6 +58,7 @@ npm run synth
 npm run deploy -- --outputs-file cdk.out/outputs.json   # only after the owner's yes
 scripts/telegram-webhook.sh            # point the Telegram bot at <IngressUrl>/telegram
 scripts/telegram-webhook.sh --info
+scripts/telegram-commands.sh           # the bot's "/" menu: /new, /unlink, /help, in English and Ukrainian
 scripts/whatsapp-webhook.sh            # register <IngressUrl>/whatsapp in the Meta app and subscribe the account
 scripts/whatsapp-webhook.sh --info
 scripts/slack-manifest.sh              # the Slack app manifest with <IngressUrl>/slack, to paste at api.slack.com/apps
