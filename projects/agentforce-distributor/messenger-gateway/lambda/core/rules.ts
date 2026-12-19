@@ -156,10 +156,12 @@ export function agentText(response: unknown): string {
 
 /**
  * Short texts of the gateway itself (D-85): Ukrainian or English by the messenger's language, and both, Ukrainian
- * first, when the messenger sends none (Slack). The linked message names the contact when the link gives a first name.
+ * first, when the messenger sends none (Slack). The linked message names the contact when the link gives a first name;
+ * the help names the commands with the messenger's prefix, none in Slack, whose slash belongs to its own commands.
  */
-export function botText(key: 'welcome' | 'notLinked' | 'linked' | 'badCode' | 'tooManyCodes' | 'unlinked' | 'notLinkedYet' | 'newSession' | 'help' | 'error', lang?: string, firstName?: string | null): string {
+export function botText(key: 'welcome' | 'notLinked' | 'linked' | 'badCode' | 'tooManyCodes' | 'unlinked' | 'notLinkedYet' | 'newSession' | 'help' | 'error', lang?: string, firstName?: string | null, commandPrefix = '/'): string {
     const name = firstName?.trim();
+    const p = commandPrefix;
     const texts: Record<typeof key, [string, string]> = {
         welcome: [
             'Hi! I am the distributor\'s partner assistant. To start, send me the one-time code your account manager gave you.',
@@ -185,8 +187,8 @@ export function botText(key: 'welcome' | 'notLinked' | 'linked' | 'badCode' | 't
         notLinkedYet: ['This chat is not linked to anyone.', 'Цей чат ні до кого не прив\'язаний.'],
         newSession: ['Starting a new conversation.', 'Починаємо нову розмову.'],
         help: [
-            'Commands: /new starts a new conversation, /unlink unlinks this chat. Otherwise just write your question.',
-            'Команди: /new — нова розмова, /unlink — відв\'язати чат. Або просто напишіть питання.'
+            `Commands: ${p}new starts a new conversation, ${p}unlink unlinks this chat. Otherwise just write your question.`,
+            `Команди: ${p}new — нова розмова, ${p}unlink — відв'язати чат. Або просто напишіть питання.`
         ],
         error: ['Sorry, something went wrong. Please try again in a moment.', 'Вибачте, щось пішло не так. Спробуйте за хвилину.']
     };

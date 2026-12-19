@@ -146,6 +146,10 @@ describe('botText', () => {
         assert.doesNotMatch(botText('notLinked', 'pl'), /код/);
         assert.match(botText('notLinked'), /^Цей чат.*\n\nThis chat/s);
     });
+    it('names the commands with a slash, and without one for Slack', () => {
+        assert.match(botText('help', 'en'), /^Commands: \/new starts a new conversation, \/unlink unlinks/);
+        assert.match(botText('help', undefined, null, ''), /^Команди: new — нова розмова, unlink — .*\n\nCommands: new starts/s);
+    });
     it('names the person in the linked message when the link gives a first name', () => {
         assert.match(botText('linked', 'uk', 'Olena'), /^Готово, Olena: цей чат тепер прив'язано до вас/);
         assert.match(botText('linked', 'en', 'Olena'), /^Done, Olena: this chat is now linked to you/);

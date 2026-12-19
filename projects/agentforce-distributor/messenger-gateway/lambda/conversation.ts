@@ -39,7 +39,7 @@ async function handle(message: InboundMessage): Promise<void> {
     try {
         const command = commandOf(message.text);
         if (command === 'start' || command === 'help') {
-            await reply(botText(command === 'start' ? 'welcome' : 'help', lang));
+            await reply(botText(command === 'start' ? 'welcome' : 'help', lang, null, channel === 'Slack' ? '' : '/'));
             outcome = command;
             return;
         }
