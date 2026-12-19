@@ -1,4 +1,4 @@
-// Slack adapter (D-83), through a Slack app's Events API: checks X-Slack-Signature (HMAC-SHA256 of
+// Slack adapter (D-84), through a Slack app's Events API: checks X-Slack-Signature (HMAC-SHA256 of
 // "v0:<timestamp>:<raw body>" with the signing secret, timestamp within five minutes) on every request, answers the
 // url_verification challenge, reads direct messages to the bot, and answers with chat.postMessage. Messages from bots,
 // edits and other subtypes are ignored. Slack shows no typing indicator for a plain bot, so there is none.

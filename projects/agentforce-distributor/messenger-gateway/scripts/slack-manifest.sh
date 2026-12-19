@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Prints the Slack app manifest for the gateway (D-83), with the events URL from the CDK outputs. Paste it at
+# Prints the Slack app manifest for the gateway (D-84), with the events URL from the CDK outputs. Paste it at
 # api.slack.com/apps > Create New App > From a manifest (JSON). The URL holds no secret, but it stays out of Git.
 set -euo pipefail
 cd "$(dirname "$0")/.."
