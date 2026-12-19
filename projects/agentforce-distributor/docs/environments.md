@@ -128,7 +128,8 @@ never go here: the repository is public.
   Connect API. First callouts 2026-12-18 from the agent's live preview (credit position of all three partners). `Callout_Probe` (the earlier experiment) is still in the org, untouched.
 
 - Telegram bot `@dst_partner_practice_bot` (2026-12-18), created with BotFather in the owner's Telegram account. Its
-  token is the owner's and is kept out of Git and chat.
+  token is the owner's and is kept out of Git and chat. Its command menu (/new, /unlink, /help, English and Ukrainian)
+  was set by `messenger-gateway/scripts/telegram-commands.sh` on 2026-12-19.
 
 - Messenger gateway (2026-12-18, D-75). Org: `Messenger_Link__c`, the link REST resource, quick action "Issue Messenger
   Code" (not on the page layout yet), External Client App `Distributor_Messenger_Gateway`, and the API-only user
