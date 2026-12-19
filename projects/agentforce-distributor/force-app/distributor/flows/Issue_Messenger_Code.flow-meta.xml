@@ -21,7 +21,7 @@
         </inputParameters>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
-    <description>Quick action on Contact: issues a one-time code the contact sends from a messenger (Telegram: @dst_partner_practice_bot, or the distributor's WhatsApp number) to tie it to this contact and the contact's partner account (D-74, D-75, D-78, D-82). The code is shown once.</description>
+    <description>Quick action on Contact: issues a one-time code the contact sends from a messenger (Telegram: @dst_partner_practice_bot, Slack: the Distributor Partner Service app) to tie it to this contact and the contact's partner account (D-74, D-75, D-78, D-82, D-83). The code is shown once.</description>
     <environments>Default</environments>
     <interviewLabel>Issue Messenger Code {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Issue Messenger Code</label>
@@ -37,7 +37,7 @@
         <allowPause>false</allowPause>
         <fields>
             <name>Code_Text</name>
-            <fieldText>&lt;p&gt;{!Issue_Code.message}&lt;/p&gt;&lt;p&gt;Telegram: @dst_partner_practice_bot&lt;/p&gt;&lt;p&gt;WhatsApp: the distributor&apos;s WhatsApp number&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;{!Issue_Code.message}&lt;/p&gt;&lt;p&gt;Telegram: @dst_partner_practice_bot&lt;/p&gt;&lt;p&gt;Slack: the Distributor Partner Service app&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <showFooter>true</showFooter>

@@ -2,7 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Channel__c</fullName>
     <label>Channel</label>
-    <description>The messenger the code was redeemed from; empty while the link is Pending, since a code works from any messenger (D-75, D-82).</description>
+    <description>The messenger the code was redeemed from; empty while the link is Pending, since a code works from any messenger (D-75, D-82, D-83).</description>
     <type>Picklist</type>
     <required>false</required>
     <valueSet>
@@ -18,6 +18,11 @@
                 <fullName>WhatsApp</fullName>
                 <default>false</default>
                 <label>WhatsApp</label>
+            </value>
+            <value>
+                <fullName>Slack</fullName>
+                <default>false</default>
+                <label>Slack</label>
             </value>
         </valueSetDefinition>
     </valueSet>
