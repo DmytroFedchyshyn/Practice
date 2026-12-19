@@ -9,11 +9,22 @@ instructions instead of doing them silently.
 
 ## How we work
 
-- Work in small phases. Before each phase, describe the plan briefly and ask wherever there is a
-  choice. Do not decide for the owner. Stop for review after each phase.
-- **Never deploy to an org or change its configuration without an explicit "yes".** Retrieves and
-  read-only checks (`sf project deploy validate`, queries, describes) are allowed. Creating users,
-  assigning permission sets and publishing or activating an agent count as changes.
+- **Standing permission (given by the owner on 2026-12-19): Claude works on its own in this
+  repository and does not ask for a "yes".** Covered: editing, committing and pushing to the default
+  branch (after `git fetch` and a fast-forward); deploys, data writes, Apex runs, permission set
+  assignments, creating and changing users and settings in the projects' own orgs; publishing,
+  activating, previewing and testing agents; deploying and changing the projects' own AWS stacks and
+  parameters; test messages to the projects' own bots and apps (Telegram, Slack and the like) during a
+  live test; installing project dependencies.
+- Choices: take the sensible default, say which and why in the reply, and record it in the project's
+  decisions log. Ask only when a choice changes the direction of the work or costs money. Work in small
+  phases and still report after each one, so the owner can follow and learn.
+- Still left to the owner, also with this permission: entering passwords, tokens and secrets; OAuth
+  "Allow", terms, sign-ups and CAPTCHAs; anything that costs money; force-pushing or rewriting history;
+  deleting a repository, branch, tag or release on the host, an org, or a whole AWS stack; changing
+  Claude's own permission settings and hooks. Deleting records other than this session's own test data
+  is announced first, with what and how many.
+- Retrieves and read-only checks (`sf project deploy validate`, queries, describes) were always allowed.
 - Before any step that depends on a feature, verify the feature exists in the org (Developer Edition
   limits are small).
 - If unsure about anything in Salesforce, especially Agentforce and Data Cloud (metadata type names,

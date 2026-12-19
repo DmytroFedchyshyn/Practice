@@ -36,23 +36,29 @@ client, so it follows a short set of rules — the ones below and `docs/rules.md
 
 ## 3 · Ask before doing
 
-Stop and ask for an explicit yes before:
+The repository's standing permission (root `CLAUDE.md`, 2026-12-19) covers this project: org writes in
+`agentforce-dev` (deploys, `sf data` writes, `sf apex run`, permission sets, users, publishing,
+activating and testing the agent, `scripts/apex/seed-data.apex`), the `DistributorErpMock` and
+`DistributorMessengerGateway` stacks and their SSM parameters, test messages to the project's Telegram
+bot and Slack app, and pushing `master`. Say what was done and what it changed in the reply. An order
+with `confirmed = True` is placed only in a live test the owner started.
 
-- **anything that writes to an org** — `sf project deploy start`, `deploy quick`, `project delete source`,
-  any `sf data` write, `sf apex run`, assigning permission sets, creating or deleting users and orgs, and
-  publishing, activating or testing an agent. Show the command and what it changes, then wait.
-  Read-only work needs no permission: `deploy validate`, `--dry-run`, `retrieve`, `describe` and
-  `query`. Enforced by an `ask` hook in `.claude/settings.json`;
-- pushing or merging that the owner has not asked for;
-- deleting anything on the repository host (a branch, an issue, a tag, a release);
-- changing the repository's settings, secrets or workflows' triggers.
+Still ask before:
+
+- deleting an org, a whole AWS stack, or anything on the repository host (a branch, an issue, a tag, a
+  release);
+- changing the repository's settings, secrets or workflows' triggers;
+- changing Claude's own permission settings or hooks (`.claude/`).
+
+The `ask` hook in `.claude/settings.json` (`sf-org-write-ask.sh`) still prompts for org writes until the
+owner changes it.
 
 ## 4 · Git
 
 1. Small commits, each one logical change, with a one-line summary in English and a body when the change
    needs context. The repository's own commit convention, where it has one, wins.
 2. Work may go straight to `master`, or through a branch and a pull request when the owner
-   wants a review. Claude pushes when the owner asks, after `git fetch` and a fast-forward — never over
+   wants a review. Claude pushes on its own (standing permission), after `git fetch` and a fast-forward — never over
    commits it has not seen, never with `--no-verify`, never a force-push.
 3. No tool attribution: no co-author trailer naming an AI tool, no "generated with" line, in commits or
    pull requests.
@@ -76,7 +82,7 @@ Stop and ask for an explicit yes before:
   `DstDmlMode`. New code follows them too.
 - Agent actions follow the AGT rules of `docs/rules.md`, and also: a rule failure is returned as an error
   code plus one sentence; flows used as actions run in user context.
-- Demo data: `scripts/apex/seed-data.apex` writes to the org, so it runs only after a yes.
+- Demo data: `scripts/apex/seed-data.apex` writes to the org; it is covered by the standing permission, and each run is reported.
 - Beside the four documents: `docs/environments.md` (the org, its users, data changed by hand) and research
   in `docs/investigation/`.
 
