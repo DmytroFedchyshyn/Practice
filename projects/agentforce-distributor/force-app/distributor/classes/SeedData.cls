@@ -32,13 +32,13 @@ public with sharing class SeedData {
         new List<String>{ 'MAR-003', 'Marlow and Finch Trading', 'Platinum', 'Odesa' }
     };
 
-    // Partner code, first name, last name, email, phone. The phones match the ERP's contacts (D-83), except
-    // Andrii Bondar's, written without the country code to test how identity resolution normalizes phones.
+    // Partner code, first name, last name, email, phone. The phones match the ERP's contacts, so identity resolution
+    // can merge by phone (D-83); a number without the country code would not match.
     private static final List<List<String>> CONTACT_ROWS = new List<List<String>>{
         new List<String>{ 'BOR-001', 'Olena', 'Hrytsenko', 'olena.hrytsenko@borealis.example.com', '+44 20 7946 0101' },
         new List<String>{ 'BOR-001', 'Taras', 'Melnyk', 'taras.melnyk@borealis.example.com', '+44 20 7946 0102' },
         new List<String>{ 'KES-002', 'Iryna', 'Savchuk', 'iryna.savchuk@kestrel.example.com', '+44 161 496 0201' },
-        new List<String>{ 'KES-002', 'Andrii', 'Bondar', 'andrii.bondar@kestrel.example.com', '0161 496 0202' },
+        new List<String>{ 'KES-002', 'Andrii', 'Bondar', 'andrii.bondar@kestrel.example.com', '+44 161 496 0202' },
         new List<String>{
             'MAR-003',
             'Sofiia',

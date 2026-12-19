@@ -128,8 +128,11 @@ private class SeedDataTest {
             [SELECT COUNT() FROM Contact WHERE Account.Partner_Code__c != NULL AND Phone = NULL],
             'Every partner contact has a phone'
         );
-        Contact andrii = [SELECT Phone FROM Contact WHERE Email = 'andrii.bondar@kestrel.example.com'];
-        Assert.areEqual('0161 496 0202', andrii.Phone, 'Kept without the country code to test normalization');
+        Assert.areEqual(
+            0,
+            [SELECT COUNT() FROM Contact WHERE Account.Partner_Code__c != NULL AND (NOT Phone LIKE '+%')],
+            'Every phone carries the country code, which the phone match rule needs'
+        );
     }
 
     @IsTest

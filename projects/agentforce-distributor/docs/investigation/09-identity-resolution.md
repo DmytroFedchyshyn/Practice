@@ -103,6 +103,7 @@ Research for D-83, 2026-12-19.
   a missing country code: `0161 496 0202` and `+44 161 496 0202` are different numbers to it. A source with national
   numbers needs them turned into E.164 before Data Cloud (in the source or a data transform). Each run took about 20
   minutes.
+- `SeedData` was then changed to write Andrii's full number, so a new seed keeps the merge.
 
 ## Sources
 

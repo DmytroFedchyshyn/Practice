@@ -88,8 +88,8 @@ never go here: the repository is public.
   Edition; runs only by hand (Run Ruleset, or `POST /ssot/identity-resolutions/{record id}/actions/run-now`). Last run
   2026-12-19: 14 records, 10 unified profiles. The phone of both contact streams is also mapped to Formatted E164 Phone
   Number since 2026-12-19 (UI).
-- Changed by hand 2026-12-19: contact Andrii Bondar's phone is `+44 161 496 0202`; `SeedData` writes `0161 496 0202`
-  (the normalization test), so running the seed again splits his profile at the next ruleset run.
+- Changed by hand 2026-12-19: contact Andrii Bondar's phone set to `+44 161 496 0202` for the control run; `SeedData`
+  writes the same number since then.
 - CRM data streams `Order_Home` (Engagement, event date `EffectiveDate`), `OrderItem_Home` (Other) and
   `Return_Request_Home` (Engagement, event date `CreatedDate`) are active since 2026-12-18 (Connect API, from
   `data/data-cloud/crm-streams/`, D-76). They map to `ssot__SalesOrder__dlm`, `ssot__SalesOrderProduct__dlm` and the
