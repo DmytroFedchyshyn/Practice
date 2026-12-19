@@ -81,7 +81,7 @@ public with sharing class MessengerLinkService {
                 result.message =
                     'Code ' +
                     result.code +
-                    ': the contact sends it to the distributor\'s bot in Telegram within ' +
+                    ': the contact sends it to the distributor\'s bot in Telegram or WhatsApp within ' +
                     MessengerLinkRules.CODE_MINUTES +
                     ' minutes. It works once.';
             }

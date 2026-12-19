@@ -79,7 +79,7 @@ private class MessengerLinkResourceTest {
             responses.add(
                 call(
                     'GET',
-                    new Map<String, String>{ 'channel' => 'WhatsApp', 'userHash' => MessengerLinkRules.hash('1') },
+                    new Map<String, String>{ 'channel' => 'Fax', 'userHash' => MessengerLinkRules.hash('1') },
                     null
                 )
             );

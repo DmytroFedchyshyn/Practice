@@ -206,6 +206,7 @@ private class MessengerLinkServiceTest {
     @IsTest
     static void knowsTheChannelsOfThePicklistAndRecordsTheOneACodeCameFrom() {
         Assert.isTrue(MessengerLinkService.isKnownChannel('Telegram'));
+        Assert.isTrue(MessengerLinkService.isKnownChannel('WhatsApp'));
         Assert.isFalse(MessengerLinkService.isKnownChannel('Fax'));
         Assert.isFalse(MessengerLinkService.isKnownChannel(null));
 
