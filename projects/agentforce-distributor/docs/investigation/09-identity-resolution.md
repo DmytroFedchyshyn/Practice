@@ -45,6 +45,11 @@ Research for D-83, 2026-12-19.
   `PATCH /ssot/data-streams/Contact_Home` with `isEnabled` answered "Unrecognized field". Activation is a UI step:
   Data Streams page, select the inactive stream, **Activate** (Salesforce Help, Activate Data Stream Sync for Data 360).
   A known issue says the Activate button can be missing for streams created by Easy Setup.
+- Done 2026-12-19 in the UI (Data Cloud → Data Streams, tick `Contact_Home`, **Activate**). A dialog "Activate 1 data
+  stream" ran a permission check for CRM streams, showed `Contact_Home` as Ready, and needed a second **Activate**.
+  The stream then read `ACTIVE`; `.../actions/run` queued it, it stayed `PENDING` about 3 minutes and ended `SUCCESS`.
+- **Before the ruleset:** 14 Individuals (6 `Contact`, 8 ERP), 14 Contact Point Emails, 18 Contact Point Phones (8
+  ERP, 4 account phones, and 6 for the CRM contacts, whose phone fields are empty).
 
 ## Sources
 

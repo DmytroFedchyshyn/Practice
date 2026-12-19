@@ -81,6 +81,9 @@ never go here: the repository is public.
   2026-12-18 `RefreshCalculatedInsightsJob` runs them with `ERP_Stock_By_Product__cio`. 3 of the 10 insights of
   Developer Edition are used.
 - Data stream `Account_Home` is active since 2026-12-15 (UI); its first run brought all 4 accounts into the Account DMO.
+- Data stream `Contact_Home` is active since 2026-12-19 (UI, it had been created inactive); its first run brought the
+  6 contacts into Individual and the contact points. The ERP connection carries a second object, `erp_contact`, with its
+  own stream since 2026-12-19: 8 invented ERP contacts (D-83).
 - CRM data streams `Order_Home` (Engagement, event date `EffectiveDate`), `OrderItem_Home` (Other) and
   `Return_Request_Home` (Engagement, event date `CreatedDate`) are active since 2026-12-18 (Connect API, from
   `data/data-cloud/crm-streams/`, D-76). They map to `ssot__SalesOrder__dlm`, `ssot__SalesOrderProduct__dlm` and the

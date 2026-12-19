@@ -124,7 +124,7 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
 - [ ] Identity resolution (D-83, [research](investigation/09-identity-resolution.md)):
   - [x] Second source: object `erp_contact` on the ERP connection, stream and mappings to Individual, Contact Point
     Email and Contact Point Phone; 8 invented ERP contacts sent
-  - [ ] Activate `Contact_Home` (owner, in the UI) and run it: the 6 CRM contacts
+  - [x] Activate `Contact_Home` (in the UI) and run it: 14 Individuals, 6 from the CRM and 8 from the ERP
   - [ ] Ruleset (match and reconciliation rules), run by hand, check the unified profiles
 - [ ] Segments
 
