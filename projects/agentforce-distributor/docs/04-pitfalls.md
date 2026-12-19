@@ -493,3 +493,12 @@ box of screws), the agent followed it literally: it dropped "box" and priced 1 s
 person's way of writing has packages and vague dates in it. The instructions now ask for units whenever a quantity is
 a package, and a delivery wish is either a calendar day passed to the ERP or a question back (D-81).
 
+## The fix for packages assumed single pieces, but the catalogue sells boxes (2026-12-19)
+
+D-81 told the agent "the catalogue sells single units" and to ask for units whenever a partner counts in boxes. Nobody
+looked at the catalogue: DST-3001 is "Wood Screws 4x40 (box of 1000)" at 18.75 EUR a box, and the anchor bolts come in
+boxes of 50. In the Slack test, "3 boxes of M4 screws" made the agent ask for units; the answer "100 a box, so 300"
+became 300 catalogue units, that is 300 boxes and 300,000 screws for 5625.00 EUR, and the summary shortened the name to
+"Wood Screws 4x40", so the box of 1000 was nowhere to be seen. The price looked wrong at first; the instruction was.
+Before writing a rule about units, read how the catalogue names and prices the products; and have the summary show the
+product name exactly as the action returns it (D-85).
