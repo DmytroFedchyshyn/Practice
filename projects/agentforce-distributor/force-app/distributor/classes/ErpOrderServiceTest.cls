@@ -281,6 +281,10 @@ private class ErpOrderServiceTest {
 
         Assert.areEqual('CREDIT_LIMIT_EXCEEDED', outcomes[0].errorCode);
         Assert.isTrue(outcomes[0].message.contains('21.60 EUR'), outcomes[0].message);
+        Assert.isTrue(
+            outcomes[0].message.contains('Ordered: 10 x Rotary Hammer SDS-Plus (DST-1003).'),
+            'The refusal names the products as the catalogue does: ' + outcomes[0].message
+        );
         Assert.areEqual('PURCHASE_ORDER_ALREADY_USED', outcomes[1].errorCode);
         Assert.isTrue(outcomes[1].message.contains('PO-7'), outcomes[1].message);
     }

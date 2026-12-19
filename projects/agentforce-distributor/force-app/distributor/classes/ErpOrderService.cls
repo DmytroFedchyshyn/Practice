@@ -301,7 +301,13 @@ public with sharing class ErpOrderService {
               )
             : ErpClient.simulateOrder(draft.request);
         if (!result.success) {
-            return refusalFor(result, draft.purchaseOrder, confirmed);
+            OrderOutcome refusal = refusalFor(result, draft.purchaseOrder, confirmed);
+            if (refusal.errorCode == 'CREDIT_LIMIT_EXCEEDED') {
+                // The products as the catalogue names them, with their packages (D-85): a count of pieces taken as
+                // boxes shows here, before the partner changes the quantity.
+                refusal.message += ' ' + askedFor(draft, nameByCode);
+            }
+            return refusal;
         }
 
         OrderOutcome outcome = new OrderOutcome();
@@ -360,6 +366,15 @@ public with sharing class ErpOrderService {
                 '.';
         }
         return outcome;
+    }
+
+    private static String askedFor(Draft draft, Map<String, String> nameByCode) {
+        List<String> lines = new List<String>();
+        for (ErpClient.OrderLine line : draft.request.lines) {
+            String name = nameByCode.get(line.productCode);
+            lines.add(line.quantity + ' x ' + (name == null ? line.productCode : name + ' (' + line.productCode + ')'));
+        }
+        return 'Ordered: ' + String.join(lines, '; ') + '.';
     }
 
     @TestVisible
