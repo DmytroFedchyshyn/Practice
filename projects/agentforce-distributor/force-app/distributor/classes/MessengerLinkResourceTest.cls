@@ -65,6 +65,7 @@ private class MessengerLinkResourceTest {
         );
         Assert.areEqual(String.valueOf(olena), linked.get('contactId'));
         Assert.areEqual(String.valueOf(borealis), linked.get('accountId'));
+        Assert.areEqual('Olena', linked.get('firstName'));
         Assert.areEqual(200, responses[2].statusCode);
         Assert.areEqual(404, responses[3].statusCode);
     }

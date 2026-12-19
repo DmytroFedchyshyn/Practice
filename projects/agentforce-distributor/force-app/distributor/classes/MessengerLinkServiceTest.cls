@@ -60,6 +60,8 @@ private class MessengerLinkServiceTest {
         Assert.areEqual(borealis, redeemed.accountId);
         Assert.areEqual(olena, found.contactId);
         Assert.areEqual(borealis, found.accountId, 'The bridge reads the account without access to contacts');
+        Assert.areEqual('Olena', redeemed.firstName, 'The bridge reads the first name without access to contacts');
+        Assert.areEqual('Olena', found.firstName);
         Messenger_Link__c link = [
             SELECT Status__c, Code_Hash__c, External_User_Hash__c, Linked_At__c
             FROM Messenger_Link__c

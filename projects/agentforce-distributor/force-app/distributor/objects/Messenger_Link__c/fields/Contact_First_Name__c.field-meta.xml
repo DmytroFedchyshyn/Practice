@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contact_First_Name__c</fullName>
+    <label>Contact First Name</label>
+    <description>The linked contact's first name (D-85), for the gateway's own "linked" message. A formula, so the gateway's user reads it without access to contacts; the name is all it gets.</description>
+    <type>Text</type>
+    <formula>Contact__r.FirstName</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <externalId>false</externalId>
+    <required>false</required>
+    <unique>false</unique>
+</CustomField>

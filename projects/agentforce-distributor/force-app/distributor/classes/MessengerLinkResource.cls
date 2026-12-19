@@ -6,7 +6,7 @@
  *   POST {"action":"redeem","channel":"Telegram","userHash":"…","code":"…"}   link the chat with a one-time code
  *   POST {"action":"unlink","channel":"Telegram","userHash":"…"}              revoke the chat's link
  *
- * Answers {"contactId":"…","accountId":"…"} with 200 (D-78), or {"errorCode":"…"} with 400 (INVALID_REQUEST,
+ * Answers {"contactId":"…","accountId":"…","firstName":"…"} with 200 (D-78, D-85), or {"errorCode":"…"} with 400 (INVALID_REQUEST,
  * INVALID_OR_EXPIRED_CODE) or 404 (NOT_LINKED). Called by the gateway's API-only user only.
  */
 @RestResource(urlMapping='/messenger-links/v1')
@@ -55,7 +55,11 @@ global with sharing class MessengerLinkResource {
             response.statusCode = 200;
             response.responseBody = Blob.valueOf(
                 JSON.serialize(
-                    new Map<String, Object>{ 'contactId' => result.contactId, 'accountId' => result.accountId }
+                    new Map<String, Object>{
+                        'contactId' => result.contactId,
+                        'accountId' => result.accountId,
+                        'firstName' => result.firstName
+                    }
                 )
             );
             return;

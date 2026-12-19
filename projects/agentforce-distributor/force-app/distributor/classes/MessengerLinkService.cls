@@ -30,6 +30,8 @@ public with sharing class MessengerLinkService {
         public String errorCode;
         public Id contactId;
         public Id accountId;
+        /** The contact's first name, for the gateway's own messages (D-85); null when the contact has none. */
+        public String firstName;
     }
 
     /**
@@ -193,6 +195,7 @@ public with sharing class MessengerLinkService {
         LinkResult result = new LinkResult();
         result.success = true;
         result.contactId = link.Contact__c;
+        result.firstName = String.isBlank(link.Contact_First_Name__c) ? null : link.Contact_First_Name__c;
         result.accountId = String.isBlank(link.Partner_Account_Id__c) ? null : (Id) link.Partner_Account_Id__c;
         return result;
     }
