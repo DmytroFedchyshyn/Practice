@@ -502,3 +502,42 @@ became 300 catalogue units, that is 300 boxes and 300,000 screws for 5625.00 EUR
 "Wood Screws 4x40", so the box of 1000 was nowhere to be seen. The price looked wrong at first; the instruction was.
 Before writing a rule about units, read how the catalogue names and prices the products; and have the summary show the
 product name exactly as the action returns it (D-85).
+
+## A calculated insight that passes `/ssot/query-sql` is refused on create (2026-12-19)
+
+The partner order summary ran fine as a plain query, but `POST /ssot/calculated-insights` answered
+`ENTITY_SAVE_ERROR`: "no viable alternative at input 'MIN(DATEDIFF('day'…", "name must be ended with __c" and more.
+The Connect API creates insights only in the legacy SQL dialect, while `/ssot/query-sql` speaks Data 360 SQL, so a
+passing query proves nothing about an insight. The legacy dialect wants `FROM <DMO> JOIN <DMO>` with no subquery, every
+alias ending in `__c`, and Spark functions (`DATEDIFF(end, start)`, `CURRENT_DATE()`). The summary became two insights
+instead of one with a subquery (D-78, [research](investigation/05-calculated-insights.md)).
+
+## Rows sent to a new Ingestion API stream are accepted and lost (2026-12-19)
+
+The first send of the ERP contacts to the new `erp_contact` stream answered 202 Accepted, but nothing arrived in the
+data lake object: the stream's mappings were still `CREATING`. The same rows sent again a few minutes later, after the
+mappings turned `ACTIVE`, arrived. A 202 only means the rows were queued. After creating a stream, wait until its
+mappings are `ACTIVE` before the first send, and check the object's row count after every first send.
+
+## An inactive CRM data stream is activated only in the UI (2026-12-19)
+
+`Contact_Home` existed but was `INACTIVE`. `POST /ssot/data-streams/Contact_Home/actions/run` answered "Data Stream
+status must be ACTIVE", and `PATCH` with `isEnabled` answered "Unrecognized field". The Connect API has no way to
+activate it: Data Cloud → Data Streams, tick the stream, **Activate**, confirm the dialog. A run started through the API
+works once it is active.
+
+## Reconciliation saved during a run applies only from the next run (2026-12-19)
+
+Publishing the `Partner People` ruleset started a job by itself, and the name reconciliation (CRM first) was saved
+while that job ran. The unified Savchuk profile took the ERP's "Irina"; only a second run gave "Iryna" from the CRM.
+Save the whole ruleset, match and reconciliation rules, before publishing, or plan a second run after changing it.
+Each run took 10–25 minutes in Developer Edition, which runs rulesets only by hand.
+
+## The default phone match rule compares a field nobody fills, and does not add a country code (2026-12-19)
+
+The default rule "Fuzzy Name and Normalized Phone" compares `FormattedE164PhoneNumber` on Contact Point Phone. The CRM
+and the ERP mappings wrote the phone only to `TelephoneNumber`, so the rule matched nothing; CRM contacts had no phone
+either. Mapping the phone a second time to Formatted E164 Phone Number made it work, but Data Cloud copies the value as
+it is (spaces included) and "exact normalized" ignores spaces without adding a missing country code: `0161 496 0202` did
+not match `+44 161 496 0202`, the same number with the code did. Map the field the rule reads, and turn national numbers
+into E.164 before Data Cloud (D-83, [research](investigation/09-identity-resolution.md#making-the-phone-rule-work)).
