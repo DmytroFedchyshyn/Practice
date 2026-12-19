@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# Agent tests (D-86): fills specs/Partner_Service_Agent-testSpec.template.yaml with the active agent version, Olena
+# Hrytsenko's contact and account, and today's delivery calendar (the gateway's own function, so the format is the
+# same) and the days it gives; then creates or overwrites the test in the org and runs it. Writes to the org: the test
+# definition, and a test run whose actions are live (orders are only priced, nothing is placed).
+#
+#   tools/agent-tests.sh                # render, create or overwrite, run; results also in reports/agent-tests/
+#   tools/agent-tests.sh --render-only  # only write the filled spec to reports/agent-tests/, to read it
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+ORG=agentforce-dev
+AGENT=Partner_Service_Agent
+TEST=Partner_Service_Agent_Tests
+TEMPLATE=specs/$AGENT-testSpec.template.yaml
+OUT=reports/agent-tests
+SPEC=$OUT/$AGENT-testSpec.yaml
+mkdir -p "$OUT"
+
+query() { sf data query -o "$ORG" -q "$1" --json | jq -r "$2"; }
+
+version=$(query "SELECT VersionNumber FROM BotVersion WHERE BotDefinition.DeveloperName = '$AGENT' AND Status = 'Active'" '.result.records[0].VersionNumber')
+read -r contact account < <(query "SELECT Id, AccountId FROM Contact WHERE Email = 'olena.hrytsenko@borealis.example.com'" '.result.records[0] | "\(.Id) \(.AccountId)"')
+[[ "$version" =~ ^[0-9]+$ && -n "$contact" && -n "$account" ]] || { echo "No active $AGENT version or no test contact." >&2; exit 1; }
+
+# Today's calendar from the gateway, and the days the tests name: Tuesday of next week, and the first Thursday and
+# Friday after today, as DD.MM.YYYY (UTC, like the calendar and the ERP).
+days=$(cd messenger-gateway && npx tsx -e '
+import { deliveryCalendar } from "./lambda/core/rules";
+const now = new Date();
+const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+const dayOf = (offset: number) => new Date(today + offset * 86_400_000);
+const show = (d: Date) => d.toISOString().slice(0, 10).split("-").reverse().join(".");
+const firstAfterToday = (weekday: number) => { for (let i = 1; i <= 7; i++) if (dayOf(i).getUTCDay() === weekday) return dayOf(i); return dayOf(0); };
+const nextMonday = (7 - new Date(today).getUTCDay()) % 7 + 1;
+console.log(JSON.stringify({
+    DELIVERY_CALENDAR: deliveryCalendar(now),
+    NEXT_WEEK_TUESDAY: show(dayOf(nextMonday + 1)),
+    NEXT_THURSDAY: show(firstAfterToday(4)),
+    NEXT_FRIDAY: show(firstAfterToday(5))
+}));')
+
+AGENT_VERSION=$version PARTNER_CONTACT_ID=$contact PARTNER_ACCOUNT_ID=$account DAYS=$days \
+    python3 -c '
+import json, os, re, sys
+values = {"AGENT_VERSION": os.environ["AGENT_VERSION"], "PARTNER_CONTACT_ID": os.environ["PARTNER_CONTACT_ID"],
+          "PARTNER_ACCOUNT_ID": os.environ["PARTNER_ACCOUNT_ID"], **json.loads(os.environ["DAYS"])}
+text = open(sys.argv[1], encoding="utf-8").read()
+missing = sorted(set(re.findall(r"\{\{(\w+)\}\}", text)) - set(values))
+if missing:
+    sys.exit("Unknown placeholders: " + ", ".join(missing))
+open(sys.argv[2], "w", encoding="utf-8").write(re.sub(r"\{\{(\w+)\}\}", lambda m: values[m.group(1)], text))
+' "$TEMPLATE" "$SPEC"
+echo "Spec for $AGENT v$version written to $SPEC."
+[[ "${1:-}" == "--render-only" ]] && exit 0
+
+sf agent test create -o "$ORG" --spec "$SPEC" --api-name "$TEST" --test-runner testing-center --force-overwrite
+sf agent test run -o "$ORG" --api-name "$TEST" --test-runner testing-center --wait 30 --result-format human --output-dir "$OUT"
