@@ -78,6 +78,10 @@ Research for D-83, 2026-12-19.
   | Sofiia / Sofia Kovalenko: merged | **apart**: fuzzy Medium Precision does not take "Sofia" for "Sofiia", although it takes "Irina" for "Iryna" |
   | Maksym, Oksana: their own | their own |
 
+- **Decision on Sofiia / Sofia (owner):** left apart, match rules unchanged. Lowering the first name to fuzzy Low
+  Precision would most likely merge them, but a looser name also makes a wrong merge of two people with one shared
+  mailbox more likely; for B2B contacts a duplicate profile is the cheaper mistake. Recorded as a known limit in D-83.
+
 ## Sources
 
 - Salesforce Help: Developer Edition Limits and Guidelines for Data 360; Activate Data Stream Sync for Data 360;
