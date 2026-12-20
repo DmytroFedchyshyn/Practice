@@ -154,6 +154,25 @@ Apex logs (a trace flag on her user):
   [Create a Record-Level Policy](https://help.salesforce.com/s/articleView?id=data.c360_a_create_rls_policy.htm&type=5),
   [Troubleshoot External User Access Errors](https://help.salesforce.com/s/articleView?id=data.c360_a_troubleshoot_external_user_access.htm&type=5).
 
+## The documents retriever (OQ-8)
+
+2026-12-21. With the eight objects tagged and the policy active (D-95), the documents action still answered "the
+distributor's documents do not answer it" for Olena. To see why, a temporary probe (an Apex class with an
+`@AuraEnabled` method, a Lightning web component showing its result on the portal's home page, and a permission set
+for the class) ran the retriever's own SQL as Olena, one table at a time and then whole:
+
+| Query | As Olena |
+|---|---|
+| `COUNT(*)` on the chunk, index, Account and Content Document Version DMOs | rows returned |
+| `hybrid_search` on the index | 5 rows |
+| the retriever's full query with its joins and the `Distributor Documents` filter | 5 rows |
+
+So the data reached her and the answer was lost later, in the retrieval or the template. Her prompt-template
+permissions matched the agent user's. A manual read share of the `Distributor Documents` account made the action
+answer ("5 years … spec-sheet-hand-tools, page 1"): the retriever keeps only chunks whose CRM source record the user
+can see. An earlier test of the same share had failed only because Data Cloud was still closed then. The share was
+replaced by a sharing rule (D-96), and the probe was deleted from the site and the org.
+
 ## Sources
 
 - Salesforce Help: Agent Execution Context and Data Access by Type (`ai.agent_execution_data.htm`); Configure Service

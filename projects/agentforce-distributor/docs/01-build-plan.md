@@ -194,7 +194,7 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
   - [x] Embedded Messaging on the site with credential-based user verification (D-93): the chat opens for Olena, and the session's end user is her
   - [x] Orders, CRM stock and the ERP credit as Olena, proven with her Apex logs (OQ-7)
   - [x] Data Cloud on the portal with the Portal tag and an Allow policy (D-95): ERP stock, low stock, partner summary
-  - [ ] The documents retriever for partners (OQ-8)
+  - [x] The documents retriever for partners: sharing rule on the documents account (OQ-8, D-96)
   - [ ] A record-level policy for partner rows in Data Cloud
   - [ ] The site's bundle in source, host names kept out
   - [x] The account from the logged-in user: Get Site Partner in the router, version 18 (D-94)

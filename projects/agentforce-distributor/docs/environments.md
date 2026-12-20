@@ -113,6 +113,9 @@ never go here: the repository is public.
   repository and activated from the CLI. The trace flag on Olena was extended to 23:36 UTC.
 - Data governance (2026-12-21, D-95, UI): tag `ExternalData.Visibility.Portal` on 8 objects and the active policy
   `Partner Portal Objects` (Authenticated External User, Allow, objects classified Portal). Neither is in source.
+- 2026-12-21: a temporary documents probe (Apex class, LWC on the portal home page, permission set `Dst_Docs_Probe`)
+  was deployed, used and deleted again; two manual shares of `Distributor Documents` to Olena were deleted, the
+  sharing rule `Partners_Read_Distributor_Documents` (D-96) replaces them.
 - Data stream `Account_Home` is active since 2026-12-15 (UI); its first run brought all 4 accounts into the Account DMO.
 - Data stream `Contact_Home` is active since 2026-12-19 (UI, it had been created inactive); its first run brought the
   6 contacts into Individual and the contact points. The ERP connection carries a second object, `erp_contact`, with its

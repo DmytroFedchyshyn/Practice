@@ -677,3 +677,11 @@ Right after the Portal tag and the Allow policy for authenticated external users
 still failed with "table ... does not exist", which looked like a wrong policy. Three minutes later the same query
 fetched its rows. The troubleshooting help says the same ("Wait a few minutes and retest access"). Wait before
 changing a policy that seems not to work.
+
+## A retriever drops chunks whose source record the user cannot see (2026-12-21)
+
+The documents retriever answered nothing for a partner although the partner could run its SQL and get five rows. The
+chunks come from files attached to the account `Distributor Documents`, and the retriever keeps only chunks whose
+CRM source record the running user can read; a partner could not see that account. A first test of giving read access
+had been negative only because Data Cloud itself was still closed to external users at that time, so two locks hid
+each other. Test one lock at a time, and retest an earlier "no" after the other lock is open.
