@@ -79,15 +79,15 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
 - [x] Ingestion API stream for the same feed, through the CLI and the Connect API; the only source of the DMO (D-58, D-59):
   connection `ERP Stock Feed`, schema, data stream, mapping, external client app `Distributor_ERP_Feed` (JWT), the
   integration user, 16 rows sent with `tools/ingest-erp-stock.sh`, agent answers checked
-- [ ] Owner, separately: build an Ingestion API connector, data stream and mapping in the UI (Data Cloud Setup →
+- [ ] Optional, owner, separately: build an Ingestion API connector, data stream and mapping in the UI (Data Cloud Setup →
   Ingestion API, upload `data/data-cloud/erp-stock-ingestion-schema.yaml`) and compare with the CLI version. Use a
   test connector without a DMO mapping, so the DMO keeps one source (D-59)
-- [ ] Unstructured data (D-60, [research](investigation/04-unstructured-data.md)):
+- [x] Unstructured data (D-60, [research](investigation/04-unstructured-data.md)):
   - [x] Invented documents: return and warranty terms, spec sheets for Power Tools, Hand Tools, Fasteners (PDF)
   - [x] Agentforce Data Library from the PDFs, through the CLI (ADL API, Beta): `tools/data-library.sh`, library
     `Distributor_Reference_Documents` ready with search index and retriever `File_Distributor_Reference_Documents`
   - [x] Knowledge space through the CLI (Data 360 Connect API): tried, blocked by failed provisioning, removed (D-61)
-  - [ ] Hand-built pieces, from files attached to a CRM record (D-61):
+  - [x] Hand-built pieces, from files attached to a CRM record (D-61):
     - [x] Account `Distributor Documents` with the four PDFs attached
     - [x] Permission Query Non Vetoed Files on the Data Cloud Salesforce Connector permission set (Setup)
     - [x] Data stream `Account_Home` active (it comes mapped), 4 accounts in the Account DMO
@@ -100,15 +100,15 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
   - [x] Ukrainian answers: locale `uk` (Beta) in the script, previewed
   - [x] Version 7 published, active and tested since 2026-12-16 (D-62)
   - [x] Compare the variants: same search, different answers around it; the agent keeps the template (D-63)
-  - [ ] Owner, separately: build a Data Library in the UI (Setup → Agentforce Data Library) and compare
-- [ ] Calculated insights ([research](investigation/05-calculated-insights.md), D-64):
+  - [ ] Optional, owner, separately: build a Data Library in the UI (Setup → Agentforce Data Library) and compare
+- [x] Calculated insights ([research](investigation/05-calculated-insights.md), D-64):
   - [x] SQL and request body for `ERP_Stock_By_Product__cio`, checked as a plain query
   - [x] Created in the org through the Connect API, run once by hand; its 8 rows equal the query
   - [x] Keep it fresh: scheduled Apex `RefreshCalculatedInsightsJob` runs it hourly, since this org ignores insight
     schedules; the deployment setting it needs is in the repository (OQ-6, D-70)
   - [x] Let the agent read it ("which products are running out?"): `list_low_stock` in agent version 8, active since
     2026-12-18 (D-65, D-69)
-  - [ ] Partner insight from orders and returns (D-76):
+  - [x] Partner insight from orders and returns (D-76):
     - [x] CRM data streams `Order_Home`, `OrderItem_Home`, `Return_Request_Home` through the Connect API, mapped to
       Sales Order, Sales Order Product and a custom DMO `Return_Request__dlm`; 18 orders, 36 lines and 3 returns,
       equal to the CRM
@@ -119,9 +119,9 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
       run equal to the CRM
     - [x] Their refresh in `RefreshCalculatedInsightsJob` and the action `get_partner_summary` (`GetPartnerSummaryAction`)
       in the `orders` subagent, deployed; live preview of the local script passed
-    - [ ] Publish and activate the agent version with `get_partner_summary`, together with the partner profile work
-      of the messenger gateway, which changes the same script
-- [ ] Identity resolution (D-83, [research](investigation/09-identity-resolution.md)):
+    - [x] Publish and activate the agent version with `get_partner_summary`, together with the partner profile work
+      of the messenger gateway, which changes the same script: in version 10 and every version since (16 active)
+- [x] Identity resolution (D-83, [research](investigation/09-identity-resolution.md)):
   - [x] Second source: object `erp_contact` on the ERP connection, stream and mappings to Individual, Contact Point
     Email and Contact Point Phone; 8 invented ERP contacts sent
   - [x] Activate `Contact_Home` (in the UI) and run it: 14 Individuals, 6 from the CRM and 8 from the ERP
