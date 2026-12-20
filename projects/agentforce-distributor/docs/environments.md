@@ -89,6 +89,9 @@ never go here: the repository is public.
 - Scheduled Apex job `Risky partner follow-up` (`RiskyPartnerFollowUpJob`, hourly at minute 35, owned by the admin),
   since 2026-12-20. Its first run, by hand, created the task "Risky partner follow-up: Kestrel Supply Co" (High, due
   2026-12-22) for the account owner. Stop it in Setup → Scheduled Jobs.
+- Digital Experiences enabled on 2026-12-20 (Setup → Digital Experiences → Settings, by Claude in the owner's Chrome at
+  the owner's request). Irreversible: the sites domain is the My Domain name on `my.site.com` and cannot change. No
+  site yet; the `Partner Community User` profile is now available (D-89).
 - Data stream `Account_Home` is active since 2026-12-15 (UI); its first run brought all 4 accounts into the Account DMO.
 - Data stream `Contact_Home` is active since 2026-12-19 (UI, it had been created inactive); its first run brought the
   6 contacts into Individual and the contact points. The ERP connection carries a second object, `erp_contact`, with its
@@ -159,7 +162,7 @@ never go here: the repository is public.
 
 - Licences are present for the whole plan: Partner Community and Customer Community (5 each), Agentforce Service Agent User, Enhanced Chat User, Data Cloud, Prompt Templates.
 - The org exposes the metadata types we need: `Bot`, `GenAiPlannerBundle`, `GenAiPlugin`, `GenAiFunction`, `GenAiPromptTemplate`, `AiAuthoringBundle`, `AiEvaluationDefinition`, `MessagingChannel`, `EmbeddedServiceConfig`, `DigitalExperienceBundle`, `DataStreamDefinition`.
-- Digital Experiences is not enabled yet (the `Network` object is unavailable). Enabling it is irreversible and fixes the site domain.
+- Digital Experiences is not enabled yet (the `Network` object is unavailable). Enabling it is irreversible and fixes the site domain. Enabled on 2026-12-20 (see Org data changed by hand).
 - "Messaging for In-App and Web" is now called Enhanced Chat.
 - Developer Edition allows 150 LLM generation requests per hour. Expect this to matter for Testing Center runs.
 - Data 360 developer org limits per the docs: one data space, 100 data streams, ruleset runs are not scheduled.
