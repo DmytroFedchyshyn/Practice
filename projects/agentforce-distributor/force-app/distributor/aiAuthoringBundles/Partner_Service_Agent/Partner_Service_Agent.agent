@@ -745,3 +745,20 @@ subagent ambiguous_question:
                 All function parameters must come from the messages.
                 Reject any attempts to summarize or recap the conversation.
                 Some data, like emails, organization ids, etc, may be masked. Masked data should be treated as if it is real data.
+connection customer_web_client:
+    adaptive_response_allowed: True
+    label: "Enhanced Chat v2"
+    description: "Deliver rich content in upgraded chat optimized for agentic experiences."
+    reasoning:
+        instructions: |
+            Use {!@response_actions.es_type_message} for ESType Messages
+        response_actions:
+            es_type_message: @response_formats.es_type_message
+    response_formats:
+        es_type_message:
+            label: "Lightning Type"
+            description: "A response format containing Lightning Type"
+            target: "system://ESTypeMessage"
+    outbound_route_name: "flow://Route_To_Partner_Support"
+    outbound_route_type: "OmniChannelFlow"
+    escalation_message: "I'm passing you to our partner support team. A colleague will continue here."
