@@ -13,7 +13,8 @@ A hands-on reference build in a Developer Edition org with Agentforce and Data 3
 - [x] Verify the org connection and API version (68.0)
 - [x] Check licences and metadata types needed for the portal and the agent
 - [x] Project skeleton: package layout, plan, notes, README, `.forceignore`
-- [ ] Resolve which site template supports running the agent as the logged-in user (before phase 4)
+- [x] Resolve which site template supports running the agent as the logged-in user (before phase 4): any, with
+  credential-based user verification on Enhanced Chat (OQ-1, [research](investigation/11-portal.md))
 
 ## Phase 1: Data model and test data
 
