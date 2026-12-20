@@ -78,8 +78,13 @@ never go here: the repository is public.
   schedules, so it is run by hand (`POST .../actions/run` with the body `{}`). Last run 2026-12-18 (D-64).
 - Calculated insights `Partner_Order_Summary__cio` and `Partner_Return_Summary__cio` (2026-12-18, Connect API, D-78),
   not scheduled; created `ACTIVE` with no run, first run started by hand 2026-12-18. Since the deployment of
-  2026-12-18 `RefreshCalculatedInsightsJob` runs them with `ERP_Stock_By_Product__cio`. 3 of the 10 insights of
-  Developer Edition are used.
+  2026-12-18 `RefreshCalculatedInsightsJob` runs them with `ERP_Stock_By_Product__cio`. Since 2026-12-19 both start
+  from Account (`PATCH`, D-87).
+- Calculated insight `Partner_Person_Risk__cio` (2026-12-19, Connect API, D-87), run by the same job since its
+  deployment that day. 4 of the 10 insights of Developer Edition are used.
+- Segments `Risky Partners` (Account) and `Risky Partner People` (Unified Individual PPL1), 2026-12-19, built in the
+  UI, `NoRefresh`: published by hand (`POST /ssot/segments/{segment id}/actions/publish`). Last publish 2026-12-19:
+  Kestrel Supply Co; Iryna Savchuk and Andrii Bondar.
 - Data stream `Account_Home` is active since 2026-12-15 (UI); its first run brought all 4 accounts into the Account DMO.
 - Data stream `Contact_Home` is active since 2026-12-19 (UI, it had been created inactive); its first run brought the
   6 contacts into Individual and the contact points. The ERP connection carries a second object, `erp_contact`, with its

@@ -10,7 +10,8 @@ public with sharing class RefreshCalculatedInsightsJob implements Schedulable {
     private static final List<String> INSIGHTS = new List<String>{
         'ERP_Stock_By_Product__cio',
         'Partner_Order_Summary__cio',
-        'Partner_Return_Summary__cio'
+        'Partner_Return_Summary__cio',
+        'Partner_Person_Risk__cio'
     };
 
     /** Starts one insight run; a seam so that tests do not call Data Cloud. */

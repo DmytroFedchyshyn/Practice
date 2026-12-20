@@ -60,6 +60,21 @@ The request bodies of the partner insights `Partner_Order_Summary__cio` and `Par
 return requests. They read the DMOs of `crm-streams/`, so create those first. A created insight is `ACTIVE` with no run;
 start it with `POST /ssot/calculated-insights/{apiName}/actions/run` and `{}`.
 
+Since D-87 both start `FROM ssot__Account__dlm` and group by its id, which the segment builder needs; they were
+changed with `PATCH /ssot/calculated-insights/{apiName}` and the body `{"expression": …}`.
+
+## `calculated-insight-partner-person-risk.json`
+
+`Partner_Person_Risk__cio` (D-87): one row per unified person of the ruleset `PPL1` (`person_id__c`) linked to a
+partner through a CRM account contact, with the partner's return requests and days since its last activated order.
+It reads the identity resolution output, so the ruleset must have run.
+
+## `segment-risky-partners.json`, `segment-risky-partner-people.json`
+
+The segments of D-87 as `POST /ssot/segments` bodies, taken from `GET /ssot/segments/{apiName}` of the segments built
+in the UI; `includeCriteria` is a JSON string. Not sent as they are. Publish a segment with
+`POST /ssot/segments/{segment id}/actions/publish` and `{}`.
+
 ## `erp-stock-ingestion-schema.yaml`
 
 The OpenAPI 3.0 schema uploaded to the Ingestion API connector (D-58): one object, `erp_stock_level`, with the same

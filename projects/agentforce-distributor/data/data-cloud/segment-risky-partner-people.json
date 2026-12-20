@@ -1,0 +1,10 @@
+{
+  "developerName": "Risky_Partner_People",
+  "displayName": "Risky Partner People",
+  "description": "Unified people who work for a partner in the Risky Partners segment, linked through CRM account contacts.",
+  "segmentOnApiName": "UnifiedssotIndividualPpl1__dlm",
+  "segmentType": "UI",
+  "publishSchedule": "NoRefresh",
+  "lookbackPeriod": "P90D",
+  "includeCriteria": "{\"type\":\"LogicalComparison\",\"operator\":\"or\",\"filters\":[{\"type\":\"CalculatedInsight\",\"subject\":{\"objectApiName\":\"Partner_Person_Risk__cio\",\"fieldApiName\":\"person_id__c\"},\"path\":[[{\"objectApiName\":\"UnifiedssotIndividualPpl1__dlm\",\"fieldApiName\":\"ssot__Id__c\"},{\"objectApiName\":\"Partner_Person_Risk__cio\",\"fieldApiName\":\"person_id__c\"}]],\"comparison\":{\"type\":\"NumberComparison\",\"path\":null,\"joinPath\":null,\"subject\":{\"objectApiName\":\"Partner_Person_Risk__cio\",\"fieldApiName\":\"partner_days_since_last_order__c\"},\"selfReference\":false,\"operator\":\"greater than\",\"businessTypeArgument\":null,\"subjectFieldDataType\":\"NUMBER\",\"subjectFieldBusinessType\":\"NUMBER\",\"subjectFieldSourceType\":null,\"value\":30},\"measureRollupable\":true},{\"type\":\"CalculatedInsight\",\"subject\":{\"objectApiName\":\"Partner_Person_Risk__cio\",\"fieldApiName\":\"person_id__c\"},\"path\":[[{\"objectApiName\":\"UnifiedssotIndividualPpl1__dlm\",\"fieldApiName\":\"ssot__Id__c\"},{\"objectApiName\":\"Partner_Person_Risk__cio\",\"fieldApiName\":\"person_id__c\"}]],\"comparison\":{\"type\":\"NumberComparison\",\"path\":null,\"joinPath\":null,\"subject\":{\"objectApiName\":\"Partner_Person_Risk__cio\",\"fieldApiName\":\"partner_return_count__c\"},\"selfReference\":false,\"operator\":\"greater than or equal\",\"businessTypeArgument\":null,\"subjectFieldDataType\":\"NUMBER\",\"subjectFieldBusinessType\":\"NUMBER\",\"subjectFieldSourceType\":null,\"value\":3},\"measureRollupable\":false}]}"
+}

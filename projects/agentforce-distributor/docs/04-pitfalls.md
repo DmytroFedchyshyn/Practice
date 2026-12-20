@@ -566,3 +566,31 @@ Besides deploying the test, `sf agent test create` writes its `AiEvaluationDefin
 `force-app/main/default/aiEvaluationDefinitions/`, outside this project's package folder, with the context variables'
 record IDs in it. The repository is public, so the script deletes the folder after each create, and the spec in Git is
 a template with placeholders (D-86).
+
+## The segment builder hides insights that do not group by the segment's key (2026-12-19)
+
+For a segment on Account the builder's Calculated Insights list said "Nothing to display", though both partner
+insights had one row per account. They grouped by the account id taken from Sales Order and Return Request, not by
+Account's own key. An insight is offered only when it joins the object the segment is on and has that object's
+primary key as a dimension (Trailhead, Create Insights Using Data Cloud). A `PATCH` of the expression to
+`FROM ssot__Account__dlm JOIN …` grouped by `ssot__Account__dlm.ssot__Id__c` fixed it with the same field names; the
+PATCH does not run the insight, so run it afterwards (D-87).
+
+## A Dbt segment takes DMOs only, and the spec's schema for it is wrong (2026-12-19)
+
+`POST /ssot/segments` with `segmentType` `Dbt` and `includeDbt.models` as an array, as the schema says, failed with
+"unexpected array"; the spec's example nests it as `{"models": {"models": [...]}}`. With SQL over calculated
+insights it then failed with "Need api name of DMO". Read a UI segment back with `GET /ssot/segments/{apiName}` to see
+the undocumented `includeCriteria` format instead.
+
+## The legacy insight dialect has no COUNT(DISTINCT) (2026-12-19)
+
+The person insight joins returns and orders, which multiplies rows, so it needed a distinct count:
+"COUNT(DISTINCT field[,field,...]) is not supported, please use function APPROX_COUNT_DISTINCT". The approximate count
+is exact at small sizes; at scale, avoid the row multiplication (one measure per insight) instead.
+
+## A segment publish can hang without an error (2026-12-19)
+
+The first publish of `Risky Partner People` stayed `PUBLISHING` for over 4 hours, with no error on the segment page
+and no members, while the account segment had published in 3 minutes. A second `actions/publish` finished in about a
+minute. Check `publishStatus` and the members after a publish, and start it again when it does not move.

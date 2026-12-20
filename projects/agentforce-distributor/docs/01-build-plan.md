@@ -130,7 +130,10 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
   - [x] Decide about Sofiia / Sofia, which fuzzy Medium Precision keeps apart: left apart on purpose (D-83)
   - [x] Make the phone rule work: CRM contacts got phones, the phone also mapped to `FormattedE164PhoneNumber`; Andrii
     Bondar now merges by phone, 10 profiles. A number without the country code does not match
-- [ ] Segments
+- [x] Segments (D-87, [research](investigation/10-segments.md)):
+  - [x] Partner insights start from Account, so the segment builder offers them
+  - [x] `Risky Partners` on Account: no activated order for 30 days or three return requests; Kestrel
+  - [x] `Risky Partner People` on the unified profiles, through the insight `Partner_Person_Risk__cio`; Iryna and Andrii
 
 ## Phase 3b: The agent calls the ERP
 
