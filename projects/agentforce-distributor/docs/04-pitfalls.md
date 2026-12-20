@@ -623,3 +623,12 @@ reported success and made nothing: `.forceignore` keeps profiles out of every de
 a copy of the agent's, failed validation with "The user license doesn't allow the permission: AccessGeniePlatform".
 The permission came from a second permission set on the Data Cloud permission set licence, which a partner user can
 hold (D-90). Before that, `IsPartner` on an account needs an owner with a role.
+
+## Logging in as a partner user, and out again (2026-12-20)
+
+With "Administrators Can Log in as Any User" on, the user page of a partner user still has no Login button, and the
+Lightning contact page has no "Log in to Experience as User" unless the action is added to its layout. The classic
+Login As link for a site works: `/servlet/servlet.su?oid=<org id>&sunetworkid=<site id>&sunetworkuserid=<user id>`,
+and the audit trail records it. It writes no `LoginHistory` row for the partner. Logging out of the site with
+`/partners/secur/logout.jsp` ended the admin's session as well, not only the partner's; `sf org open -b chrome` signs
+the admin in again without typing a password, and the link with the session never passes through the terminal.

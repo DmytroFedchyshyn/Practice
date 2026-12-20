@@ -186,7 +186,8 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
 - [ ] Experience Cloud site and partner login
   - [x] First partner user: Olena Hrytsenko of Borealis Hardware, custom profile and two permission sets (D-90)
   - [x] Site `Distributor Partners`, Build Your Own (LWR), path `partners`, live, partner profile as member (D-91)
-  - [ ] Sign in as the partner (Login As needs "Administrators Can Log in as Any User", the owner's call)
+  - [x] Sign in as the partner: "Administrators Can Log in as Any User" on (owner's yes), Login As opens the site as
+    Olena (audit trail: "Logged in using Login-As access for Olena Hrytsenko")
 - [ ] Enhanced Chat channel and the agent embedded in the site
 - [ ] Verify the agent sees only the partner's own account data: sharing, agent user permissions, guest versus authenticated
 
