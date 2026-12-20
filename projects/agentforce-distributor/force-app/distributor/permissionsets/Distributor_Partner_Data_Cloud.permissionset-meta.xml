@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Distributor Partner Data Cloud</label>
+    <description>Data Cloud SQL from Apex (AccessGeniePlatform) for partner portal users: the Partner Community licence does not allow it, the Data Cloud permission set licence does.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <license>GenieDataPlatformStarterPsl</license>
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>AccessGeniePlatform</name>
+    </userPermissions>
+</PermissionSet>
