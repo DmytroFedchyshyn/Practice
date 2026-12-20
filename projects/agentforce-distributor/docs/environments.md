@@ -84,7 +84,11 @@ never go here: the repository is public.
   deployment that day. 4 of the 10 insights of Developer Edition are used.
 - Segments `Risky Partners` (Account) and `Risky Partner People` (Unified Individual PPL1), 2026-12-19, built in the
   UI, `NoRefresh`: published by hand (`POST /ssot/segments/{segment id}/actions/publish`). Last publish 2026-12-19:
-  Kestrel Supply Co; Iryna Savchuk and Andrii Bondar.
+  Kestrel Supply Co; Iryna Savchuk and Andrii Bondar. Since 2026-12-20 `Risky Partners` is published every hour by
+  `RiskyPartnerFollowUpJob` (D-88); `Risky Partner People` is still published by hand.
+- Scheduled Apex job `Risky partner follow-up` (`RiskyPartnerFollowUpJob`, hourly at minute 35, owned by the admin),
+  since 2026-12-20. Its first run, by hand, created the task "Risky partner follow-up: Kestrel Supply Co" (High, due
+  2026-12-22) for the account owner. Stop it in Setup → Scheduled Jobs.
 - Data stream `Account_Home` is active since 2026-12-15 (UI); its first run brought all 4 accounts into the Account DMO.
 - Data stream `Contact_Home` is active since 2026-12-19 (UI, it had been created inactive); its first run brought the
   6 contacts into Individual and the contact points. The ERP connection carries a second object, `erp_contact`, with its

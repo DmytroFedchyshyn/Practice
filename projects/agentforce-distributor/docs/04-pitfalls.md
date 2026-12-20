@@ -595,6 +595,14 @@ The first publish of `Risky Partner People` stayed `PUBLISHING` for over 4 hours
 and no members, while the account segment had published in 3 minutes. A second `actions/publish` finished in about a
 minute. Check `publishStatus` and the members after a publish, and start it again when it does not move.
 
+## A Data Cloud call after DML in the same transaction is refused (2026-12-20)
+
+The first live run of the risky-partner follow-up inserted the tasks and then asked `ConnectApi.CdpSegment` for the
+segment again to publish it: `ConnectApiException: You have uncommitted work pending. Please commit or rollback
+before calling out`, and the whole transaction rolled back. The unit tests passed, because a fake replaced Data
+Cloud. ConnectApi and `sfsqlquery` calls to Data Cloud count as callouts: do every read and the publish first, and
+write last (D-88).
+
 ## An empty variable in an instruction leaves the model to guess (2026-12-20)
 
 The date rule said "for a weekday, look it up in this calendar: {!@variables.delivery_calendar} … when the calendar is

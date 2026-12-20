@@ -134,6 +134,9 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
   - [x] Partner insights start from Account, so the segment builder offers them
   - [x] `Risky Partners` on Account: no activated order for 30 days or three return requests; Kestrel
   - [x] `Risky Partner People` on the unified profiles, through the insight `Partner_Person_Risk__cio`; Iryna and Andrii
+  - [x] The segment reaches the CRM (D-88): `RiskyPartnerFollowUpJob`, hourly at minute 35, gives the account owner a
+    follow-up task per partner in Risky Partners (one per 30 days) and publishes the segment for the next run;
+    deployed 2026-12-20 (12 tests), live run made the task for Kestrel and a second run none
 
 ## Phase 3b: The agent calls the ERP
 
