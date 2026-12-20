@@ -101,6 +101,9 @@ never go here: the repository is public.
   `Distributor Partner User` is a member (a `NetworkMemberGroup` record created from the CLI).
 - Login Access Policies: "Administrators Can Log in as Any User" on since 2026-12-20, at the owner's request, to test
   the portal as a partner. Turn it off in Setup → Login Access Policies when the portal tests are done.
+- Partner Service Agent version 17 active since 2026-12-20 (version 16 plus the Enhanced Chat v2 connection, D-92):
+  the connection added in Builder, the version published from the repository's script without the voice block and
+  activated from the CLI.
 - Data stream `Account_Home` is active since 2026-12-15 (UI); its first run brought all 4 accounts into the Account DMO.
 - Data stream `Contact_Home` is active since 2026-12-19 (UI, it had been created inactive); its first run brought the
   6 contacts into Individual and the contact points. The ERP connection carries a second object, `erp_contact`, with its

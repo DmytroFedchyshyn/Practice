@@ -632,3 +632,19 @@ Login As link for a site works: `/servlet/servlet.su?oid=<org id>&sunetworkid=<s
 and the audit trail records it. It writes no `LoginHistory` row for the partner. Logging out of the site with
 `/partners/secur/logout.jsp` ended the admin's session as well, not only the partner's; `sf org open -b chrome` signs
 the admin in again without typing a password, and the link with the session never passes through the terminal.
+
+## Builder's Enhanced Chat v2 connection brings a voice the org does not have (2026-12-20)
+
+Adding the Enhanced Chat v2 connection in Agentforce Builder also added a `modality voice` block (and a `VoiceCallId`
+variable) to the script. Commit Version then failed on activation: "Voice modality cannot be used. Organization does
+not have access to Voice features", and the version stayed uncommitted while the old one kept running. Way out: retrieve
+the draft (`AiAuthoringBundle:Partner_Service_Agent_17`), take its connection block into the repository's script, drop
+the voice block and the variable, and publish from code into that draft; then `sf agent activate --version 17`.
+
+## Omni-Channel metadata spells its enums differently from the object (2026-12-20)
+
+`QueueRoutingConfig` takes `MOST_AVAILABLE` or `LEAST_ACTIVE` in metadata, while the object's picklist (describe) shows
+`MostAvailable` and `LeastActive`; the metadata deploy rejects the object's spelling ("not a valid value for the enum
+'RoutingModel'"). A routing config also needs a capacity (`capacityWeight` or `capacityPercentage`) and a push timeout
+above zero. In a routing flow, `routeWork` needs `serviceChannelDevName` and `serviceChannelLabel` as well as the
+channel id, or it reports "Enter a value for the Service Channel input parameter".
