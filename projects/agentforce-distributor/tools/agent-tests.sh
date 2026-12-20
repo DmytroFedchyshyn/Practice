@@ -66,8 +66,11 @@ sf agent test results -o "$ORG" --job-id "$job" --json > "$OUT/test-result-$job.
 # no history, so the first answers are the test cases without conversationHistory in the spec, in the same order.
 python3 - "$SPEC" "$OUT/test-result-$job.json" <<'PY'
 import json, re, sys
-cases = open(sys.argv[1], encoding="utf-8").read().split("\n  - utterance: ")[1:]
+chunks = open(sys.argv[1], encoding="utf-8").read().split("\n  - utterance: ")
+cases = chunks[1:]
 first = {i + 1 for i, case in enumerate(cases) if "conversationHistory:" not in case}
+# A "# mustNotCall: <action>" comment sits just above its test case, so at the end of the chunk before it.
+must_not = {i + 1: re.findall(r"# mustNotCall: (\w+)", chunks[i].split("\n  - ")[-1] if i else chunks[0].split("testCases:")[-1]) for i in range(len(cases))}
 results = json.load(open(sys.argv[2], encoding="utf-8"))["result"]["testCases"]
 failed = 0
 for case in results:
@@ -76,9 +79,11 @@ for case in results:
     answer = (case.get("generatedData") or {}).get("outcome") or ""
     if case["testNumber"] in first and not re.match(r"\s*Олено\b", answer):
         failures.append("greeting")
+    called = str((case.get("generatedData") or {}).get("actionsSequence") or "")
+    failures += [f"called {action}" for action in must_not.get(case["testNumber"], []) if action in called]
     if failures:
         failed += 1
         print(f"FAIL #{case['testNumber']} {case['inputs']['utterance'][:60]!r}: {', '.join(failures)} | {answer[:80]!r}")
-print(f"{len(results) - failed} of {len(results)} test cases pass, the greeting included.")
+print(f"{len(results) - failed} of {len(results)} test cases pass, with the greeting and the actions that must not run.")
 sys.exit(1 if failed else 0)
 PY

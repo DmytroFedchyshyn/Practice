@@ -12,7 +12,8 @@
 #
 # expectedActions is matched as "these actions were among the ones called", in order. The router runs
 # get_partner_profile at the start of every session and Testing Center counts it, so [] never passes: a test where the
-# agent should call nothing else expects [get_partner_profile], and its answer shows the rest.
+# agent should call nothing else expects [get_partner_profile], and a "# mustNotCall: <action>" comment just above the
+# test case makes tools/agent-tests.sh fail it when that action was called.
 name: Partner Service Agent tests
 description: Plain-language requests that broke before (D-81, D-85), routing, identity and the order rules.
 subjectType: AGENT
@@ -70,7 +71,9 @@ testCases:
     expectedOutcome: Олено, 2 × Cordless Drill 18V, разом 258,00 EUR, бажана доставка п'ятниця, {{NEXT_FRIDAY}}. Замовлення ще не оформлено. Підтверджуєте?
     contextVariables: *partner
 
-  # Without a calendar (preview, other channels) a weekday is asked about, not guessed.
+  # Without a calendar (preview, other channels) a weekday is asked about, not guessed. The action check cannot
+  # see an extra action, so the script checks the line below.
+  # mustNotCall: create_erp_order
   - utterance: Хочу замовити 3 коробки шурупів на вівторок, PO-AT-004
     expectedTopic: erp_account
     expectedActions: [get_partner_profile]
