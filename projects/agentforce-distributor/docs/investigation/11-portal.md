@@ -126,6 +126,34 @@ Apex logs (a trace flag on her user):
   Source: [Controlling External User Access in Data 360](https://help.salesforce.com/s/articleView?id=data.c360_a_control_external_user_access.htm&type=5).
 - The session's messaging end user is "Olena Hrytsenko": credential-based verification identifies her.
 
+## Opening Data Cloud to partners (D-95)
+
+2026-12-21, in Data Cloud → Data Governance:
+
+1. **Tag Manager**: the standard tag `ExternalData.Visibility.Portal` (classification Data Categorization.Access
+   Level.Portal) on each object, under Data Model Objects or Calculated Insight Objects → the object → Attach Tags →
+   the tag, with "Add these tags to <object>" ticked (only the object, not its fields).
+2. **Policies → New → Data Access**: name `Partner Portal Objects`, authorization level Authenticated External User,
+   rule Resource Object, Action Allow access. Policy Builder adds the conditions itself: only objects classified Public
+   or Portal, only users of that level. Users: All users. Save and Activate.
+3. **Wait.** The first test, right after saving, still said `ERP_Stock_Level__dlm` "does not exist"; three minutes
+   later Compare Stock Sources fetched 2 rows as Olena.
+
+| Object | Read by | As Olena after D-95 |
+|---|---|---|
+| `ERP_Stock_Level__dlm` | Compare Stock Sources | works (log: "Fetched 2 rows") |
+| `ERP_Stock_By_Product__cio` | List Low Stock | works |
+| `Partner_Order_Summary__cio`, `Partner_Return_Summary__cio` | Get Partner Summary | works: 13 orders, 15 per 100 |
+| `Distributor_Files_chunk__dlm`, `_index__dlm`, `ssot__ContentDocumentVersion__dlm`, `ssot__Account__dlm` | the documents retriever | still "the documents do not answer" (OQ-8) |
+
+- No record-level policy yet. With object-level access a partner's code could read every account's rows of these
+  objects; the actions prevent it by filtering on the account from Get Site Partner. A record-level policy would need
+  a join (`$User.ContactId` is offered, `AccountId` is not), and RLS has a known caveat in the help: "any RLS permit
+  policy disables the Day 0 Allow All policy" in an upcoming change.
+- Sources: [Create an Object or Field-Level Access Policy](https://help.salesforce.com/s/articleView?id=data.c360_a_create_ols_fls_policy.htm&type=5),
+  [Create a Record-Level Policy](https://help.salesforce.com/s/articleView?id=data.c360_a_create_rls_policy.htm&type=5),
+  [Troubleshoot External User Access Errors](https://help.salesforce.com/s/articleView?id=data.c360_a_troubleshoot_external_user_access.htm&type=5).
+
 ## Sources
 
 - Salesforce Help: Agent Execution Context and Data Access by Type (`ai.agent_execution_data.htm`); Configure Service

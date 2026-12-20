@@ -670,3 +670,10 @@ external users unless the object carries the Portal (or Public) visibility tag a
 External Users covers it; a data space in a permission set is not enough. The stock answer had seemed to prove Data
 Cloud worked, but it came from CRM `Stock_Level__c`. Read the log of the action, not the agent's answer, before
 calling a test a pass.
+
+## A Data Cloud access policy takes minutes to apply (2026-12-21)
+
+Right after the Portal tag and the Allow policy for authenticated external users were saved, the partner's query
+still failed with "table ... does not exist", which looked like a wrong policy. Three minutes later the same query
+fetched its rows. The troubleshooting help says the same ("Wait a few minutes and retest access"). Wait before
+changing a policy that seems not to work.

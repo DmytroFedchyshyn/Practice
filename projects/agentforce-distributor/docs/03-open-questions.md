@@ -12,7 +12,7 @@ it goes here with an owner. A question that closes moves to *Closed*, with its a
 | ID | Question | Owner | Raised | Detail |
 |---|---|---|---|---|
 
-| OQ-8 | Which Data Cloud objects the portal opens to partners, and how | Owner | 2026-12-20 | Cause found: Data 360 denies authenticated external users all objects by default ("Controlling External User Access in Data 360"). The documents retriever joins `ssot__Account__dlm` and `ssot__ContentDocumentVersion__dlm` with the index and chunks; the partner summary reads `Partner_Order_Summary__cio` and `Partner_Return_Summary__cio`; ERP stock reads `ERP_Stock_Level__dlm`. Each would need the Portal tag and an Allow policy, with row-level security where rows belong to accounts. The org offers the Authenticated External User level in Policy Builder ([research](investigation/11-portal.md#the-agent-on-the-portal-oq-7-at-run-time)) |
+| OQ-8 | Why the documents retriever still finds nothing for a partner user | Developer (this project) | 2026-12-20 | Opened with tags and a policy (D-95): ERP stock, low stock and the partner summary now work for Olena, proven by her Apex logs and the answers. The documents action still answers "the distributor's documents do not answer it", although all four objects of the retriever's SQL carry the Portal tag; the retrieval runs outside Apex, so no log shows why. Also open: a record-level policy for the partner insights and the Account DMO ([research](investigation/11-portal.md#opening-data-cloud-to-partners-d-95)) |
 
 ## Closed
 
