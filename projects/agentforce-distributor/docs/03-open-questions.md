@@ -11,12 +11,14 @@ it goes here with an owner. A question that closes moves to *Closed*, with its a
 
 | ID | Question | Owner | Raised | Detail |
 |---|---|---|---|---|
-| OQ-7 | Can a partner user run the agent's Data Cloud reads and ERP callouts | Developer (this project) | 2026-12-20 | With credential-based verification the actions run as the partner (OQ-1). Data Cloud access for portal users is restricted ("Control External User Access"), and the ERP needs principal access to the External Credential. Test with one partner user before the agent goes on the site ([research](investigation/11-portal.md)). *2026-12-20: licences allow it on paper: the Partner Community licence takes everything but `AccessGeniePlatform`, which comes from the Data Cloud permission set licence (D-90); the run-time test is still open* |
+
+| OQ-8 | Why the documents action finds nothing for a partner user | Developer (this project) | 2026-12-20 | `answer_from_terms` (prompt template `Answer_From_Documents` over the `Distributor Files` retriever) answers "the documents do not answer" for Olena, with Prompt Template User and the Einstein Prompt Templates licence, and also with read access to the `Distributor Documents` account; the same question works for the agent user. To find: what search-index retrieval checks for an external user ([research](investigation/11-portal.md#the-agent-on-the-portal-oq-7-at-run-time)) |
 
 ## Closed
 
 | ID | Question | Answer | Closed |
 |---|---|---|---|
+| OQ-7 | Can a partner user run the agent's Data Cloud reads and ERP callouts | Yes, tested on the portal on 2026-12-20 as Olena Hrytsenko, with her Apex logs: Get Site Partner, Get Partner Profile, Get Partner Orders, Check Product Stock (Data Cloud SQL) and Get Credit Position (callout to `Distributor_ERP`) all ran as her. The licence needs one extra: `AccessGeniePlatform` from the Data Cloud permission set licence (D-90). Not yet: the documents action, see OQ-8 ([research](investigation/11-portal.md#the-agent-on-the-portal-oq-7-at-run-time)) | 2026-12-20 |
 | OQ-1 | Agent identity on the site | A Service agent on an Experience Cloud site runs as the logged-in site user when it is deployed through Enhanced Chat v1 or v2 with **credential-based** user verification, on any template with the Embedded Messaging component; the Aura-only list belongs to token-based verification, which does not tell the agent the user is verified ([research](investigation/11-portal.md)) | 2026-12-20 |
 | OQ-2 | Record collections as Flow action outputs | Yes: `List_Return_Requests` returns `returnRequests` as `list[object]` with `complex_data_type_name: "lightning__recordInfoType"`, and the agent read the records in the live test (2026-11-25) | 2026-11-25 |
 | OQ-3 | Prompt template action target | `generatePromptResponse://Explain_Return_Request`, with inputs `"Input:requestNumber"` and `"Input:accountId"` and the output `promptResponse`, works in the live test (2026-11-25) | 2026-11-25 |

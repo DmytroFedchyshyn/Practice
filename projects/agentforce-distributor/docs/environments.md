@@ -109,6 +109,8 @@ never go here: the repository is public.
   second site of its own, `ESW_Partner_Portal_…`. Olena got the Einstein Prompt Templates licence and Prompt Template
   User. A debug trace flag on Olena expires an hour after 21:35 UTC. One test conversation of hers waits in the
   Partner Support queue (nobody works it).
+- Partner Service Agent version 18 active since 2026-12-20 (D-94: Get Site Partner in the router), published from the
+  repository and activated from the CLI. The trace flag on Olena was extended to 23:36 UTC.
 - Data stream `Account_Home` is active since 2026-12-15 (UI); its first run brought all 4 accounts into the Account DMO.
 - Data stream `Contact_Home` is active since 2026-12-19 (UI, it had been created inactive); its first run brought the
   6 contacts into Individual and the contact points. The ERP connection carries a second object, `erp_contact`, with its

@@ -98,6 +98,25 @@ sharing.
 4. **Turning on Digital Experiences.** Irreversible, done by the owner in Setup (Digital Experiences → Settings →
    Enable Digital Experiences, with a domain name).
 
+## The agent on the portal (OQ-7 at run time)
+
+2026-12-20, version 18 (D-94), a chat on the portal signed in as Olena (Login As), each answer checked against her
+Apex logs (a trace flag on her user):
+
+| Question | Action | Result as Olena |
+|---|---|---|
+| start of the chat | Get Site Partner, Get Partner Profile | her account and contact; greeted as "Олено" |
+| our most recent order | Get Partner Orders | Order 00000151 of Borealis, read in user mode |
+| DST-1002 in the ERP | Check Product Stock | stock per warehouse from Data Cloud |
+| our credit | Get Credit Position | callout to `Distributor_ERP`, limit and balance |
+| warranty on hand tools | Answer From Documents | "the documents do not answer" |
+
+- Before D-94 the session had no account, and the agent first echoed the question, then said warranty details are not
+  available, then escalated to Partner Support (the escalation itself worked).
+- The documents action needs Prompt Template User and the Einstein Prompt Templates licence; both were given. Read
+  access to the `Distributor Documents` account (a manual share, removed again) changed nothing. Open as OQ-8.
+- The session's messaging end user is "Olena Hrytsenko": credential-based verification identifies her.
+
 ## Sources
 
 - Salesforce Help: Agent Execution Context and Data Access by Type (`ai.agent_execution_data.htm`); Configure Service
