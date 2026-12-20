@@ -18,6 +18,7 @@ never go here: the repository is public.
 | Admin (the owner) | The org's own | `Distributor_Data_Admin` |
 | Partner Service Agent | Setup → Users (agent user, Einstein Agent licence) | Role Partner Service Agent; Agentforce Service Agent Secure Base, Agentforce Service Agent User, Prompt Template User, `Distributor_Agent_Access` |
 | Partner Agent CLI | `sf org create agent-user` | Role Partner Service Agent; Agentforce Service Agent Object Access, Agentforce Service Agent User, Prompt Template User, `Distributor_Agent_Access` |
+| Olena Hrytsenko (partner, Borealis Hardware) | Contact's user, 2026-12-20, `sf data create record` | Profile `Distributor Partner User` (Partner Community licence), partner role of Borealis; `Distributor_Partner_Access`, permission set licence Data Cloud and `Distributor_Partner_Data_Cloud`. No password, no site yet. Username in `.env` as `PARTNER_USER` |
 
 ## Org data changed by hand
 
@@ -92,6 +93,9 @@ never go here: the repository is public.
 - Digital Experiences enabled on 2026-12-20 (Setup → Digital Experiences → Settings, by Claude in the owner's Chrome at
   the owner's request). Irreversible: the sites domain is the My Domain name on `my.site.com` and cannot change. No
   site yet; the `Partner Community User` profile is now available (D-89).
+- For the first partner user (D-90), 2026-12-20: the admin got the role CEO (a partner account's owner must have a
+  role); Borealis Hardware is a partner account (`IsPartner`); profile `Distributor Partner User` cloned in Setup from
+  Partner Community User (profiles are not kept in source, `.forceignore`).
 - Data stream `Account_Home` is active since 2026-12-15 (UI); its first run brought all 4 accounts into the Account DMO.
 - Data stream `Contact_Home` is active since 2026-12-19 (UI, it had been created inactive); its first run brought the
   6 contacts into Individual and the contact points. The ERP connection carries a second object, `erp_contact`, with its

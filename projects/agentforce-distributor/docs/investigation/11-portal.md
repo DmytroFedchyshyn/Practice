@@ -65,7 +65,28 @@ If some of these cannot work for a partner user, the fallback is a Service agent
 verification (runs as the agent user, scoped by the session's ids as in the messengers), which proves less about
 sharing.
 
-## Choices for the owner
+## The first partner user (OQ-7)
+
+2026-12-20, after Digital Experiences was turned on (D-90):
+
+- **A partner account needs an owner with a role.** The admin owns the accounts and had none; it got CEO. Then
+  `IsPartner = true` on Borealis Hardware, and the user's partner role was made with the first user.
+- **Standard external profiles are refused:** "To create or update users for this profile, go to Setup > Digital
+  Experiences > Settings and select Allow using standard external profiles…". Salesforce recommends a custom profile
+  instead, so `Distributor Partner User` was cloned from Partner Community User. A profile deployed from source is
+  skipped here (`.forceignore` keeps profiles out), so the clone is made in Setup.
+- **What the Partner Community licence allows**, found by validating `Distributor_Partner_Access` (a copy of
+  `Distributor_Agent_Access` on that licence): the action classes, the flow, read on Account, Contact, Order,
+  Pricebook2, Product2, Stock_Level__c, Warehouse__c, create on Return_Request__c, `EditTask`, the `default` Data Cloud
+  data space and principal access to the ERP External Credential. It refused only one permission:
+  **`AccessGeniePlatform`** ("The user license doesn't allow the permission"), which Data Cloud SQL from Apex needs.
+- **The Data Cloud permission set licence** (`GenieDataPlatformStarterPsl`) could be assigned to the partner user, and
+  a permission set on it, `Distributor_Partner_Data_Cloud`, holds `AccessGeniePlatform`. So, on paper, a partner user
+  can have everything the actions need.
+- **Still to prove at run time:** that the Data Cloud reads, the ERP callout and the prompt template really work as
+  that user, and that Data Cloud does not refuse external users in another way. That needs a session of the partner
+  user, which needs the site (or an OAuth app the user may use).
+
 
 1. **Licence for partner users.** Partner Community (roles under the partner account, sharing rules, 5 seats) or
    Customer Community Plus (also roles, 5 seats). Partner Community fits the scenario.

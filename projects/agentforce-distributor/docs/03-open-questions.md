@@ -11,7 +11,7 @@ it goes here with an owner. A question that closes moves to *Closed*, with its a
 
 | ID | Question | Owner | Raised | Detail |
 |---|---|---|---|---|
-| OQ-7 | Can a partner user run the agent's Data Cloud reads and ERP callouts | Developer (this project) | 2026-12-20 | With credential-based verification the actions run as the partner (OQ-1). Data Cloud access for portal users is restricted ("Control External User Access"), and the ERP needs principal access to the External Credential. Test with one partner user before the agent goes on the site ([research](investigation/11-portal.md)) |
+| OQ-7 | Can a partner user run the agent's Data Cloud reads and ERP callouts | Developer (this project) | 2026-12-20 | With credential-based verification the actions run as the partner (OQ-1). Data Cloud access for portal users is restricted ("Control External User Access"), and the ERP needs principal access to the External Credential. Test with one partner user before the agent goes on the site ([research](investigation/11-portal.md)). *2026-12-20: licences allow it on paper: the Partner Community licence takes everything but `AccessGeniePlatform`, which comes from the Data Cloud permission set licence (D-90); the run-time test is still open* |
 
 ## Closed
 

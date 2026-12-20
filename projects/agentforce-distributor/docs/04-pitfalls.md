@@ -613,3 +613,13 @@ branch with only "ask which calendar day, do not call the action", and the looku
 twice in a row in preview and in the tests. A rule that depends on a variable belongs in an `if`, not in a sentence
 the model has to apply. And an expected-actions check cannot see an extra action, so the test script checks
 `# mustNotCall:` itself (D-86).
+
+## A partner user needs a custom profile and a licence for Data Cloud SQL (2026-12-20)
+
+Creating the first partner user on the Partner Community User profile failed: "To create or update users for this
+profile, go to Setup > Digital Experiences > Settings and select Allow using standard external profiles…". The setting
+is off on purpose; a clone of the profile works. The clone was first written as a profile file and deployed, which
+reported success and made nothing: `.forceignore` keeps profiles out of every deploy. Then the partner permission set,
+a copy of the agent's, failed validation with "The user license doesn't allow the permission: AccessGeniePlatform".
+The permission came from a second permission set on the Data Cloud permission set licence, which a partner user can
+hold (D-90). Before that, `IsPartner` on an account needs an owner with a role.
