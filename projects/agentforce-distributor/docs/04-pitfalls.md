@@ -660,3 +660,13 @@ deployment's code snippet. Then the bootstrap loaded but showed no button: "User
 messaging channel". The first save of Add User Verification in Messaging Settings had not stuck (`authMode` still
 `UnAuth` in the retrieved `MessagingChannel`); a second save made it `Auth`, and after republishing the deployment the
 button appeared. Check `authMode` after saving.
+
+## Data 360 denies external users every object by default (2026-12-20)
+
+On the portal the documents action said "the documents do not answer" and the partner summary "cannot be read",
+while orders, stock and credit worked, which looked like a problem with files. Olena's Apex log showed the real
+error: `table "Partner_Order_Summary__cio" does not exist`. Data 360 hides every DMO and insight from authenticated
+external users unless the object carries the Portal (or Public) visibility tag and an Allow policy for Authenticated
+External Users covers it; a data space in a permission set is not enough. The stock answer had seemed to prove Data
+Cloud worked, but it came from CRM `Stock_Level__c`. Read the log of the action, not the agent's answer, before
+calling a test a pass.

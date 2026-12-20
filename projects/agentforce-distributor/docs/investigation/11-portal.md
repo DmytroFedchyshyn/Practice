@@ -107,14 +107,23 @@ Apex logs (a trace flag on her user):
 |---|---|---|
 | start of the chat | Get Site Partner, Get Partner Profile | her account and contact; greeted as "Олено" |
 | our most recent order | Get Partner Orders | Order 00000151 of Borealis, read in user mode |
-| DST-1002 in the ERP | Check Product Stock | stock per warehouse from Data Cloud |
+| DST-1002 in the ERP | Check Product Stock | stock per warehouse, but from CRM `Stock_Level__c`, not Data Cloud |
 | our credit | Get Credit Position | callout to `Distributor_ERP`, limit and balance |
 | warranty on hand tools | Answer From Documents | "the documents do not answer" |
+| our orders and returns in figures | Get Partner Summary | refused: `Partner_Order_Summary__cio` "does not exist" |
 
 - Before D-94 the session had no account, and the agent first echoed the question, then said warranty details are not
   available, then escalated to Partner Support (the escalation itself worked).
 - The documents action needs Prompt Template User and the Einstein Prompt Templates licence; both were given. Read
-  access to the `Distributor Documents` account (a manual share, removed again) changed nothing. Open as OQ-8.
+  access to the `Distributor Documents` account (a manual share, removed again) changed nothing.
+- **The cause (OQ-8):** for Olena, Data Cloud answered `table "Partner_Order_Summary__cio" does not exist`. Data 360
+  denies authenticated and unidentified external users every object unless the object is classified for external
+  use (tag `ExternalData.Visibility.Portal` or `Public`) and an Allow policy with the authorization level
+  Authenticated External User grants it; row-level policies should then limit rows to the user's own data. The help
+  also says not to give external users a data space through a permission set, as `Distributor_Partner_Access` does
+  now. The retriever is denied the same way (it joins `ssot__Account__dlm`), so the prompt gets no chunks. The org
+  has only the internal policy "All Data Access Ruleset"; Policy Builder offers the Authenticated External User level.
+  Source: [Controlling External User Access in Data 360](https://help.salesforce.com/s/articleView?id=data.c360_a_control_external_user_access.htm&type=5).
 - The session's messaging end user is "Olena Hrytsenko": credential-based verification identifies her.
 
 ## Sources
