@@ -594,3 +594,14 @@ is exact at small sizes; at scale, avoid the row multiplication (one measure per
 The first publish of `Risky Partner People` stayed `PUBLISHING` for over 4 hours, with no error on the segment page
 and no members, while the account segment had published in 3 minutes. A second `actions/publish` finished in about a
 minute. Check `publishStatus` and the members after a publish, and start it again when it does not move.
+
+## An empty variable in an instruction leaves the model to guess (2026-12-20)
+
+The date rule said "for a weekday, look it up in this calendar: {!@variables.delivery_calendar} … when the calendar is
+empty, ask". In a session without a calendar the prompt read "look it up in this calendar:" with nothing after it, and
+the model sometimes asked and sometimes worked "on Tuesday" out itself (v13 and v15 priced it, v14 asked), while the
+LLM judge passed both. Agent Script renders instructions with logic: an `if @variables.delivery_calendar == "":`
+branch with only "ask which calendar day, do not call the action", and the lookup rule under `else:`, made it asked
+twice in a row in preview and in the tests. A rule that depends on a variable belongs in an `if`, not in a sentence
+the model has to apply. And an expected-actions check cannot see an extra action, so the test script checks
+`# mustNotCall:` itself (D-86).
