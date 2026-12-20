@@ -190,8 +190,10 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
     Olena (audit trail: "Logged in using Login-As access for Olena Hrytsenko")
 - [ ] Enhanced Chat channel and the agent embedded in the site
   - [x] Queue `Partner Support`, escalation flow `Route_To_Partner_Support`, Enhanced Chat v2 connection, version 17 active (D-92)
-  - [ ] Channel and deployment (the first channel's terms are the owner's to accept)
-  - [ ] Embedded Messaging on the site with credential-based user verification
+  - [x] Channel and deployment (terms accepted by the owner)
+  - [x] Embedded Messaging on the site with credential-based user verification (D-93): the chat opens for Olena, and the session's end user is her
+  - [ ] The documents action as Olena: the agent first echoed the question, then said warranty details are not available, then escalated to Partner Support; no Apex log for her, session tracing off
+  - [ ] The site's bundle in source, host names kept out
   - [ ] The account from the logged-in user (the script's `partner_account_id`)
 - [ ] Verify the agent sees only the partner's own account data: sharing, agent user permissions, guest versus authenticated
 

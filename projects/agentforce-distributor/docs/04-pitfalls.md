@@ -648,3 +648,15 @@ the voice block and the variable, and publish from code into that draft; then `s
 'RoutingModel'"). A routing config also needs a capacity (`capacityWeight` or `capacityPercentage`) and a push timeout
 above zero. In a routing flow, `routeWork` needs `serviceChannelDevName` and `serviceChannelLabel` as well as the
 channel id, or it reports "Enter a value for the Service Channel input parameter".
+
+## Embedded Messaging on an LWR site: what the Builder does not save (2026-12-20)
+
+The component was put on the page through the site's `DigitalExperienceBundle` (drag and drop did not work from the
+browser automation). Builder then showed the only deployment as selected, but saved nothing: the page tried
+`/partners/undefined/assets/js/bootstrap.min.js`. Picking the same single value again saves nothing either. The
+component needs `deploymentName`, `siteEndpoint` (the deployment's own `ESW…` site), `scrtUrl` (`…salesforce-scrt.com`)
+and `clientVersion` (`WebV2`); the first came from the property editor's Aura component, the URLs from the
+deployment's code snippet. Then the bootstrap loaded but showed no button: "User verification is not enabled for the
+messaging channel". The first save of Add User Verification in Messaging Settings had not stuck (`authMode` still
+`UnAuth` in the retrieved `MessagingChannel`); a second save made it `Auth`, and after republishing the deployment the
+button appeared. Check `authMode` after saving.

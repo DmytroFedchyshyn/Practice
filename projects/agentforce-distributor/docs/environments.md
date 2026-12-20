@@ -104,6 +104,11 @@ never go here: the repository is public.
 - Partner Service Agent version 17 active since 2026-12-20 (version 16 plus the Enhanced Chat v2 connection, D-92):
   the connection added in Builder, the version published from the repository's script without the voice block and
   activated from the CLI.
+- Enhanced Chat (2026-12-20, D-93): channel `Partner_Portal_Chat` (user verification on, routes to the agent, fallback
+  queue Partner Support), its deployment published; Embedded Messaging on the site's home page. The deployment made a
+  second site of its own, `ESW_Partner_Portal_…`. Olena got the Einstein Prompt Templates licence and Prompt Template
+  User. A debug trace flag on Olena expires an hour after 21:35 UTC. One test conversation of hers waits in the
+  Partner Support queue (nobody works it).
 - Data stream `Account_Home` is active since 2026-12-15 (UI); its first run brought all 4 accounts into the Account DMO.
 - Data stream `Contact_Home` is active since 2026-12-19 (UI, it had been created inactive); its first run brought the
   6 contacts into Individual and the contact points. The ERP connection carries a second object, `erp_contact`, with its
