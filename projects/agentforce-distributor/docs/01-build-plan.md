@@ -182,8 +182,11 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
 
 ## Phase 4: Portal
 
-- [ ] Enable Digital Experiences (irreversible, manual, after approval)
+- [x] Enable Digital Experiences (irreversible; 2026-12-20, at the owner's request)
 - [ ] Experience Cloud site and partner login
+  - [x] First partner user: Olena Hrytsenko of Borealis Hardware, custom profile and two permission sets (D-90)
+  - [x] Site `Distributor Partners`, Build Your Own (LWR), path `partners`, live, partner profile as member (D-91)
+  - [ ] Sign in as the partner (Login As needs "Administrators Can Log in as Any User", the owner's call)
 - [ ] Enhanced Chat channel and the agent embedded in the site
 - [ ] Verify the agent sees only the partner's own account data: sharing, agent user permissions, guest versus authenticated
 

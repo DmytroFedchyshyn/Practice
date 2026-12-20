@@ -96,6 +96,9 @@ never go here: the repository is public.
 - For the first partner user (D-90), 2026-12-20: the admin got the role CEO (a partner account's owner must have a
   role); Borealis Hardware is a partner account (`IsPartner`); profile `Distributor Partner User` cloned in Setup from
   Partner Community User (profiles are not kept in source, `.forceignore`).
+- Site `Distributor Partners` (Build Your Own (LWR), path `partners`), live since 2026-12-20 (D-91): created and
+  published from the CLI; in Administration the welcome e-mail was turned off and the site activated; the profile
+  `Distributor Partner User` is a member (a `NetworkMemberGroup` record created from the CLI).
 - Data stream `Account_Home` is active since 2026-12-15 (UI); its first run brought all 4 accounts into the Account DMO.
 - Data stream `Contact_Home` is active since 2026-12-19 (UI, it had been created inactive); its first run brought the
   6 contacts into Individual and the contact points. The ERP connection carries a second object, `erp_contact`, with its
