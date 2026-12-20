@@ -23,9 +23,9 @@ model_config:
     model: "model://sfdc_ai__DefaultGPT56Luna"
 
 variables:
-    partner_account_id: mutable string
+    partner_account_id: mutable string = ""
         label: "Partner Account ID"
-        description: "Salesforce ID of the partner's account. Set by the session — the portal or the API — never from the conversation."
+        description: "Salesforce ID of the partner's account. Set by the session — the messenger gateway — or, on the portal, by Get Site Partner from the signed-in user (D-94); never from the conversation."
         visibility: "External"
     partner_contact_id: mutable string = ""
         label: "Partner Contact ID"
@@ -52,6 +52,9 @@ variables:
     partner_profile_read: mutable boolean = False
         label: "Partner Profile Read"
         description: "True once Get Partner Profile has run in this session, also when it found no profile, so it runs at most once."
+    site_partner_read: mutable boolean = False
+        label: "Site Partner Read"
+        description: "True once Get Site Partner has run in this session, so a portal session looks up its partner at most once (D-94)."
 
 language:
     additional_locales: "en_GB,uk"
@@ -65,6 +68,12 @@ start_agent agent_router:
         model: "model://sfdc_ai__DefaultEinsteinHyperClassifier"
     reasoning:
         instructions: ->
+            if @variables.site_partner_read == False and @variables.partner_account_id == "":
+                run @actions.get_site_partner
+                    with channel = "Portal"
+                    set @variables.partner_account_id = @outputs.accountId
+                    set @variables.partner_contact_id = @outputs.contactId
+                set @variables.site_partner_read = True
             if @variables.partner_profile_read == False and @variables.partner_contact_id != "":
                 run @actions.get_partner_profile
                     with contactId = @variables.partner_contact_id
@@ -82,6 +91,44 @@ start_agent agent_router:
             go_to_ambiguous_question: @utils.transition to @subagent.ambiguous_question
 
     actions:
+        get_site_partner:
+            description: "Finds the partner account and contact of the person signed in to the partner portal."
+            label: "Get Site Partner"
+            require_user_confirmation: False
+            include_in_progress_indicator: False
+            target: "apex://GetSitePartnerAction"
+            inputs:
+                "channel": string
+                    description: "Where the conversation comes from, for example Portal. It does not decide the partner: the signed-in user does."
+                    label: "Conversation Channel"
+                    is_required: False
+                    is_user_input: False
+            outputs:
+                "success": boolean
+                    description: "True when the conversation comes from a partner signed in to the portal."
+                    label: "Success"
+                    is_displayable: False
+                    filter_from_agent: False
+                "errorCode": string
+                    description: "Set when Success is false: NOT_A_PARTNER_USER."
+                    label: "Error Code"
+                    is_displayable: False
+                    filter_from_agent: False
+                "message": string
+                    description: "Why no partner was found. Not for the partner."
+                    label: "Message"
+                    is_displayable: False
+                    filter_from_agent: False
+                "accountId": string
+                    description: "Salesforce ID of the signed-in partner's account."
+                    label: "Partner Account ID"
+                    is_displayable: False
+                    filter_from_agent: True
+                "contactId": string
+                    description: "Salesforce ID of the signed-in partner's contact."
+                    label: "Partner Contact ID"
+                    is_displayable: False
+                    filter_from_agent: True
         get_partner_profile:
             description: "Reads the name, title, e-mail and phone of the partner's person the session acts as, with the company name, partner code and partner tier."
             label: "Get Partner Profile"
