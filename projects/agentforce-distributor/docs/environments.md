@@ -19,6 +19,7 @@ never go here: the repository is public.
 | Partner Service Agent | Setup → Users (agent user, Einstein Agent licence) | Role Partner Service Agent; Agentforce Service Agent Secure Base, Agentforce Service Agent User, Prompt Template User, `Distributor_Agent_Access` |
 | Partner Agent CLI | `sf org create agent-user` | Role Partner Service Agent; Agentforce Service Agent Object Access, Agentforce Service Agent User, Prompt Template User, `Distributor_Agent_Access` |
 | Olena Hrytsenko (partner, Borealis Hardware) | Contact's user, 2026-12-20, `sf data create record` | Profile `Distributor Partner User` (Partner Community licence), partner role of Borealis; `Distributor_Partner_Access`, permission set licence Data Cloud and `Distributor_Partner_Data_Cloud`. No password, no site yet. Username in `.env` as `PARTNER_USER` |
+| Iryna Savchuk (partner, Kestrel Supply Co) | Contact's user, 2026-12-21, `sf data create record` | Same as Olena; username in `.env` as `PARTNER_USER_2` |
 
 ## Org data changed by hand
 
@@ -116,6 +117,8 @@ never go here: the repository is public.
 - 2026-12-21: a temporary documents probe (Apex class, LWC on the portal home page, permission set `Dst_Docs_Probe`)
   was deployed, used and deleted again; two manual shares of `Distributor Documents` to Olena were deleted, the
   sharing rule `Partners_Read_Distributor_Documents` (D-96) replaces them.
+- Second partner user (2026-12-21): Iryna Savchuk of Kestrel Supply Co (now a partner account), same profile,
+  permission sets and licences as Olena; username in `.env` as `PARTNER_USER_2`.
 - Data stream `Account_Home` is active since 2026-12-15 (UI); its first run brought all 4 accounts into the Account DMO.
 - Data stream `Contact_Home` is active since 2026-12-19 (UI, it had been created inactive); its first run brought the
   6 contacts into Individual and the contact points. The ERP connection carries a second object, `erp_contact`, with its

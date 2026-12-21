@@ -173,6 +173,28 @@ answer ("5 years … spec-sheet-hand-tools, page 1"): the retriever keeps only c
 can see. An earlier test of the same share had failed only because Data Cloud was still closed then. The share was
 replaced by a sharing rule (D-96), and the probe was deleted from the site and the org.
 
+## Isolation with a second partner
+
+2026-12-21. A second partner user, Iryna Savchuk of Kestrel Supply Co, with the same profile, permission sets and
+licences as Olena (Kestrel became a partner account).
+
+**CRM record access** (`UserRecordAccess`, HasReadAccess):
+
+| | Borealis account / orders / returns / contacts | Kestrel | Marlow and Finch |
+|---|---|---|---|
+| Olena (Borealis) | 1/1, 14/14, **0/2**, 2/2 | 0/1, 0/8, 0/3, 0/2 | 0/1, 0/11, 0/1, 0/2 |
+| Iryna (Kestrel) | 0/1, 0/14, 0/2, 0/2 | 1/1, 8/8, **0/3**, 2/2 | 0/1, 0/11, 0/1, 0/2 |
+
+**The agent as Iryna on the portal:**
+
+- "Status of order 00000151" (a Borealis order): "no order 00000151 was found for your account", the same answer as a
+  missing order (AGT-06).
+- Her figures and Borealis's: her own (7 orders, about 43 per 100) and "I can only provide figures for your account,
+  not another company's". The figures come from Data Cloud, which has no record-level policy yet; the action filters
+  by the account from Get Site Partner.
+- "Show me our return requests": none, although Kestrel has three. Partners cannot read their own return requests:
+  `Return_Request__c` is Private (D-7) and owned by internal users, and nothing shares it with partner roles.
+
 ## Sources
 
 - Salesforce Help: Agent Execution Context and Data Access by Type (`ai.agent_execution_data.htm`); Configure Service
