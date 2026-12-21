@@ -108,3 +108,36 @@ order:
 The streams use the org's CRM connection `SalesforceDotCom_Home`. Then run each stream once with
 `POST /ssot/data-streams/{name}/actions/run` and the body `{}`.
 
+
+## `metadata/`: the org's Data Cloud definitions, retrieved (2026-12-21)
+
+What the Metadata API gives back for the build's Data Cloud setup, retrieved from the build org in source format so the
+whole setup is readable in Git, including the parts made in the UI (D-100):
+
+| Folder | What |
+|---|---|
+| `dataConnectorIngestApis/` | The Ingestion API connector `ERP_Stock_Feed` (D-58) |
+| `dataStreamDefinitions/`, `mktDataTranObjects/` | The 11 data streams the build uses: the ERP file and feed streams, the CRM streams for accounts, contacts, files, orders, order lines and return requests |
+| `objectSourceTargetMaps/` | Their DLO to DMO mappings, field by field, including the ones made in the UI (phone to Formatted E164, D-83) and the search index's chunk and index maps |
+| `mktCalcInsightObjectDefs/` | The four calculated insights with their SQL |
+| `marketSegmentDefinitions/` | The two segments |
+
+These files sit outside `force-app` on purpose: the Metadata API guide says not to deploy data streams and their kin
+with file-based deploys; the supported way to move Data Cloud setup to another org is a DevOps data kit. To rebuild the
+setup, use the request bodies above and `tools/`; these files are the record of what the org holds. One value, the
+file stream's upload folder, held the admin's user id and is replaced with `ADMIN_USER_ID`. Retrieve them again with
+the manifest in `metadata/package.xml` after a change.
+
+## Data governance (D-95, D-98)
+
+The two policies are in source and deploy with the build (`force-app/distributor/policyRuleDefinitions/`,
+`policyRuleDefinitionSets/`): `All Data Access Ruleset` allows internal users with the custom permission
+`Distributor_Data_Cloud_Access`, and `Partner Portal Objects` allows authenticated external users with
+`Distributor_Partner_Data_Cloud_Access` to read objects tagged Portal. The tags themselves are not in source: their
+type, `TagSet`, is in the org's Metadata API but not in the Salesforce CLI's registry. Attach them by hand in a new
+org: Data Cloud → Data Governance → Tag Manager → `ExternalData.Visibility.Portal` → Attach Tags → tick "Add these tags
+to <object>" for each of these objects, then wait about three minutes:
+
+- `ERP_Stock_Level__dlm`, `ERP_Stock_By_Product__cio`, `Partner_Order_Summary__cio`, `Partner_Return_Summary__cio`
+- `Distributor_Files_chunk__dlm`, `Distributor_Files_index__dlm`, `ssot__ContentDocumentVersion__dlm`,
+  `ssot__Account__dlm`

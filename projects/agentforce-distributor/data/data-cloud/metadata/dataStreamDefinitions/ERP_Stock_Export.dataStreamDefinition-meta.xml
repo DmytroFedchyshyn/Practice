@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DataStreamDefinition xmlns="http://soap.sforce.com/2006/04/metadata">
+    <areHeadersIncludedInFile>false</areHeadersIncludedInFile>
+    <bulkIngest>false</bulkIngest>
+    <creationType>Custom</creationType>
+    <dataConnector>UploadedFiles</dataConnector>
+    <dataConnectorType>UploadedFiles</dataConnectorType>
+    <dataPlatformDataSetItemName>CONNECTORSFRAMEWORK</dataPlatformDataSetItemName>
+    <dataSource>UploadedFiles</dataSource>
+    <isLimitedToNewFiles>false</isLimitedToNewFiles>
+    <isMissingFileFailure>false</isMissingFileFailure>
+    <masterLabel>ERP Stock Export</masterLabel>
+    <mktDataLakeObject>ERP_Stock_Export__dll</mktDataLakeObject>
+    <mktDataTranObject>ERP_Stock_Export</mktDataTranObject>
+    <parameters>
+        <fullName>ERP_Stock_Export_delimiter</fullName>
+        <paramName>delimiter</paramName>
+        <value>,</value>
+    </parameters>
+    <parameters>
+        <fullName>ERP_Stock_Export_fileName</fullName>
+        <paramName>fileName</paramName>
+        <value>erp-stock-export.csv</value>
+    </parameters>
+    <parameters>
+        <fullName>ERP_Stock_Export_fileType</fullName>
+        <paramName>fileType</paramName>
+        <value>CSV</value>
+    </parameters>
+    <parameters>
+        <fullName>ERP_Stock_Export_importDirectory</fullName>
+        <paramName>importDirectory</paramName>
+        <value>ADMIN_USER_ID/2026-12-12T00:40:56:201Z</value>
+    </parameters>
+    <parameters>
+        <fullName>ERP_Stock_Export_isDataStreamConfigValid</fullName>
+        <paramName>isDataStreamConfigValid</paramName>
+        <value>true</value>
+    </parameters>
+    <parameters>
+        <fullName>ERP_Stock_Export_parentDirectory</fullName>
+        <paramName>parentDirectory</paramName>
+        <value>s3://aws-prod21-useast2-cdp2-lakehouse-2/sfdrive/a360-prod21-66f731cb206748ae8b86c06c316eb54d/a1fdaf74-17b1-4c64-8123-0a628cbfa5d0__uuid/flup-fileUploads/dc_file_upload</value>
+    </parameters>
+</DataStreamDefinition>

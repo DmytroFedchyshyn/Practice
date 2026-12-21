@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MktCalcInsightObjectDef xmlns="http://soap.sforce.com/2006/04/metadata">
+    <creationType>Custom</creationType>
+    <description>ERP stock of each product over all warehouses: on hand, reserved, available, incoming, and how many warehouses have none available.</description>
+    <expression>SELECT
+  ERP_Stock_Level__dlm.product_code__c AS product_code__c,
+  SUM(ERP_Stock_Level__dlm.quantity_on_hand__c) AS on_hand__c,
+  SUM(ERP_Stock_Level__dlm.quantity_reserved__c) AS reserved__c,
+  SUM(ERP_Stock_Level__dlm.quantity_available__c) AS available__c,
+  SUM(ERP_Stock_Level__dlm.quantity_incoming__c) AS incoming__c,
+  COUNT(ERP_Stock_Level__dlm.stock_key__c) AS warehouse_count__c,
+  SUM(CASE WHEN ERP_Stock_Level__dlm.quantity_available__c &lt;= 0 THEN 1 ELSE 0 END) AS empty_warehouse_count__c
+FROM ERP_Stock_Level__dlm
+GROUP BY ERP_Stock_Level__dlm.product_code__c</expression>
+    <masterLabel>ERP Stock by Product</masterLabel>
+</MktCalcInsightObjectDef>

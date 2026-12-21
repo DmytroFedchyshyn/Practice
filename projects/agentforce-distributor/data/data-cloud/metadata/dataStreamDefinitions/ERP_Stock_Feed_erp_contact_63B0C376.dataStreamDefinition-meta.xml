@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DataStreamDefinition xmlns="http://soap.sforce.com/2006/04/metadata">
+    <areHeadersIncludedInFile>false</areHeadersIncludedInFile>
+    <bulkIngest>false</bulkIngest>
+    <creationType>Custom</creationType>
+    <dataConnector>ERP_Stock_Feed_0cdbe6e2_4c65_4277_b750_6ff5160851b4</dataConnector>
+    <dataConnectorType>IngestApi</dataConnectorType>
+    <dataExtractMethods>FULL_REFRESH</dataExtractMethods>
+    <dataPlatformDataSetItemName>INGESTAPI</dataPlatformDataSetItemName>
+    <dataSource>ERP_Stock_Feed_0cdbe6e2_4c65_4277_b750_6ff5160851b4</dataSource>
+    <isLimitedToNewFiles>false</isLimitedToNewFiles>
+    <isMissingFileFailure>false</isMissingFileFailure>
+    <masterLabel>ERP Stock Feed-erp_contact</masterLabel>
+    <mktDataLakeObject>ERP_Stock_Feed_erp_contact_63B0C376__dll</mktDataLakeObject>
+    <mktDataTranObject>ERP_Stock_Feed_erp_contact_63B0C376</mktDataTranObject>
+</DataStreamDefinition>

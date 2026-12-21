@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MktCalcInsightObjectDef xmlns="http://soap.sforce.com/2006/04/metadata">
+    <creationType>Custom</creationType>
+    <description>Activated orders of each partner account: count, amount, average order and days since the last order.</description>
+    <expression>SELECT
+  ssot__Account__dlm.ssot__Id__c AS account_id__c,
+  COUNT(ssot__SalesOrder__dlm.ssot__Id__c) AS order_count__c,
+  SUM(ssot__SalesOrder__dlm.ssot__TotalAmount__c) AS order_amount__c,
+  AVG(ssot__SalesOrder__dlm.ssot__TotalAmount__c) AS average_order_amount__c,
+  MIN(DATEDIFF(CURRENT_DATE(), ssot__SalesOrder__dlm.ssot__OrderStartDate__c)) AS days_since_last_order__c
+FROM ssot__Account__dlm
+JOIN ssot__SalesOrder__dlm ON ssot__SalesOrder__dlm.ssot__BillToAccountId__c = ssot__Account__dlm.ssot__Id__c
+WHERE ssot__SalesOrder__dlm.ssot__SalesOrderStatusId__c = &apos;Activated&apos;
+GROUP BY ssot__Account__dlm.ssot__Id__c</expression>
+    <masterLabel>Partner Order Summary</masterLabel>
+</MktCalcInsightObjectDef>

@@ -96,7 +96,7 @@ never go here: the repository is public.
   site yet; the `Partner Community User` profile is now available (D-89).
 - For the first partner user (D-90), 2026-12-20: the admin got the role CEO (a partner account's owner must have a
   role); Borealis Hardware is a partner account (`IsPartner`); profile `Distributor Partner User` cloned in Setup from
-  Partner Community User (profiles are not kept in source, `.forceignore`).
+  Partner Community User; in source since D-100. `tools/partner-user.sh` repeats these steps for a new partner user.
 - Site `Distributor Partners` (Build Your Own (LWR), path `partners`), live since 2026-12-20 (D-91): created and
   published from the CLI; in Administration the welcome e-mail was turned off and the site activated; the profile
   `Distributor Partner User` is a member (a `NetworkMemberGroup` record created from the CLI).
@@ -113,7 +113,8 @@ never go here: the repository is public.
 - Partner Service Agent version 18 active since 2026-12-20 (D-94: Get Site Partner in the router), published from the
   repository and activated from the CLI. The trace flag on Olena was extended to 23:36 UTC.
 - Data governance (2026-12-21, D-95, UI): tag `ExternalData.Visibility.Portal` on 8 objects and the active policy
-  `Partner Portal Objects` (Authenticated External User, Allow, objects classified Portal). Neither is in source.
+  `Partner Portal Objects` (Authenticated External User, Allow, objects classified Portal). The policies are in source
+  since D-100; the tags are not (click-path in `data/data-cloud/README.md`).
 - 2026-12-21 (D-98, UI): "All Data Access Ruleset" limited to users with `Distributor_Data_Cloud_Access`,
   `Partner Portal Objects` to users with `Distributor_Partner_Data_Cloud_Access`. `Distributor_Data_Admin` was taken
   from the admin for a few minutes to test the denial, and assigned again.

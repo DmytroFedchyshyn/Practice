@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MktCalcInsightObjectDef xmlns="http://soap.sforce.com/2006/04/metadata">
+    <creationType>Custom</creationType>
+    <description>Return requests of each partner account: count, returned quantity, and how many are approved, rejected or still open.</description>
+    <expression>SELECT
+  ssot__Account__dlm.ssot__Id__c AS account_id__c,
+  COUNT(Return_Request__dlm.return_request_id__c) AS return_count__c,
+  SUM(Return_Request__dlm.quantity__c) AS returned_quantity__c,
+  SUM(CASE WHEN Return_Request__dlm.status__c = &apos;Approved&apos; THEN 1 ELSE 0 END) AS approved_count__c,
+  SUM(CASE WHEN Return_Request__dlm.status__c = &apos;Rejected&apos; THEN 1 ELSE 0 END) AS rejected_count__c,
+  SUM(CASE WHEN Return_Request__dlm.status__c NOT IN (&apos;Approved&apos;, &apos;Rejected&apos;) THEN 1 ELSE 0 END) AS open_count__c
+FROM ssot__Account__dlm
+JOIN Return_Request__dlm ON Return_Request__dlm.account_id__c = ssot__Account__dlm.ssot__Id__c
+GROUP BY ssot__Account__dlm.ssot__Id__c</expression>
+    <masterLabel>Partner Return Summary</masterLabel>
+</MktCalcInsightObjectDef>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MktCalcInsightObjectDef xmlns="http://soap.sforce.com/2006/04/metadata">
+    <creationType>Custom</creationType>
+    <description>For each unified person linked to a partner account through a CRM account contact: the partner&apos;s return requests and days since its last activated order.</description>
+    <expression>SELECT
+  UnifiedssotIndividualPpl1__dlm.ssot__Id__c AS person_id__c,
+  APPROX_COUNT_DISTINCT(Return_Request__dlm.return_request_id__c) AS partner_return_count__c,
+  MIN(DATEDIFF(CURRENT_DATE(), ssot__SalesOrder__dlm.ssot__OrderStartDate__c)) AS partner_days_since_last_order__c
+FROM UnifiedssotIndividualPpl1__dlm
+JOIN UnifiedLinkssotIndividualPpl1__dlm ON UnifiedLinkssotIndividualPpl1__dlm.UnifiedRecordId__c = UnifiedssotIndividualPpl1__dlm.ssot__Id__c
+JOIN ssot__AccountContact__dlm ON ssot__AccountContact__dlm.ssot__IndividualId__c = UnifiedLinkssotIndividualPpl1__dlm.SourceRecordId__c
+LEFT JOIN Return_Request__dlm ON Return_Request__dlm.account_id__c = ssot__AccountContact__dlm.ssot__AccountId__c
+LEFT JOIN ssot__SalesOrder__dlm ON ssot__SalesOrder__dlm.ssot__BillToAccountId__c = ssot__AccountContact__dlm.ssot__AccountId__c AND ssot__SalesOrder__dlm.ssot__SalesOrderStatusId__c = &apos;Activated&apos;
+GROUP BY UnifiedssotIndividualPpl1__dlm.ssot__Id__c</expression>
+    <masterLabel>Partner Person Risk</masterLabel>
+</MktCalcInsightObjectDef>

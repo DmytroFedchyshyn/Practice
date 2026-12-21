@@ -5,10 +5,16 @@
 # A setting the build itself depends on is deployed from the repository; un-ignore it here with its exact path.
 # Deployment: lets a deploy replace a class while a scheduled job uses it (RefreshCalculatedInsightsJob, OQ-6).
 !force-app/distributor/settings/Deployment.settings-meta.xml
+# Communities: Digital Experiences on (enableNetworksEnabled), which the portal needs; irreversible in an org (D-89, D-100).
+!force-app/distributor/settings/Communities.settings-meta.xml
+# LiveMessage: Messaging on, which the Enhanced Chat channel needs (D-93, D-100).
+!force-app/distributor/settings/LiveMessage.settings-meta.xml
 **/*.profile-meta.xml
 # A profile the build itself owns (for example, the one an external-user licence requires) is
 # deployed only when the project records it under SEC-06; un-ignore it here with its exact path:
 # !force-app/distributor/profiles/<Profile Name>.profile-meta.xml
+# The partner users' profile, a clean clone of Partner Community User; access stays in permission sets (D-90, D-100).
+!force-app/distributor/profiles/Distributor Partner User.profile-meta.xml
 package.xml
 .sf/
 .sfdx/
