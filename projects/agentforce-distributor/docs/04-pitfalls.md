@@ -694,4 +694,6 @@ before it showed one test that relied on return requests being private (`DstData
 private `Messenger_Link__c`): with Controlled by Parent the requests take the account's internal default, Public
 Read/Write in this org. Four more failures were older than the change (`GetPartnerOrdersActionTest`,
 `PartnerOrderServiceTest`, two in `ListReturnRequestsFlowTest`: counts of seed orders and requests from before D-77);
-the same tests failed on the unchanged org.
+the same tests failed on the unchanged org. They now read the expected counts from the data (at most ten orders,
+every request of the partner), and the newest-first check compares request numbers, not ids, because auto numbers
+can repeat between `@TestSetup` and the test method; 185 of 185 local tests pass (2026-12-21).

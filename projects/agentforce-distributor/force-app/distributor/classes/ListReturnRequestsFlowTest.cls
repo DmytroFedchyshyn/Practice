@@ -47,24 +47,22 @@ private class ListReturnRequestsFlowTest {
 
         List<Return_Request__c> requests = run(borealis, null);
 
-        Return_Request__c expected = [
-            SELECT Id, Order__r.OrderNumber, Product__r.Name
-            FROM Return_Request__c
-            WHERE Account__c = :borealis
-        ];
-        Assert.areEqual(1, requests.size());
-        Assert.areEqual(expected.Id, requests[0].Id);
-        Assert.areEqual(
-            expected.Order__r.OrderNumber,
-            requests[0].Order_Number__c,
-            'Order number comes from the formula field'
+        Map<Id, Return_Request__c> expected = new Map<Id, Return_Request__c>(
+            [SELECT Id, Order__r.OrderNumber, Product__r.Name FROM Return_Request__c WHERE Account__c = :borealis]
         );
-        Assert.areEqual(
-            expected.Product__r.Name,
-            requests[0].Product_Name__c,
-            'Product name comes from the formula field'
-        );
-        Assert.isTrue(requests[0].Name.startsWith('RR-'), requests[0].Name);
+        Assert.isFalse(expected.isEmpty(), 'The seed gives Borealis return requests');
+        Assert.areEqual(expected.size(), requests.size(), 'Every request of the partner and no other');
+        for (Return_Request__c request : requests) {
+            Return_Request__c own = expected.get(request.Id);
+            Assert.isNotNull(own, 'Only the partner\'s own requests: ' + request.Name);
+            Assert.areEqual(
+                own.Order__r.OrderNumber,
+                request.Order_Number__c,
+                'Order number comes from the formula field'
+            );
+            Assert.areEqual(own.Product__r.Name, request.Product_Name__c, 'Product name comes from the formula field');
+            Assert.isTrue(request.Name.startsWith('RR-'), request.Name);
+        }
     }
 
     @IsTest
@@ -75,17 +73,19 @@ private class ListReturnRequestsFlowTest {
         List<Return_Request__c> requests = run(borealis, '');
 
         Return_Request__c newest = [
-            SELECT Id
+            SELECT Id, Name
             FROM Return_Request__c
             WHERE Account__c = :borealis
             ORDER BY Name DESC
             LIMIT 1
         ];
         Assert.areEqual(10, requests.size());
-        Assert.areEqual(newest.Id, requests[0].Id);
+        // Test auto numbers can repeat between @TestSetup and the test method, so compare numbers, not record ids.
+        Assert.areEqual(newest.Name, requests[0].Name);
+        Assert.areEqual(10, new Map<Id, Return_Request__c>(requests).size(), 'Ten different requests');
         for (Integer i = 1; i < requests.size(); i++) {
             Assert.isTrue(
-                requests[i - 1].Name > requests[i].Name,
+                requests[i - 1].Name >= requests[i].Name,
                 'Newest first: ' + requests[i - 1].Name + ' before ' + requests[i].Name
             );
         }

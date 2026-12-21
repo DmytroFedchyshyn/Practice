@@ -70,7 +70,8 @@ private class PartnerOrderServiceTest {
 
         PartnerOrderService.OrderResult result = results[0];
         Assert.isTrue(result.success, result.message);
-        Assert.areEqual(6, result.orders.size(), 'All seeded orders of the partner, fewer than the limit of 10');
+        Integer seeded = [SELECT COUNT() FROM Order WHERE AccountId = :DistributorTestData.partnerId('MAR-003')];
+        Assert.areEqual(Math.min(seeded, 10), result.orders.size(), 'The partner\'s seeded orders, at most ten');
         for (Integer i = 1; i < result.orders.size(); i++) {
             Assert.isTrue(result.orders[i - 1].placedOn >= result.orders[i].placedOn, 'Newest first');
         }

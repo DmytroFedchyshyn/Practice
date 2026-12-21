@@ -35,7 +35,12 @@ private class GetPartnerOrdersActionTest {
         Assert.isTrue(line.contains('delivered ' + String.valueOf(delivered.Delivered_Date__c)), line);
         Assert.isTrue(line.contains('tracking TRK-'), line);
         Assert.isTrue(line.contains(delivered.OrderItems[0].Product2.ProductCode), line);
-        Assert.areEqual(6, responses[1].orders.split('\n').size(), 'One line per recent order');
+        Integer seeded = [SELECT COUNT() FROM Order WHERE AccountId = :byNumber.accountId];
+        Assert.areEqual(
+            Math.min(seeded, 10),
+            responses[1].orders.split('\n').size(),
+            'One line per recent order, at most ten'
+        );
         Assert.isFalse(responses[2].success);
         Assert.areEqual('ORDER_NOT_FOUND', responses[2].errorCode);
         Assert.areEqual('', responses[2].orders);
