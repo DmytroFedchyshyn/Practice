@@ -7,7 +7,8 @@ agent answers from org data and Data Cloud and performs actions. All companies, 
 The phases and their status are in [docs/01-build-plan.md](docs/01-build-plan.md), decisions in
 [docs/02-decisions-log.md](docs/02-decisions-log.md), open questions and pitfalls beside them. The code is
 written to the rules in [docs/rules.md](docs/rules.md). Where the build ended, its limits and lessons are in
-[docs/05-wrap-up.md](docs/05-wrap-up.md).
+[docs/05-wrap-up.md](docs/05-wrap-up.md); a phase-by-phase review of the decisions is in
+[docs/06-phase-review.md](docs/06-phase-review.md).
 
 ## Structure
 
