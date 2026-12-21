@@ -200,7 +200,7 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
   - [x] The account from the logged-in user: Get Site Partner in the router, version 18 (D-94)
 - [ ] Verify the agent sees only the partner's own account data: sharing, agent user permissions, guest versus authenticated
   - [x] Second partner Iryna (Kestrel): CRM and the agent keep each partner to their own account
-  - [ ] Partners read their own return requests (none shared today)
+  - [x] Partners read their own return requests: master-detail to Account, Controlled by Parent (D-97)
 
 ## Phase 5: Wrap-up
 

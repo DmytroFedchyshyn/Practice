@@ -194,6 +194,9 @@ licences as Olena (Kestrel became a partner account).
   by the account from Get Site Partner.
 - "Show me our return requests": none, although Kestrel has three. Partners cannot read their own return requests:
   `Return_Request__c` is Private (D-7) and owned by internal users, and nothing shares it with partner roles.
+- **Fixed by D-97** (master-detail to Account, Controlled by Parent): Olena reads 2/2 Borealis requests, Iryna 3/3
+  Kestrel, neither the others', the agent user all six; the agent then listed Iryna's RR-00016, RR-00015 and
+  RR-00012.
 
 ## Sources
 

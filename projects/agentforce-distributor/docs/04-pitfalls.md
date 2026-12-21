@@ -685,3 +685,13 @@ chunks come from files attached to the account `Distributor Documents`, and the 
 CRM source record the running user can read; a partner could not see that account. A first test of giving read access
 had been negative only because Data Cloud itself was still closed to external users at that time, so two locks hid
 each other. Test one lock at a time, and retest an earlier "no" after the other lock is open.
+
+## Master-detail cannot be validated, and inherits the parent's open default (2026-12-21)
+
+Turning the lookup `Return_Request__c.Account__c` into master-detail failed as a check-only deploy: "Test only
+deployment cannot update a field from a Lookup to MasterDetail"; only a real deploy does it. The full local test run
+before it showed one test that relied on return requests being private (`DstDatabaseDmlTest`, moved to the still
+private `Messenger_Link__c`): with Controlled by Parent the requests take the account's internal default, Public
+Read/Write in this org. Four more failures were older than the change (`GetPartnerOrdersActionTest`,
+`PartnerOrderServiceTest`, two in `ListReturnRequestsFlowTest`: counts of seed orders and requests from before D-77);
+the same tests failed on the unchanged org.
