@@ -15,7 +15,7 @@ written to the rules in [docs/rules.md](docs/rules.md). Where the build ended, i
 force-app/distributor/    the metadata, flat by type; a retrieve lands here too
 docs/             plan, decisions, open questions, pitfalls, rules, environments, research
 scripts/          anonymous Apex and SOQL kept for reuse; scripts/apex/seed-data.apex loads the demo data
-tools/            deploy and CI scripts
+tools/            deploy, CI, setup and check scripts (partner users, Data Cloud SQL, partner isolation)
 ```
 
 ## Run it
