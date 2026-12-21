@@ -1,0 +1,87 @@
+{
+  "type" : "sfdc_cms__view",
+  "title" : "Home",
+  "contentBody" : {
+    "component" : {
+      "children" : [ {
+        "children" : [ {
+          "attributes" : {
+            "backgroundImageConfig" : "",
+            "backgroundImageOverlay" : "rgba(0,0,0,0)",
+            "componentSpacerSize" : "",
+            "dxpStyle" : { },
+            "layoutDirectionDesktop" : "row",
+            "layoutDirectionMobile" : "column",
+            "layoutDirectionTablet" : "column",
+            "maxContentWidth" : "",
+            "sectionColumnGutterWidth" : "",
+            "sectionConfig" : "{\"UUID\":\"ace113f6-878b-4b78-93c4-a9bd3c4c0e9f\",\"columns\":[{\"UUID\":\"a8fe8c91-a717-4d0c-a03c-ee033097ffce\",\"columnName\":\"Column 1\",\"columnKey\":\"col1\",\"columnWidth\":\"12\",\"seedComponents\":null}]}",
+            "sectionMinHeight" : "",
+            "sectionVerticalAlign" : "flex-start"
+          },
+          "children" : [ {
+            "children" : [ {
+              "attributes" : {
+                "dxpStyle" : { },
+                "imageInfos" : "",
+                "richTextValue" : "<div style=\"display: flex; justify-content: center; align-items: center; margin: 50px 0; flex-direction: column; text-align: center;\"><div style=\"background-image: url(assets/img/desert.svg) !important; background-size: cover; background-position: center; height: 300px; width: 100%; max-width: 600px; min-width: 300px;\"></div><h1 class=\"slds-text-heading_medium slds-p-bottom_x-small\">Start Building Your Page</h1> <div>Drag and drop a component into the content slots.</div></div>"
+              },
+              "definition" : "community_builder:htmlEditor",
+              "id" : "23de3206-98f0-4ac3-a935-8bf841dd16df",
+              "type" : "component"
+            }, {
+              "attributes" : {
+                "clientVersion" : "WebV2",
+                "codeSettingsFile" : "",
+                "deploymentName" : "Partner_Portal_Chat",
+                "dxpStyle" : { },
+                "hideChatButtonOnLoad" : "Default",
+                "isExpSiteAuthMode" : true,
+                "scrtUrl" : "https://ORG_MY_DOMAIN.my.salesforce-scrt.com",
+                "siteEndpoint" : "https://ORG_MY_DOMAIN.my.site.com/ESW_SITE_PATH"
+              },
+              "definition" : "experience_messaging:embeddedMessaging",
+              "id" : "b48c7379-b969-4089-b727-7db895da92e9",
+              "type" : "component"
+            } ],
+            "id" : "a8fe8c91-a717-4d0c-a03c-ee033097ffce",
+            "name" : "col1",
+            "title" : "Column 1",
+            "type" : "region"
+          } ],
+          "definition" : "community_layout:section",
+          "id" : "ace113f6-878b-4b78-93c4-a9bd3c4c0e9f",
+          "type" : "component"
+        } ],
+        "id" : "4bcb1f89-933c-496f-a9b3-6baa4a7e6bd1",
+        "name" : "content",
+        "title" : "Content",
+        "type" : "region"
+      }, {
+        "children" : [ {
+          "attributes" : {
+            "customHeadTags" : "",
+            "description" : "",
+            "dxpStyle" : { },
+            "pageTitle" : "Home",
+            "recordId" : "{!recordId}"
+          },
+          "definition" : "community_builder:seoAssistant",
+          "id" : "56fd5d2e-f746-4cee-ae6a-20033e3957d4",
+          "type" : "component"
+        } ],
+        "id" : "aa4c45d9-97a6-4b9d-a0fa-8aa50b3c5e80",
+        "name" : "sfdcHiddenRegion",
+        "title" : "sfdcHiddenRegion",
+        "type" : "region"
+      } ],
+      "definition" : "community_layout:sldsFlexibleLayout",
+      "id" : "31179a3a-e6a1-4135-a2fb-a65708c3bf0f",
+      "type" : "component"
+    },
+    "dataProviders" : [ ],
+    "themeLayoutType" : "Inner",
+    "viewType" : "home"
+  },
+  "urlName" : "home"
+}

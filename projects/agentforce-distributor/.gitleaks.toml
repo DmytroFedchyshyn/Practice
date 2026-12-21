@@ -12,6 +12,11 @@ description = "Experience Cloud site config: the ids of the site's routes and vi
 regexTarget = "line"
 regexes = ['''"[A-Za-z]+(Route|View)Id"\s*:''']
 
+[[allowlists]]
+description = "Experience Cloud site bundle (DigitalExperienceBundle): CMS content keys of routes, views and styles, not keys"
+regexTarget = "line"
+regexes = ['''"contentKey"\s*:''']
+
 # The agent user's username must not reach the public repository: .agent files hold the placeholder AGENT_USER,
 # and tools/agent-user.sh swaps the real one in only for a deploy, validate or publish.
 [[rules]]

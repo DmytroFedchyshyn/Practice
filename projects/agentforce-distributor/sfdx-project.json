@@ -29,6 +29,26 @@
       "filename": "force-app/distributor/extlClntAppOauthPolicies/Distributor_Messenger_Gateway_oauthPlcy.ecaOauthPlcy-meta.xml",
       "stringToReplace": "BRIDGE_USER",
       "replaceWithEnv": "BRIDGE_USER"
+    },
+    {
+      "filename": "force-app/distributor/digitalExperiences/site/Distributor_Partners1/sfdc_cms__view/home/content.json",
+      "stringToReplace": "ORG_MY_DOMAIN",
+      "replaceWithEnv": "ORG_MY_DOMAIN"
+    },
+    {
+      "filename": "force-app/distributor/digitalExperiences/site/Distributor_Partners1/sfdc_cms__view/home/content.json",
+      "stringToReplace": "ESW_SITE_PATH",
+      "replaceWithEnv": "ESW_SITE_PATH"
+    },
+    {
+      "filename": "force-app/distributor/networks/Distributor Partners.network-meta.xml",
+      "stringToReplace": "SITE_EMAIL_SENDER",
+      "replaceWithEnv": "SITE_EMAIL_SENDER"
+    },
+    {
+      "filename": "force-app/distributor/sites/Distributor_Partners.site-meta.xml",
+      "stringToReplace": "SITE_ADMIN",
+      "replaceWithEnv": "SITE_ADMIN"
     }
   ]
 }
