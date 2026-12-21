@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Internal users who may read the distributor's Data Cloud objects. The data access policy that replaces the default Allow All requires it (D-98).</description>
+    <isLicensed>false</isLicensed>
+    <label>Distributor Data Cloud Access</label>
+</CustomPermission>

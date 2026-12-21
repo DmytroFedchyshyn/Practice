@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Partner portal users who may read the Data Cloud objects tagged for the portal. The policy for authenticated external users requires it (D-98).</description>
+    <isLicensed>false</isLicensed>
+    <label>Distributor Partner Data Cloud Access</label>
+</CustomPermission>
