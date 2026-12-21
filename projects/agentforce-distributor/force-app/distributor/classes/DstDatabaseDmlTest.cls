@@ -156,7 +156,11 @@ private class DstDatabaseDmlTest {
 
     @IsTest
     static void onlyWithoutSharingReachesARecordTheUserCannotSee() {
-        Return_Request__c request = [SELECT Id FROM Return_Request__c LIMIT 1];
+        Messenger_Link__c link = new Messenger_Link__c(
+            Contact__c = DistributorTestData.contactId('olena.hrytsenko@borealis.example.com'),
+            Status__c = 'Pending'
+        );
+        insert link;
         User outsider;
         System.runAs(new User(Id = UserInfo.getUserId())) {
             outsider = userWithoutAccess();
@@ -164,24 +168,19 @@ private class DstDatabaseDmlTest {
         System.runAs(outsider) {
             try {
                 DML.updateAll(
-                    new List<Return_Request__c>{ new Return_Request__c(Id = request.Id, Description__c = 'x') },
+                    new List<Messenger_Link__c>{ new Messenger_Link__c(Id = link.Id, Status__c = 'Active') },
                     DstDmlMode.SYSTEM_WITH_SHARING
                 );
-                Assert.fail('Return requests are private, so the sharing refuses the update');
+                Assert.fail('Messenger links are private, so the sharing refuses the update');
             } catch (DstDmlException e) {
-                Assert.areEqual(request.Id, e.recordId);
+                Assert.areEqual(link.Id, e.recordId);
             }
             DML.updateAll(
-                new List<Return_Request__c>{
-                    new Return_Request__c(Id = request.Id, Description__c = 'Updated past sharing')
-                },
+                new List<Messenger_Link__c>{ new Messenger_Link__c(Id = link.Id, Status__c = 'Revoked') },
                 DstDmlMode.SYSTEM_WITHOUT_SHARING
             );
         }
-        Assert.areEqual(
-            'Updated past sharing',
-            [SELECT Description__c FROM Return_Request__c WHERE Id = :request.Id].Description__c
-        );
+        Assert.areEqual('Revoked', [SELECT Status__c FROM Messenger_Link__c WHERE Id = :link.Id].Status__c);
     }
 
     @IsTest

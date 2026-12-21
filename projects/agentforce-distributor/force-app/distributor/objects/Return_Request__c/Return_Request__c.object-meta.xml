@@ -4,8 +4,8 @@
     <pluralLabel>Return Requests</pluralLabel>
     <description>A partner's request to return or claim against a delivered order line.</description>
     <deploymentStatus>Deployed</deploymentStatus>
-    <sharingModel>Private</sharingModel>
-    <externalSharingModel>Private</externalSharingModel>
+    <sharingModel>ControlledByParent</sharingModel>
+    <externalSharingModel>ControlledByParent</externalSharingModel>
     <enableReports>true</enableReports>
     <enableSearch>true</enableSearch>
     <enableActivities>false</enableActivities>
