@@ -207,6 +207,6 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
 
 ## Phase 5: Wrap-up
 
-- [ ] What works, Developer Edition limitations, what to do differently
-- [ ] Skills that can honestly be claimed in a portfolio
-- [ ] Blog post candidates
+- [x] What works, Developer Edition limitations, what to do differently ([wrap-up](05-wrap-up.md))
+- [x] Skills that can honestly be claimed in a portfolio
+- [x] Blog post candidates
