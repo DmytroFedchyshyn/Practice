@@ -100,8 +100,8 @@ never go here: the repository is public.
 - Site `Distributor Partners` (Build Your Own (LWR), path `partners`), live since 2026-12-20 (D-91): created and
   published from the CLI; in Administration the welcome e-mail was turned off and the site activated; the profile
   `Distributor Partner User` is a member (a `NetworkMemberGroup` record created from the CLI).
-- Login Access Policies: "Administrators Can Log in as Any User" on since 2026-12-20, at the owner's request, to test
-  the portal as a partner. Turn it off in Setup → Login Access Policies when the portal tests are done.
+- Login Access Policies: "Administrators Can Log in as Any User" was on from 2026-12-20 to 2026-12-21 for the portal
+  tests, and is off again.
 - Partner Service Agent version 17 active since 2026-12-20 (version 16 plus the Enhanced Chat v2 connection, D-92):
   the connection added in Builder, the version published from the repository's script without the voice block and
   activated from the CLI.
@@ -114,6 +114,9 @@ never go here: the repository is public.
   repository and activated from the CLI. The trace flag on Olena was extended to 23:36 UTC.
 - Data governance (2026-12-21, D-95, UI): tag `ExternalData.Visibility.Portal` on 8 objects and the active policy
   `Partner Portal Objects` (Authenticated External User, Allow, objects classified Portal). Neither is in source.
+- 2026-12-21 (D-98, UI): "All Data Access Ruleset" limited to users with `Distributor_Data_Cloud_Access`,
+  `Partner Portal Objects` to users with `Distributor_Partner_Data_Cloud_Access`. `Distributor_Data_Admin` was taken
+  from the admin for a few minutes to test the denial, and assigned again.
 - 2026-12-21: a temporary documents probe (Apex class, LWC on the portal home page, permission set `Dst_Docs_Probe`)
   was deployed, used and deleted again; two manual shares of `Distributor Documents` to Olena were deleted, the
   sharing rule `Partners_Read_Distributor_Documents` (D-96) replaces them.

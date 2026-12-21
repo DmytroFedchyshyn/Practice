@@ -183,22 +183,25 @@ The project adopts the owner's Salesforce delivery kit as its base, since kit 1.
 ## Phase 4: Portal
 
 - [x] Enable Digital Experiences (irreversible; 2026-12-20, at the owner's request)
-- [ ] Experience Cloud site and partner login
+- [x] Experience Cloud site and partner login
   - [x] First partner user: Olena Hrytsenko of Borealis Hardware, custom profile and two permission sets (D-90)
   - [x] Site `Distributor Partners`, Build Your Own (LWR), path `partners`, live, partner profile as member (D-91)
   - [x] Sign in as the partner: "Administrators Can Log in as Any User" on (owner's yes), Login As opens the site as
     Olena (audit trail: "Logged in using Login-As access for Olena Hrytsenko")
-- [ ] Enhanced Chat channel and the agent embedded in the site
+- [x] Enhanced Chat channel and the agent embedded in the site
   - [x] Queue `Partner Support`, escalation flow `Route_To_Partner_Support`, Enhanced Chat v2 connection, version 17 active (D-92)
   - [x] Channel and deployment (terms accepted by the owner)
   - [x] Embedded Messaging on the site with credential-based user verification (D-93): the chat opens for Olena, and the session's end user is her
   - [x] Orders, CRM stock and the ERP credit as Olena, proven with her Apex logs (OQ-7)
   - [x] Data Cloud on the portal with the Portal tag and an Allow policy (D-95): ERP stock, low stock, partner summary
   - [x] The documents retriever for partners: sharing rule on the documents account (OQ-8, D-96)
-  - [ ] A record-level policy for partner rows in Data Cloud
-  - [ ] The site's bundle in source, host names kept out
+  - [x] Data Cloud only through permissions: both policies need a custom permission from a permission set (D-98)
+  - [x] A record-level policy for partner rows: not buildable in this org (no join block, no `$User.AccountId`), decided in D-98
+  - [x] The site's bundle in source, org values as placeholders (D-99)
   - [x] The account from the logged-in user: Get Site Partner in the router, version 18 (D-94)
-- [ ] Verify the agent sees only the partner's own account data: sharing, agent user permissions, guest versus authenticated
+- [x] Verify the agent sees only the partner's own account data: sharing, agent user permissions, guest versus authenticated
+  - [x] Guest: the portal sends a visitor without a session to the login page, the chat does not load, no self-registration
+  - [x] "Administrators Can Log in as Any User" turned off again after the portal tests (2026-12-21)
   - [x] Second partner Iryna (Kestrel): CRM and the agent keep each partner to their own account
   - [x] Partners read their own return requests: master-detail to Account, Controlled by Parent (D-97)
 

@@ -697,3 +697,12 @@ Read/Write in this org. Four more failures were older than the change (`GetPartn
 the same tests failed on the unchanged org. They now read the expected counts from the data (at most ten orders,
 every request of the partner), and the newest-first check compares request numbers, not ids, because auto numbers
 can repeat between `@TestSetup` and the test method; 185 of 185 local tests pass (2026-12-21).
+
+## Data Cloud governance in a Developer Edition (2026-12-21)
+
+The default policy "All Data Access Ruleset" lets every internal user read every object; it can be edited to apply
+only to users with a custom permission, and then a user without it gets "table does not exist". Policy Builder in this
+org offers record-level rules only on the object's own fields: no join block, and `$User` lists ContactId but no
+AccountId, so "rows of the user's account" cannot be expressed. A retrieved Experience Cloud site carries the org's
+host in the chat component, the owner's e-mail in `Network.emailSenderAddress` and the admin's username in
+`CustomSite.siteAdmin`; search a retrieve for them before a commit.
