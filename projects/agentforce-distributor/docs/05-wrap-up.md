@@ -89,14 +89,14 @@ Data Cloud cost and credit planning.
 
 ## Blog post candidates
 
-The portfolio's topic list already has most of these; new ones are marked. Each has its evidence here.
+Numbers are the portfolio's topic list; #76 to #81 were added from this build. Each has its evidence here.
 
 | Topic | Kind | Evidence |
 |---|---|---|
 | #73 An agent can't read a Data 360 DMO: data spaces, Allow All and "sObject type is not supported" | Pitfall | Pitfalls of 2026-12-12 and 2026-12-13, D-53, D-98 |
-| New: Data 360 denies portal users every object — tags, the external user policy and custom permissions | Pitfall | D-95, D-98, OQ-7 |
-| New: The documents retriever returns nothing for a partner — source record visibility | Pitfall | OQ-8, D-96 |
-| New: Running an Agentforce agent as the logged-in portal user — Enhanced Chat v2 and credential-based verification | Guide | OQ-1, D-93, D-94, [research](investigation/11-portal.md) |
+| #76 Data 360 denies portal users every object — tags, the external user policy and custom permissions | Pitfall | D-95, D-98, OQ-7 |
+| #77 The documents retriever returns nothing for a partner — source record visibility | Pitfall | OQ-8, D-96 |
+| #78 Running an Agentforce agent as the logged-in portal user — Enhanced Chat v2 and credential-based verification | Guide | OQ-1, D-93, D-94, [research](investigation/11-portal.md) |
 | #70 Agentforce DX: an agent as source code with Agent Script and the CLI | Guide | D-10, D-47, publish and activate pitfalls |
 | #66 Testing an agent: turn-level tests, the router's action, and "must not call" | Guide | D-86, pitfalls of 2026-12-19 |
 | #43 Deterministic agents: an `if` on a session variable instead of an instruction | Guide | D-86, version 16 in the plan |
@@ -104,9 +104,9 @@ The portfolio's topic list already has most of these; new ones are marked. Each 
 | #39 Prompt templates grounded in Apex | Guide | `Explain_Return_Request`, D-63 |
 | #62 Grounding: Data Library or a custom retriever on a search index | Decision | D-60, D-61, D-63 |
 | #64 Data 360 for agents: streams, identity resolution, segments into CRM tasks | Guide | D-76 to D-88 |
-| New: One messenger gateway for an Agentforce agent — Telegram and Slack through the Agent API | Guide | D-73 to D-85, `messenger-gateway/` |
-| New: An agent places an ERP order — simulate, confirm, create, with idempotency | Guide | D-71, D-72 |
-| New: Calculated insights that never refresh in a Developer Edition | Pitfall | OQ-6, D-70 |
+| #79 One messenger gateway for an Agentforce agent — Telegram and Slack through the Agent API | Guide | D-73 to D-85, `messenger-gateway/` |
+| #80 An agent places an ERP order — simulate, confirm, create, with idempotency | Guide | D-71, D-72 |
+| #81 Calculated insights that never refresh in a Developer Edition | Pitfall | OQ-6, D-70 |
 | #15 LWR vs Aura sites | Decision | D-91, Embedded Messaging pitfall |
 
 ## Left open
